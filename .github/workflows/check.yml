@@ -1,4 +1,4 @@
-name: Verify DemoCall
+name: Verify GreenTick
 on:
   push:
   pull_request:
@@ -36,6 +36,6 @@ jobs:
           echo /tmp >> "$GITHUB_PATH"
       - run: bash scripts/fixtures.sh
       - run: cargo fmt --all --check
-      - run: NO_DNA=1 cargo build-sbf --manifest-path programs/democall/Cargo.toml --sbf-out-dir target/deploy -- --locked
-      - run: cargo test --locked -p democall
+      - run: NO_DNA=1 cargo build-sbf --manifest-path programs/greentick/Cargo.toml --sbf-out-dir target/deploy -- --locked
+      - run: cargo test --locked -p greentick
       - run: bash scripts/check-idl.sh

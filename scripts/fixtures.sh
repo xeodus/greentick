@@ -6,7 +6,7 @@ manifest() {
   node --input-type=module -e 'import fs from "node:fs"; console.log(JSON.parse(fs.readFileSync("config/devnet.json"))[process.argv[1]])' "$1"
 }
 for name in predict metadata; do
-  path="target/fixtures/democall-${name}.so"
+  path="target/fixtures/greentick-${name}.so"
   if [[ ! -f "$path" ]]; then
     NO_DNA=1 solana --url "$(manifest rpc)" program dump "$(manifest "$name")" "$path"
   fi

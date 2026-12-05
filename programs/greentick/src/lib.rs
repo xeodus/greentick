@@ -21,7 +21,7 @@ pub const YES: u8 = 1;
 pub const NO: u8 = 2;
 
 #[program]
-pub mod democall {
+pub mod greentick {
     use super::*;
 
     pub fn create_milestone(
@@ -286,7 +286,7 @@ pub struct CreateMilestone<'info> {
     /// CHECK: Created by PREDICT, which also validates its canonical address.
     #[account(mut, seeds = [b"market", &market_id.to_le_bytes()], bump, seeds::program = PM_AMM)]
     pub market: UncheckedAccount<'info>,
-    /// CHECK: PREDICT validates mint ownership/layout, and DemoCall pins the mint.
+    /// CHECK: PREDICT validates mint ownership/layout, and GreenTick pins the mint.
     #[account(address = COLLATERAL_MINT)]
     pub collateral_mint: UncheckedAccount<'info>,
     /// CHECK: PREDICT validates and creates this PDA.

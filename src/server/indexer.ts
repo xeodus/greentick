@@ -103,20 +103,20 @@ export async function indexMarkets(
         throw new Error("Invalid milestone");
       const rule = row.pubkey,
         market = new PublicKey(bytes.subarray(40, 72)).toBase58();
-      await sql`INSERT INTO democall_markets (rule,market) VALUES (${rule},${market}) ON CONFLICT DO NOTHING`;
+      await sql`INSERT INTO greentick_markets (rule,market) VALUES (${rule},${market}) ON CONFLICT DO NOTHING`;
       for (let n = 0; n < 4; n++) {
         const [state] =
-          await sql`SELECT * FROM democall_markets WHERE rule=${rule} AND market=${market}`;
+          await sql`SELECT * FROM greentick_markets WHERE rule=${rule} AND market=${market}`;
         if (!state) throw new Error("Conflicting indexed rule");
         const p = await scanPage(state as Progress, read);
         const updated = await sql`WITH advanced AS (
-          UPDATE democall_markets SET revision=revision+1,
+          UPDATE greentick_markets SET revision=revision+1,
             cursor_sig=${p.cursor},target_sig=${p.finished ? null : p.target},
             target_slot=${p.finished ? null : p.slot},head=CASE WHEN ${p.finished} THEN ${p.target} ELSE head END,
             completed_slot=CASE WHEN ${p.finished} THEN ${p.slot} ELSE completed_slot END
           WHERE rule=${rule} AND revision=${state.revision} RETURNING rule
         ), saved AS (
-          INSERT INTO democall_trades(rule,signature,ordinal,slot,trader,volume,fees)
+          INSERT INTO greentick_trades(rule,signature,ordinal,slot,trader,volume,fees)
           SELECT a.rule,t.signature,t.ordinal,t.slot,t.trader,t.volume,t.fees
           FROM advanced a CROSS JOIN jsonb_to_recordset(${JSON.stringify(p.receipts)}::jsonb)
           AS t(signature text,ordinal int,slot bigint,trader text,volume numeric,fees numeric)
@@ -139,7 +139,7 @@ export async function getMetrics(rule: string, sql = db()) {
   const [r] =
     await sql`SELECT m.market,m.completed_slot,m.cursor_sig,COUNT(DISTINCT t.trader) AS participants,
     COUNT(t.signature) AS trades,COALESCE(sum(t.volume),0)::text AS volume, COALESCE(sum(t.fees),0)::text AS fees
-    FROM democall_markets m LEFT JOIN democall_trades t ON t.rule=m.rule AND t.slot <= m.completed_slot WHERE m.rule=${rule}
+    FROM greentick_markets m LEFT JOIN greentick_trades t ON t.rule=m.rule AND t.slot <= m.completed_slot WHERE m.rule=${rule}
     GROUP BY m.rule`;
   if (!r || r.completed_slot === null) return null;
   return {

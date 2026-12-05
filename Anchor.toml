@@ -2,11 +2,11 @@
 anchor_version = "1.2.1"
 
 [programs.localnet]
-democall = "HhAHkEfmhafi93xYHaRMgz8m3DVdZeFhNMD4ybJ4kRjZ"
+greentick = "HhAHkEfmhafi93xYHaRMgz8m3DVdZeFhNMD4ybJ4kRjZ"
 
 [provider]
 cluster = "Localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "cargo test --locked -p democall"
+test = "cargo test --locked -p greentick"

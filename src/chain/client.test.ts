@@ -67,7 +67,7 @@ test('a wallet-signed receipt is durable before broadcast begins', async () => {
       getLatestBlockhash: async () => ({ blockhash: PublicKey.default.toBase58(), lastValidBlockHeight: 150 }),
       simulateTransaction: async () => ({ value: { err: null } }),
       sendRawTransaction: async () => {
-        const saved = JSON.parse(disk.get('democall.devnet.receipt.v1')!);
+        const saved = JSON.parse(disk.get('greentick.devnet.receipt.v1')!);
         assert.equal(saved.expiry, 150);
         assert.equal(saved.market, market);
         assert.equal(saved.status, 'unknown');

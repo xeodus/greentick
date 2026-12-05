@@ -14,7 +14,7 @@ export function isKey(value: unknown): value is string {
   }
 }
 export function deployedProgram() {
-  const id = process.env.NEXT_PUBLIC_DEMOCALL_PROGRAM_ID;
+  const id = process.env.NEXT_PUBLIC_GREENTICK_PROGRAM_ID;
   if (!isKey(id)) throw new Error("A deployed devnet program is required");
   return id;
 }

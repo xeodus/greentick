@@ -3,12 +3,12 @@ use std::{env, fs, path::PathBuf};
 fn main() {
     let path = "../../config/devnet.json";
     println!("cargo:rerun-if-changed={path}");
-    println!("cargo:rerun-if-env-changed=DEMOCALL_PROGRAM_ID");
+    println!("cargo:rerun-if-env-changed=GREENTICK_PROGRAM_ID");
     let config: serde_json::Value =
         serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
     let address = |name: &str| config[name].as_str().unwrap();
     let resolver =
-        env::var("DEMOCALL_PROGRAM_ID").unwrap_or_else(|_| address("localResolver").into());
+        env::var("GREENTICK_PROGRAM_ID").unwrap_or_else(|_| address("localResolver").into());
     assert!(
         resolver.len() <= 44 && resolver.chars().all(|c| c.is_ascii_alphanumeric()),
         "invalid resolver address"

@@ -1,12 +1,12 @@
 [package]
-name = "democall"
+name = "greentick"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "democall"
+name = "greentick"
 
 [features]
 default = []

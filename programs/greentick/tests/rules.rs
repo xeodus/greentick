@@ -1,4 +1,4 @@
-use democall::{Milestone, NO, PENDING, YES};
+use greentick::{Milestone, NO, PENDING, YES};
 
 fn rules() -> Milestone {
     Milestone {

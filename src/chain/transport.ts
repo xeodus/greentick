@@ -33,7 +33,7 @@ export function connection() {
     fetch:(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(12000)})
   });
 }
-export const receiptKey = 'democall.devnet.receipt.v1';
+export const receiptKey = 'greentick.devnet.receipt.v1';
 export interface PendingReceipt {
   signature: string;
   status: 'unknown';

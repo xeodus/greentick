@@ -1072,23 +1072,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "democall"
-version = "0.1.0"
-dependencies = [
- "anchor-lang",
- "litesvm",
- "serde_json",
- "solana-account",
- "solana-compute-budget-interface",
- "solana-instructions-sysvar 3.0.1",
- "solana-keypair",
- "solana-message",
- "solana-signer",
- "solana-transaction",
- "wincode",
-]
-
-[[package]]
 name = "der"
 version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1398,6 +1381,23 @@ name = "glob"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
+
+[[package]]
+name = "greentick"
+version = "0.1.0"
+dependencies = [
+ "anchor-lang",
+ "litesvm",
+ "serde_json",
+ "solana-account",
+ "solana-compute-budget-interface",
+ "solana-instructions-sysvar 3.0.1",
+ "solana-keypair",
+ "solana-message",
+ "solana-signer",
+ "solana-transaction",
+ "wincode",
+]
 
 [[package]]
 name = "group"

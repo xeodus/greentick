@@ -3,7 +3,7 @@ use anchor_lang::{
     solana_program::instruction::{AccountMeta, Instruction},
     InstructionData, ToAccountMetas,
 };
-use democall::{accounts, instruction, Milestone, COLLATERAL_MINT, ID, NO, PM_AMM, YES};
+use greentick::{accounts, instruction, Milestone, COLLATERAL_MINT, ID, NO, PM_AMM, YES};
 use litesvm::LiteSVM;
 use solana_account::Account;
 use solana_compute_budget_interface::ComputeBudgetInstruction;
@@ -29,9 +29,9 @@ fn runtime() -> LiteSVM {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target");
     let mut svm = LiteSVM::new();
     for (id, name) in [
-        (ID, "deploy/democall.so"),
-        (PM_AMM, "fixtures/democall-predict.so"),
-        (METADATA, "fixtures/democall-metadata.so"),
+        (ID, "deploy/greentick.so"),
+        (PM_AMM, "fixtures/greentick-predict.so"),
+        (METADATA, "fixtures/greentick-metadata.so"),
     ] {
         svm.add_program_from_file(id, root.join(name))
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
@@ -165,7 +165,7 @@ fn bootstrap(svm: &mut LiteSVM, organizer: &Keypair, reviewers: [Pubkey; 3]) -> 
             market_id,
             trading_close: CLOSE,
             review_deadline: DEADLINE,
-            title: "Verify DemoCall on mobile".into(),
+            title: "Verify GreenTick on mobile".into(),
             criterion: "Two reviewers confirm a mobile user can forecast and recover a receipt."
                 .into(),
             reviewers,

@@ -245,7 +245,7 @@ export default function MarketApp() {
         encodeURIComponent(
           getRuleAddress(
             target,
-            process.env.NEXT_PUBLIC_DEMOCALL_PROGRAM_ID || DEFAULT_RULE_PROGRAM,
+            process.env.NEXT_PUBLIC_GREENTICK_PROGRAM_ID || DEFAULT_RULE_PROGRAM,
           ),
         ) +
         "/metrics",
@@ -406,9 +406,9 @@ export default function MarketApp() {
     <div className="shell">
       <header className="nav">
         <div className="nav-inner">
-          <a className="wordmark" href="/" aria-label="DemoCall home">
+          <a className="wordmark" href="/" aria-label="GreenTick home">
             <Mark />
-            DemoCall
+            GreenTick
           </a>
           <span className="nav-tag">Milestone markets</span>
           <div className="nav-actions">
@@ -833,7 +833,7 @@ export default function MarketApp() {
                   href={accountLink(
                     getRuleAddress(
                       target,
-                      process.env.NEXT_PUBLIC_DEMOCALL_PROGRAM_ID ||
+                      process.env.NEXT_PUBLIC_GREENTICK_PROGRAM_ID ||
                         DEFAULT_RULE_PROGRAM,
                     ),
                   )}
@@ -899,7 +899,7 @@ export default function MarketApp() {
         <div className="footer-inner">
           <span className="footbrand">
             <Mark />
-            DemoCall
+            GreenTick
           </span>
           <span>Solana devnet · Test funds only</span>
         </div>

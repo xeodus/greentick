@@ -11,7 +11,7 @@ const pm = new PublicKey(PM_PROGRAM);
 const mint = new PublicKey(MOCK_USDC);
 const budget = () => ComputeBudgetProgram.setComputeUnitLimit({units:1400000});
 function setup(write=false) {
-  const configured=process.env.NEXT_PUBLIC_DEMOCALL_PROGRAM_ID;
+  const configured=process.env.NEXT_PUBLIC_GREENTICK_PROGRAM_ID;
   if(write && !configured) throw new Error('Live actions require a configured devnet deployment.');
   const program=new PublicKey(configured||DEFAULT_RULE_PROGRAM);
   const conn=connection();

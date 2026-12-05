@@ -45,7 +45,7 @@ test("invalid shared market never displays a sample as live", async ({
 
 test("an interrupted broadcast receipt is visible after reload", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => localStorage.setItem("democall.devnet.receipt.v1", JSON.stringify({
+  await page.evaluate(() => localStorage.setItem("greentick.devnet.receipt.v1", JSON.stringify({
     signature: "2".repeat(86),
     status: "unknown",
     expiry: 150,
