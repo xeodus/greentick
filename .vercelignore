@@ -1,0 +1,8 @@
+/target/
+/programs/
+/tests/
+/test-results/
+/playwright-report/
+/.github/
+/.env*
+**/*keypair*.json
