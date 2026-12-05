@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+target/
+.env*
+!.env.example
+playwright-report/
+test-results/
+.vercel/
+.anchor/
+*.keypair.json
+*.tsbuildinfo

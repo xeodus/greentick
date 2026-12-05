@@ -1,0 +1,41 @@
+name: Verify DemoCall
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+  program:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.98.1
+          components: rustfmt
+      - name: Install Solana and Anchor
+        run: |
+          curl -fsSL https://release.anza.xyz/v4.3.0/install -o /tmp/install-solana
+          bash /tmp/install-solana
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://github.com/otter-sec/anchor/releases/download/v1.2.1/anchor-1.2.1-x86_64-unknown-linux-gnu -o /tmp/anchor
+          chmod +x /tmp/anchor
+          echo /tmp >> "$GITHUB_PATH"
+      - run: bash scripts/fixtures.sh
+      - run: cargo fmt --all --check
+      - run: NO_DNA=1 cargo build-sbf --manifest-path programs/democall/Cargo.toml --sbf-out-dir target/deploy -- --locked
+      - run: cargo test --locked -p democall
+      - run: bash scripts/check-idl.sh

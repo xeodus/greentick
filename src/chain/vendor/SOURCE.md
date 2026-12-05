@@ -1,0 +1,1 @@
+The quote helper is the sponsor's MIT-licensed implementation, copied on December 5, 2026. The downloaded file has SHA-256 checksum `9aec15504a39e927fe2a6de57ba318e3837c576189ec988b454a11a42bdca6c6`. [Original source](https://predict-pm-amm.dev/helpers/pm-amm-helpers.ts) · [License](./LICENSE)

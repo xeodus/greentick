@@ -1,0 +1,26 @@
+name: Index finalized devnet markets
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: democall-devnet-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SOLANA_DEVNET_RPC_URL: ${{ secrets.SOLANA_DEVNET_RPC_URL }}
+      NEXT_PUBLIC_DEMOCALL_PROGRAM_ID: ${{ vars.NEXT_PUBLIC_DEMOCALL_PROGRAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx tsx scripts/index.ts --migrate
+      - run: npx tsx scripts/index.ts

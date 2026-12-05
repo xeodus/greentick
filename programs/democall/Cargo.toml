@@ -1,0 +1,40 @@
+[package]
+name = "democall"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "democall"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "=1.2.1"
+solana-instructions-sysvar = "=3.0.1"
+
+[build-dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+litesvm = "=0.17.0"
+solana-account = "=4.7.0"
+solana-compute-budget-interface = "=3.1.0"
+solana-keypair = "=3.1.2"
+solana-message = "=4.6.0"
+solana-signer = "=3.0.1"
+solana-transaction = "=4.3.0"
+wincode = "=0.6.3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
