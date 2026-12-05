@@ -139,9 +139,9 @@ export async function getMetrics(rule: string, sql = db()) {
   const [r] =
     await sql`SELECT m.market,m.completed_slot,m.cursor_sig,COUNT(DISTINCT t.trader) AS participants,
     COUNT(t.signature) AS trades,COALESCE(sum(t.volume),0)::text AS volume, COALESCE(sum(t.fees),0)::text AS fees
-    FROM democall_markets m LEFT JOIN democall_trades t ON t.rule=m.rule WHERE m.rule=${rule}
+    FROM democall_markets m LEFT JOIN democall_trades t ON t.rule=m.rule AND t.slot <= m.completed_slot WHERE m.rule=${rule}
     GROUP BY m.rule`;
-  if (!r || r.completed_slot === null || r.cursor_sig !== null) return null;
+  if (!r || r.completed_slot === null) return null;
   return {
     marketPda: String(r.market),
     asOfSlot: Number(r.completed_slot),
