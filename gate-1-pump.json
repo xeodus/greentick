@@ -1,0 +1,106 @@
+{
+  "provenance": "historical",
+  "decision": "coverage_maintained",
+  "trigger": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+  "alternate": "45ssPkUQs1ssbeDqxD2mZrMdJYAXF7GyQyhS5xDXuWC5",
+  "cutoff": "2026-10-05T08:59:24.000Z",
+  "event": {
+    "signature": "26VRsUsJnh1Qgmm9duq5gm9Ft4iwy9fPGJTpHKTZoDnWp4LSYFgg22apZ1QVSXcskn4EnK5fKmjgYtmdqmnKG6Wj",
+    "slot": 453531222,
+    "time": "2026-10-05T08:54:24Z",
+    "usd": "1075742.14251108481063400652294289250766823138029331686714459690948523721570225",
+    "before": [
+      {
+        "vault": "68Vdm7mQJ7RBxWioLVEUXbeTTpTtyiR1CL9vLRxmdr8t",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount": "14461268490260",
+        "decimals": 6
+      },
+      {
+        "vault": "8TqK4PL3x7zWR2dNinr1LMi8Uf4vTRSFE2Ev1yYW9bhC",
+        "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+        "amount": "2272636430176785",
+        "decimals": 6
+      }
+    ],
+    "after": [
+      {
+        "vault": "68Vdm7mQJ7RBxWioLVEUXbeTTpTtyiR1CL9vLRxmdr8t",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount": "13923637683784",
+        "decimals": 6
+      },
+      {
+        "vault": "8TqK4PL3x7zWR2dNinr1LMi8Uf4vTRSFE2Ev1yYW9bhC",
+        "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+        "amount": "2188145961197022",
+        "decimals": 6
+      }
+    ]
+  },
+  "trade": {
+    "signature": "WEXvcuUpUai3TsdZbYcJFvjm4sH1KeATDY9nDTWsz248iVmJ884Vw4AHQ12YPpALJuJV5PBevfUrsL6iVihEPQF",
+    "slot": 453532345,
+    "time": "2026-10-05T08:59:23Z",
+    "usd": "176.64290394034714197583419950679227245",
+    "fromMint": "So11111111111111111111111111111111111111112",
+    "toMint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "anomalous": false
+  },
+  "reserves": [
+    {
+      "vault": "48xDcrnnENiygxTXGu9KPAuew3xRkfyrfb5iU6BNFbQK",
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "amount": "50572571382349",
+      "decimals": 6
+    },
+    {
+      "vault": "A5VBGEV5ghKGSNFLpSy83ePE1BMpd2hZ8BHxFafNBNf6",
+      "mint": "So11111111111111111111111111111111111111112",
+      "amount": "4697276434370",
+      "decimals": 9
+    }
+  ],
+  "histories": [
+    {
+      "vault": "48xDcrnnENiygxTXGu9KPAuew3xRkfyrfb5iU6BNFbQK",
+      "newerAnchor": "9orft6VYoKSj45mChYWNMg4CBXMg4q2XASXH3e5ihR6dCGmjDGV1NQPm75bSnj118Z1RwPktSAh1qdovra8oYxw",
+      "newerAnchorSlot": 453532355,
+      "newerAnchorTime": 1791190766,
+      "throughCutoff": [
+        {
+          "signature": "32L6zjkqk3TDg68qVXqbbZvDQBejNx8buLWGgWovp6hP1sGKsukfnLC69dcHtHimtRSHPLGhbBsHUBS2uuWatoQz",
+          "slot": 453532352,
+          "blockTime": 1791190765,
+          "err": null
+        },
+        {
+          "signature": "WEXvcuUpUai3TsdZbYcJFvjm4sH1KeATDY9nDTWsz248iVmJ884Vw4AHQ12YPpALJuJV5PBevfUrsL6iVihEPQF",
+          "slot": 453532345,
+          "blockTime": 1791190763,
+          "err": null
+        }
+      ]
+    },
+    {
+      "vault": "A5VBGEV5ghKGSNFLpSy83ePE1BMpd2hZ8BHxFafNBNf6",
+      "newerAnchor": "9orft6VYoKSj45mChYWNMg4CBXMg4q2XASXH3e5ihR6dCGmjDGV1NQPm75bSnj118Z1RwPktSAh1qdovra8oYxw",
+      "newerAnchorSlot": 453532355,
+      "newerAnchorTime": 1791190766,
+      "throughCutoff": [
+        {
+          "signature": "32L6zjkqk3TDg68qVXqbbZvDQBejNx8buLWGgWovp6hP1sGKsukfnLC69dcHtHimtRSHPLGhbBsHUBS2uuWatoQz",
+          "slot": 453532352,
+          "blockTime": 1791190765,
+          "err": null
+        },
+        {
+          "signature": "WEXvcuUpUai3TsdZbYcJFvjm4sH1KeATDY9nDTWsz248iVmJ884Vw4AHQ12YPpALJuJV5PBevfUrsL6iVihEPQF",
+          "slot": 453532345,
+          "blockTime": 1791190763,
+          "err": null
+        }
+      ]
+    }
+  ]
+}

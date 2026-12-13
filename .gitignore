@@ -1,0 +1,4 @@
+/.greentick.sqlite*
+.env.*
+!.env.example
+.env
