@@ -1,54 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { providerFixture, capture, event, cutoff } from '../scripts/provider-fixture.mjs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-const load = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
-const capture = load('gate-1-rpc.json');
-const event = load('gate-1-events.json');
-const cutoff = Date.parse(capture.cutoff) / 1000;
-const finalized = { commitment: 'finalized' };
-const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-
-function withdrawData() {
-  let value = BigInt('0x' + createHash('sha256').update('global:withdraw').digest('hex').slice(0, 16));
-  let data = '';
-  while (value > 0n) {
-    data = alphabet[Number(value % 58n)] + data;
-    value /= 58n;
-  }
-  return data;
-}
-
-function providerFixture() {
-  const responses = { [event.source]: { body: { data: [{ attributes: event.seed }], meta: { next_cursor: null } } } };
-  const rpc = (method, params, result) => {
-    responses[JSON.stringify([method, ...params])] = { body: { result } };
-  };
-  const head = Math.max(...[...capture.pump.history, ...capture.meteora.history].map((h) => h.closestAfter.slot));
-  rpc('getSlot', [finalized], head);
-  rpc('getBlockTime', [head], cutoff + 15);
-  for (const { transaction, history } of [capture.pump, capture.meteora]) {
-    const { signature, slot, blockTime, instruction, logs, pre, post } = transaction;
-    const accountKeys = post.map(({ address }) => ({ pubkey: address }));
-    const balances = (rows) => rows.map(({ address, owner, mint, amount, decimals }) =>
-      ({ accountIndex: accountKeys.findIndex(({ pubkey }) => pubkey === address), owner, mint,
-        uiTokenAmount: { amount, decimals } }));
-    rpc('getTransaction', [signature, { ...finalized, encoding: 'jsonParsed', maxSupportedTransactionVersion: 1 }],
-      { slot, blockTime, transaction: { signatures: [signature], message: {
-        accountKeys, instructions: [{ ...instruction, data: withdrawData() }],
-      } }, meta: { err: null, logMessages: logs, preTokenBalances: balances(pre), postTokenBalances: balances(post) } });
-    for (const { vault, closestBefore, closestAfter, window } of history) {
-      rpc('getSignaturesForAddress', [vault, { ...finalized, limit: 1000, minContextSlot: head }],
-        [{ ...closestAfter, err: null }, ...window, { ...closestBefore, err: null }].map((row) =>
-          ({ ...row, confirmationStatus: 'finalized' })));
-    }
-  }
-  return { provenance: 'synthetic', now: new Date((cutoff + 30) * 1000).toISOString(), responses };
-}
 
 test('watch CLI persists pending work, resumes through a failed scan, and deduplicates after restart', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'greentick-watch-'));
@@ -113,4 +70,30 @@ test('watch CLI requests cutoff-bounded trades when reserves pass and requires a
   assert.equal(covered.coveredBy, alternate);
   assert.equal(covered.incident, null);
   assert.equal(covered.trade.signature, signature);
+});
+
+test('an older inconclusive withdrawal does not block acquisition for the next one', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'greentick-watch-order-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const fixturePath = join(dir, 'fixture.json');
+  const state = join(dir, 'state');
+  const fixture = providerFixture();
+  const oldTime = new Date(Date.parse(event.seed.block_timestamp) - 60_000).toISOString();
+  const old = { ...event.seed, tx_hash: 'A'.repeat(86), block_timestamp: oldTime, block_number: event.seed.block_number - 100 };
+  fixture.responses[event.source].body.data.unshift({ attributes: old });
+  function run() {
+    writeFileSync(fixturePath, JSON.stringify(fixture));
+    return execFileSync(process.execPath, ['watch.ts','--once','--json','--fixture',fixturePath,'--state',state],
+      {cwd:new URL('../',import.meta.url),encoding:'utf8'}).trim().split('\n').map(JSON.parse);
+  }
+  const initial = run();
+  assert.deepEqual(initial.map((item) => item.status), ['unknown', 'pending']);
+  fixture.now = new Date(Date.parse(oldTime) + 901_000).toISOString();
+  // Remove the newer transaction response. Only the cached observation from the previous process can prove it.
+  const txKey = Object.keys(fixture.responses).find((key) => key.startsWith('["getTransaction"') && key.includes(event.seed.tx_hash));
+  delete fixture.responses[txKey];
+  const recovered = run();
+  assert.deepEqual(recovered.map((item) => item.status), ['expired', 'decided']);
+  assert.equal(recovered[1].transition, 'opened');
+  assert.equal(recovered[1].event.signature, event.seed.tx_hash);
 });

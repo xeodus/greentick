@@ -57,3 +57,19 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 | IRENE historical incident | PUMP historical no-page decision | Synthetic unavailable evidence |
 | --- | --- | --- |
 | ![IRENE CLI opens an incident](assets/irene.png) | ![PUMP CLI records coverage without paging](assets/pump.png) | ![The CLI returns unknown and preserves the open incident](assets/unknown.png) |
+
+## Operator pilot
+
+`docker compose up --build` serves the credential-free historical console at http://127.0.0.1:3000. The browser can open the IRENE incident and inspect its finalized transaction evidence alongside the PUMP no-page result. Demo mode uses an isolated in-memory database.
+
+For live mode, start a private conversation with a dedicated Telegram bot created through BotFather. After sending `/start`, use `node --env-file=.env telegram-setup.ts` with its local token to read the private chat ID. Configure its token and your private chat ID in your local ignored `.env`, along with `GREENTICK_MODE=live`, `COINGECKO_API_KEY`, and a new `GREENTICK_CONSOLE_PASSWORD` of at least 16 characters. The console login name is `operator`. Use one running instance per database and bot. A private chat can use `/status`, `/watchlist`, `/incidents` and `/recent`. Acknowledgement records operator review and leaves resolution to the evidence engine.
+
+The default deployment binds the published port to loopback. Telegram alerts link to transaction evidence. For a remote console link, terminate HTTPS at a trusted proxy and set `GREENTICK_CONSOLE_URL` to its HTTPS origin. SQLite state lives on the Compose named volume. Stop the service before copying its database for an offline backup, use SQLite's backup API for a running database, and verify restores against an isolated volume.
+
+The pilot checks IRENE by default. To rehearse a second configuration, use `node watch.ts --config PATH --once --state PATH` with an isolated database. The first pool is the PumpSwap trigger, followed by supported PumpSwap or Meteora DAMM v2 reserve pools on Solana. Confirm the actual mint, ownership, and both vault identities against finalized evidence for a known removal before enabling another watchlist. PUMP remains a historical comparison.
+
+Live discovery reads up to three pages per cycle, overlaps 15 minutes, and investigates at most three withdrawals per cycle. Incomplete scans and detected gaps appear in the watchlist view. A known incident stays open when further evidence is inconclusive. Telegram delivery is durable, and an ambiguous send can repeat with the same incident ID. Recovery checks run behind queued withdrawals and require fresh qualifying evidence. The browser displays both stored policy reasons and the latest monitoring health.
+
+Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The release at `1984c9a` remains the hackathon fallback until the expanded Telegram workflow has been demonstrated with the private operator chat.
+
+For an end-to-end delivery rehearsal, stop any other consumer of the dedicated bot, set `TELEGRAM_TEST_CHAT_ID` in the ignored environment, and run `node --env-file=.env scripts/rehearse-telegram.mjs`. The script sends a labeled synthetic incident to that chat using its own SQLite file. Tap **Acknowledge**, then rerun with `--check-ack` to verify that the incident remains open and acknowledgement is recorded.

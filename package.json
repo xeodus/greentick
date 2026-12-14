@@ -1,0 +1,25 @@
+{
+  "name": "greentick",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.4.0" },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build web --outDir ../dist --emptyOutDir",
+    "start": "node service.ts",
+    "test:integration": "node --test test/watch.test.mjs test/pilot.test.mjs",
+    "test:browser": "playwright test",
+    "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs"
+  },
+  "dependencies": { "react": "19.2.4", "react-dom": "19.2.4" },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0"
+  }
+}

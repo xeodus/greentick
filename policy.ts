@@ -1,7 +1,7 @@
 import { windowSeconds, type Observation, type Pool } from './evidence.ts';
 
-const quoteFloor = 10_000_000_000n;
-const materialUsd = 25_000n;
+export const quoteFloor = 10_000_000_000n;
+export const materialUsd = 25_000n;
 
 export type Decision = {
   decision: 'unknown' | 'coverage_failed' | 'coverage_maintained' | 'recovered' | 'no_incident' | 'below_materiality';
@@ -22,6 +22,13 @@ export function decide(observation: Observation, incidentOpenedAt: number | null
   }
   if (kind === 'recovery' && incidentOpenedAt === null) {
     return { decision: 'no_incident', reason: 'No open incident for this watchlist.' };
+  }
+
+  if (kind === 'withdrawal' && (!event || !pools.length || pools.some(({ reserve, trades }) =>
+      (reserve && (reserve.slot < event.slot || reserve.blockTime < event.blockTime ||
+        (reserve.slot === event.slot && reserve.blockTime !== event.blockTime))) ||
+      trades.some((trade) => trade.blockTime > event.blockTime && trade.blockTime <= cutoff && trade.slot <= event.slot)))) {
+    return { decision: 'unknown', reason: 'Evidence ordering conflicts with the finalized withdrawal.' };
   }
 
   const earliest = kind === 'recovery' ? incidentOpenedAt! : event!.blockTime;

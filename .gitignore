@@ -2,3 +2,8 @@
 .env.*
 !.env.example
 .env
+node_modules/
+dist/
+.greentick-pilot.sqlite*
+playwright-report/
+test-results/

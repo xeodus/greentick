@@ -12,7 +12,7 @@ type Incident = {
   openingReason: string;
   recovery?: { resolvedAt: number; reserve: Reserve; trade: NonNullable<Decision['trade']> };
 };
-type WatchlistState = { events: Receipt[]; incidents: Incident[]; lastApplied: number | null };
+export type WatchlistState = { events: Receipt[]; incidents: Incident[]; lastApplied: number | null };
 type Transition = 'opened' | 'resolved' | 'none';
 
 export type Outcome = Decision & {
@@ -35,7 +35,7 @@ export function watchlistScope(provenance: Observation['provenance'], watchlist:
   return JSON.stringify([provenance, watchlist.mint, watchlist.pools.map((pool) => pool.address).sort()]);
 }
 
-export function applyReplay(statePath: string | DatabaseSync, observation: Observation): Outcome {
+export function applyReplay(statePath: string | DatabaseSync, observation: Observation, onCommit?: (outcome: Outcome) => void): Outcome {
   const { watchlist } = observation;
   const scope = watchlistScope(observation.provenance, watchlist);
   const db = typeof statePath === 'string' ? new DatabaseSync(statePath, { timeout: 5000 }) : statePath;
@@ -87,8 +87,6 @@ export function applyReplay(statePath: string | DatabaseSync, observation: Obser
       db.prepare(`INSERT INTO watchlists (scope, state) VALUES (?, ?)
         ON CONFLICT (scope) DO UPDATE SET state = excluded.state`).run(scope, JSON.stringify(state));
     }
-    db.exec('COMMIT');
-    transaction = false;
     const receipt = duplicate && previous ? {
       event: previous.event,
       cutoff: previous.cutoff,
@@ -99,8 +97,12 @@ export function applyReplay(statePath: string | DatabaseSync, observation: Obser
         trades: previous.decision.trade && pool.address === previous.decision.coveredBy ? [previous.decision.trade] : [],
       })),
     } : undefined;
-    return { ...decision, duplicate, receipt, transition, incident: state.incidents.at(-1) ?? null,
+    const outcome: Outcome = { ...decision, duplicate, receipt, transition, incident: state.incidents.at(-1) ?? null,
       counts: { events: state.events.length, incidents: state.incidents.length } };
+    onCommit?.(outcome);
+    db.exec('COMMIT');
+    transaction = false;
+    return outcome;
   } catch (error) {
     if (transaction) db.exec('ROLLBACK');
     throw error;

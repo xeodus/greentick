@@ -1,32 +1,17 @@
 import { readFileSync } from 'node:fs';
+import { identities, irene, watchlistOf } from './watch-config.ts';
 
 const WSOL = 'So11111111111111111111111111111111111111112';
-const mint = '3GP5xgK7cdSeWkgmcAh4vomARuDYoWi89saU3AKZnhKm';
-const pump = 'G9YxfMcZQiW7EmsU1Asxuomcm5iQrBDKpbozuTM2iwne';
-const meteora = '2pWrPpRDnKcG5Hd7VtPeWQ1X7VuDsAZx9DUWo92vE2Yf';
 export const rpcUrl = 'https://api.mainnet-beta.solana.com';
-export const eventsUrl = `https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/${pump}/liquidity_events?kind=remove&per_page=50`;
-
-export const windowSeconds = 300;
-export const watchlist = {
-  name: 'IRENE / WSOL',
-  mint,
-  pools: [
-    { address: pump, name: 'PumpSwap' },
-    { address: meteora, name: 'Meteora DAMM v2' },
-  ],
+export const eventsEndpoint = (pool: string, cursor?: string) => {
+  const query = new URLSearchParams({ kind: 'remove', per_page: '50' });
+  if (cursor) query.set('cursor', cursor);
+  return `https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/${pool}/liquidity_events?${query}`;
 };
-
-export const poolAccounts = [
-  { key: 'pump', program: 'pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA', poolIndex: 0, owner: pump,
-    quoteVault: 'CMQ5k599QUjyeBinkv7eNWozzQi2MHBv6hee4KF4kAJd',
-    tokenVault: 'AMDUxwUJvZBeKVC2n8Cef2mTBG4BE79RCeYgAWsjcKFB' },
-  { key: 'meteora', program: 'cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG', poolIndex: 1,
-    owner: 'HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC',
-    quoteVault: 'FVEKvCaRw26ffpvGHFryz3pJH8RYRcXpUN7ndYcXJG5h',
-    tokenVault: '6KtzWpHjx2oKfN1yBcejprTner8Xyr2bhG5sHmLAJwcd' },
-] as const;
-
+export const watchlist = watchlistOf(irene);
+export const eventsUrl = eventsEndpoint(watchlist.pools[0].address);
+export const windowSeconds = 300;
+const poolAccounts = identities(irene);
 type PoolAccounts = typeof poolAccounts[number];
 export type Signature = { signature: string; slot: number; blockTime: number };
 type VaultHistory = {
@@ -100,8 +85,8 @@ function readJson<T>(path: string | URL): T | null {
   }
 }
 
-export function at(value: string): number {
-  return Date.parse(value) / 1000;
+export function at(value: unknown): number {
+  return typeof value === 'string' ? Date.parse(value) / 1000 : NaN;
 }
 
 export function validReference(reference: Signature): boolean {
@@ -114,7 +99,7 @@ function balances(rows: Balance[], accounts: PoolAccounts): { quote: string; tok
   const quote = rows.find((row) => row?.address === accounts.quoteVault);
   const token = rows.find((row) => row?.address === accounts.tokenVault);
   if (quote?.mint !== WSOL || quote.decimals !== 9 || quote.owner !== accounts.owner ||
-      token?.mint !== mint || token.decimals !== 6 || token.owner !== accounts.owner ||
+      token?.mint !== accounts.mint || token.decimals !== accounts.tokenDecimals || token.owner !== accounts.owner ||
       typeof quote.amount !== 'string' || !/^\d{1,20}$/.test(quote.amount) ||
       typeof token.amount !== 'string' || !/^\d{1,20}$/.test(token.amount)) return null;
   return { quote: quote.amount, token: token.amount };
@@ -155,11 +140,11 @@ export function reserveAt(capture: ChainPool, accounts: PoolAccounts, pool: stri
     quoteLamports: amounts.quote, tokenUnits: amounts.token };
 }
 
-export function withdrawal(capture: CoinGeckoCapture | null, chainPool: ChainPool): Event | null {
+export function withdrawal(capture: CoinGeckoCapture | null, chainPool: ChainPool, accounts = poolAccounts[0]): Event | null {
   const seed = capture?.seed;
   const transaction = chainPool?.transaction;
-  const accounts = poolAccounts[0];
-  if (capture?.source !== eventsUrl || seed?.kind !== 'remove' ||
+  const pump = accounts.address;
+  if (capture?.source !== eventsEndpoint(pump) || seed?.kind !== 'remove' ||
       typeof seed.volume_in_usd !== 'string' || !/^\d{1,40}(\.\d+)?$/.test(seed.volume_in_usd) ||
       !matchesPool(transaction, accounts, pump) ||
       !Array.isArray(transaction.logs) || !transaction.logs.includes('Program log: Instruction: Withdraw') ||
@@ -172,7 +157,7 @@ export function withdrawal(capture: CoinGeckoCapture | null, chainPool: ChainPoo
     pool: pump, volumeUsd: seed.volume_in_usd };
 }
 
-export function tradeReferences(rows: TradeRow[], pool: string): Signature[] {
+export function tradeReferences(rows: TradeRow[], pool: string, mint = irene.mint): Signature[] {
   return rows.flatMap((row) => {
     if (!row || row.pool !== pool || row.is_anomalous !== false ||
         typeof row.volume_in_usd !== 'string' || !/^\d+(\.\d+)?$/.test(row.volume_in_usd) ||
@@ -195,7 +180,7 @@ export function loadObservation(fixturePath?: string, replayCase = 'irene'): Obs
   const pools = watchlist.pools.map((pool, index) => ({
     ...pool,
     reserve: solana?.source === rpcUrl && Number.isSafeInteger(cutoff) ?
-      reserveAt(solana[poolAccounts[index].key], poolAccounts[index], pool.address, cutoff) : null,
+      reserveAt(solana[index === 0 ? 'pump' : 'meteora'], poolAccounts[index], pool.address, cutoff) : null,
     trades: tradeReferences(Array.isArray(fixture?.trades) ? fixture.trades : [], pool.address),
   }));
   let reason = null;

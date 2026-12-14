@@ -1,7 +1,7 @@
 import { addSyntheticCoverage, syntheticRecovery, syntheticWithdrawal } from '../scripts/demo-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -77,9 +77,10 @@ test('synthetic unavailable and stale evidence preserve an already open incident
 test('a missing saved capture in the historical replay leaves its own incident open', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'greentick-capture-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const file of ['replay.ts', 'brief.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json']) {
+  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json']) {
     copyFileSync(join(root, file), join(dir, file));
   }
+  cpSync(join(root, 'config'), join(dir, 'config'), {recursive: true});
   const run = () => JSON.parse(execFileSync(process.execPath, ['replay.ts', '--json'], { cwd: dir, encoding: 'utf8' }));
   const first = run();
   unlinkSync(join(dir, 'gate-1-rpc.json'));
@@ -136,9 +137,10 @@ test('synthetic recovery cannot resolve a historical incident in the same state 
 test('historical PUMP records coverage without an incident and keeps IRENE isolated', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'greentick-pump-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const file of ['replay.ts', 'brief.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json', 'gate-1-pump.json']) {
+  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json', 'gate-1-pump.json']) {
     copyFileSync(join(root, file), join(dir, file));
   }
+  cpSync(join(root, 'config'), join(dir, 'config'), {recursive: true});
   const run = (...args) => JSON.parse(execFileSync(process.execPath, ['replay.ts', '--json', ...args], { cwd: dir, encoding: 'utf8' }));
   const receipt = JSON.parse(readFileSync(join(dir, 'gate-1-pump.json'), 'utf8'));
   receipt.decision = 'coverage_failed';
@@ -202,4 +204,12 @@ test('materiality uses an exact inclusive $25,000 threshold', (t) => {
   assert.equal(run(fixture).decision, 'below_materiality');
   fixture.coinGecko.seed.volume_in_usd = '25000.00';
   assert.equal(run(fixture).transition, 'opened');
+});
+
+test('a supposed post-withdrawal trade with a contradictory slot is inconclusive', (t) => {
+  const run = sandbox(t);
+  const fixture = syntheticWithdrawal();
+  addSyntheticCoverage(fixture);
+  fixture.trades[0].block_number = 1;
+  assert.equal(run(fixture).decision, 'unknown');
 });

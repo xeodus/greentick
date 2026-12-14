@@ -1,12 +1,15 @@
 import { createHash } from 'node:crypto';
 import {
-  at, eventsUrl, poolAccounts, reserveAt, rpcUrl, tradeReferences, validReference, watchlist, withdrawal,
+  at, eventsEndpoint, reserveAt, rpcUrl, tradeReferences, validReference, withdrawal,
   windowSeconds, type ChainPool, type CoinGeckoCapture, type Observation, type Signature, type TradeRow,
 } from './evidence.ts';
 
+import { identities, irene, watchlistOf, type WatchConfig } from './watch-config.ts';
+import { materialUsd, quoteFloor } from './policy.ts';
+
 export type Seed = CoinGeckoCapture['seed'];
 export type Request = (url: string, init?: RequestInit) => Promise<Response>;
-const base = eventsUrl.slice(0, eventsUrl.lastIndexOf('/', eventsUrl.indexOf('?')));
+const base = 'https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools';
 const finalized = { commitment: 'finalized' };
 const pageLimit = 1000;
 const base58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
@@ -22,7 +25,7 @@ function isWithdrawal(data: unknown) {
   return bytes.subarray(0, 8).equals(withdrawDiscriminator);
 }
 
-export function provider(request: Request, key: string) {
+export function provider(request: Request, key: string, config = irene, rpc = rpcUrl) {
   async function json(url: string, label: string, init: RequestInit) {
     let response: Response;
     try {
@@ -38,12 +41,12 @@ export function provider(request: Request, key: string) {
     }
   }
   return {
-    events: () => json(eventsUrl, 'CoinGecko withdrawal scan', { headers: { 'x-cg-pro-api-key': key } }),
+    events: (cursor?: string) => json(eventsEndpoint(config.pools[0].address, cursor), 'CoinGecko withdrawal scan', { headers: { 'x-cg-pro-api-key': key } }),
     trades: (pool: string, from: number, to: number) =>
-      json(`${base.slice(0, base.lastIndexOf('/'))}/${pool}/trades/range?from=${from}&to=${to}&per_page=300`,
+      json(`${base}/${pool}/trades/range?from=${from}&to=${to}&per_page=300`,
         'CoinGecko trade history', { headers: { 'x-cg-pro-api-key': key } }),
     async rpc(method: string, params: unknown[]) {
-      const body = await json(rpcUrl, `Solana ${method}`, {
+      const body = await json(rpc, `Solana ${method}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
       });
@@ -70,13 +73,12 @@ export function materialSeeds(body: any) {
         !/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(seed.tx_hash)) {
       throw new Error('CoinGecko withdrawal page contains an invalid removal.');
     }
-    if (BigInt(seed.volume_in_usd.split('.')[0]) >= 25000n) seeds.push(seed);
+    if (BigInt(seed.volume_in_usd.split('.')[0]) >= materialUsd) seeds.push(seed);
   }
-  return { seeds, truncated: body.meta.next_cursor !== null };
+  return { seeds, cursor: body.meta.next_cursor as string | null, truncated: body.meta.next_cursor !== null };
 }
 
-async function transaction(api: Provider, signature: string, index: number, trigger = false): Promise<ChainPool['transaction']> {
-  const account = poolAccounts[index];
+async function transaction(api: Provider, signature: string, account: ReturnType<typeof identities>[number], trigger = false): Promise<ChainPool['transaction']> {
   const tx = await api.rpc('getTransaction', [signature,
     { ...finalized, encoding: 'jsonParsed', maxSupportedTransactionVersion: 1 }]);
   const message = tx?.transaction?.message;
@@ -89,7 +91,7 @@ async function transaction(api: Provider, signature: string, index: number, trig
   const instructions = [...message.instructions, ...(Array.isArray(tx.meta.innerInstructions) ?
     tx.meta.innerInstructions.flatMap((group: any) => Array.isArray(group?.instructions) ? group.instructions : []) : [])];
   const instruction = instructions.find((ix) => ix?.programId === account.program && Array.isArray(ix.accounts) &&
-    ix.accounts[account.poolIndex] === watchlist.pools[index].address &&
+    ix.accounts[account.poolIndex] === account.address &&
     vaults.every((vault) => ix.accounts.includes(vault)) && (!trigger || isWithdrawal(ix.data)));
   if (!instruction) throw new Error('Finalized transaction lacks the expected pool instruction and vaults.');
   function balances(rows: any) {
@@ -120,24 +122,32 @@ async function vaultHistory(api: Provider, vault: string, start: number, cutoff:
   return { vault, closestBefore, closestAfter: { signature: 'finalized-head', slot: head, blockTime: headTime }, window };
 }
 
-export async function investigate(api: Provider, seed: Seed, provenance: Observation['provenance']) {
-  const start = at(seed.block_timestamp);
-  const cutoff = start + windowSeconds;
-  const observation: Observation = { provenance, watchlist, kind: 'withdrawal', cutoff, event: null,
+export async function investigate(api: Provider, seed: Seed, provenance: Observation['provenance'], config: WatchConfig = irene) {
+  return verify(api, at(seed.block_timestamp) + windowSeconds, provenance, config, seed);
+}
+
+export async function verify(api: Provider, cutoff: number, provenance: Observation['provenance'],
+  config: WatchConfig, seed?: Seed) {
+  const start = cutoff - windowSeconds;
+  const accounts = identities(config);
+  const watchlist = watchlistOf(config);
+  const observation: Observation = { provenance, watchlist, kind: seed ? 'withdrawal' : 'recovery', cutoff, event: null,
     pools: watchlist.pools.map((pool) => ({ ...pool, reserve: null, trades: [] })), reason: null };
   try {
-    const trigger = await transaction(api, seed.tx_hash, 0, true);
-    observation.event = withdrawal({ source: eventsUrl, seed }, { transaction: trigger, history: [] });
-    if (!observation.event) throw new Error('CoinGecko removal and finalized Solana withdrawal do not match.');
+    const trigger = seed ? await transaction(api, seed.tx_hash, accounts[0], true) : null;
+    if (seed && trigger) {
+      observation.event = withdrawal({ source: eventsEndpoint(accounts[0].address), seed }, { transaction: trigger, history: [] }, accounts[0]);
+      if (!observation.event) throw new Error('CoinGecko removal and finalized Solana withdrawal do not match.');
+    }
     const head = await api.rpc('getSlot', [finalized]);
-    if (!Number.isSafeInteger(head) || head < seed.block_number) throw new Error('Finalized Solana head is invalid.');
+    if (!Number.isSafeInteger(head) || head < (seed?.block_number ?? 1)) throw new Error('Finalized Solana head is invalid.');
     const headTime = await api.rpc('getBlockTime', [head]);
     if (!Number.isSafeInteger(headTime) || headTime <= cutoff) {
       throw new Error('Finalized Solana head has not passed the decision cutoff.');
     }
 
     for (const [index, pool] of observation.pools.entries()) {
-      const { quoteVault, tokenVault } = poolAccounts[index];
+      const { quoteVault, tokenVault } = accounts[index];
       const history = [];
       for (const vault of [quoteVault, tokenVault]) {
         history.push(await vaultHistory(api, vault, start, cutoff, head, headTime));
@@ -147,19 +157,19 @@ export async function investigate(api: Provider, seed: Seed, provenance: Observa
           quote[0].slot === quote[1]?.slot || token[0].slot === token[1]?.slot) {
         throw new Error(`${pool.name} lacks an unambiguous joint vault observation at the cutoff.`);
       }
-      const observed = quote[0].signature === trigger.signature ? trigger : await transaction(api, quote[0].signature, index);
-      const reserve = reserveAt({ transaction: observed, history }, poolAccounts[index], pool.address, cutoff);
+      const observed = trigger && quote[0].signature === trigger.signature ? trigger : await transaction(api, quote[0].signature, accounts[index]);
+      const reserve = reserveAt({ transaction: observed, history }, accounts[index], pool.address, cutoff);
       if (!reserve) throw new Error(`${pool.name} reserves could not be verified at the cutoff.`);
       pool.reserve = { ...reserve, vaultProof: { finalizedHead: { slot: head, blockTime: headTime },
         vaults: history.map(({ vault, closestBefore }) => ({ address: vault, beforeWindow: closestBefore })) } };
-      if (BigInt(reserve.quoteLamports) < 10_000_000_000n || BigInt(reserve.tokenUnits) === 0n) {
+      if (BigInt(reserve.quoteLamports) < quoteFloor || BigInt(reserve.tokenUnits) === 0n) {
         pool.tradeEvidence = 'Trade check unnecessary because reserves failed policy.';
         continue;
       }
       const body = await api.trades(pool.address, start, cutoff);
       if (!Array.isArray(body?.data) || body.data.length > 300) throw new Error('CoinGecko trade history is invalid.');
       pool.trades = tradeReferences(body.data.map((row: { attributes?: TradeRow }) =>
-        ({ ...row?.attributes, pool: pool.address })), pool.address);
+        ({ ...row?.attributes, pool: pool.address })), pool.address, config.mint);
       pool.tradeEvidence = pool.trades.some((trade) => trade.blockTime > start && trade.blockTime <= cutoff)
         ? 'Qualifying CoinGecko trade observed.' : 'No qualifying trade established by this bounded trade request.';
     }

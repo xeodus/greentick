@@ -102,3 +102,11 @@ The track asks for a working agent whose decisions are grounded in CoinGecko dat
 The authenticated IRENE scan completed successfully. The first CoinGecko page was exhausted and contained one material removal outside the 15-minute scan window. The CLI reported a quiet scan. No fresh eligible withdrawal reached the Solana verification stage during this run.
 
 The synthetic provider tests reconstruct response envelopes from the IRENE capture and exercise the same CLI from acquisition through persisted verdict. They cover a pending withdrawal across restart, incomplete pagination, one bounded vault page that fails to reach the window, HTTP 429 during discovery, duplicate suppression, and an alternate trade changing the decision from unknown to covered. The tested live investigation scope is PumpSwap-triggered IRENE withdrawals. Real-world recovery remains unverified.
+
+## Operator pilot verification
+
+The pilot verifier re-fetched the known IRENE event from CoinGecko and reconstructed both watched pools through finalized Solana RPC. It matched the withdrawal and returned `coverage_failed`. This was a historical control using fresh provider requests. A separate authenticated live scan observed one older material removal and no eligible withdrawal in its 15-minute window.
+
+The Docker demo returned both historical verdicts. Two different containers using the same test volume replayed IRENE as one incident and one deduplicated withdrawal. A mobile browser test opened the incident and checked its withdrawal and reserve evidence. An isolated provider fixture verified transactional outbox persistence, Telegram rate-limit retry after reopening SQLite, rejection of another chat's acknowledgement, and acknowledgement without resolution. No live Telegram destination was configured during verification.
+
+Before promoting the pilot, verify delivery and acknowledgement in the operator's private Telegram chat. Collect unattended reliability and operator feedback during the post-submission pilot. The current live configuration covers the IRENE trigger. Use the public baseline while the private-chat gate remains open.
