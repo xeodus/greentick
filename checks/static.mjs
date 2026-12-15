@@ -4,8 +4,8 @@ const hosted=process.argv.includes('--hosted');
 const origin=hosted?'https://greentick-wine.vercel.app':'https://desk.invalid';
 const browser=await chromium.launch({executablePath:process.env.GREENTICK_BROWSER});
 try {
-for(const width of [1440,390,320]){
- const page=await browser.newPage({viewport:{width,height:960}});
+for(const [width,height] of [[1440,960],[390,844],[375,812],[320,960]]){
+ const page=await browser.newPage({viewport:{width,height}});
  const missing=[];
  if(hosted)page.on('request',r=>{
    if(!r.url().startsWith(origin+'/')||r.url().includes('/api/'))missing.push(r.url());
@@ -23,6 +23,7 @@ for(const width of [1440,390,320]){
  expect((await page.goto(origin+'/')).status()).toBe(200);
  await expect(page.locator('.focus')).toContainText('below the 10 WSOL minimum');
  await expect(page.getByText(/alternate pool.*Raydium.*met policy/)).toBeVisible();
+ if(width>=375)await expect(page.locator(".why").filter({hasText:/Raydium/})).toBeInViewport({ratio:1});
  await capture('overview');
  await page.locator('summary').filter({hasText:'PUMP'}).click();
  await expect(page.locator('.qualifies')).toBeVisible();

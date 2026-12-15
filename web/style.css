@@ -284,3 +284,10 @@ footer{padding:28px 0;font-size:12px;color:var(--dim)}
   .logrow time{font-size:10px}
   .logrow .pill{padding-inline:6px}
 }
+/* Leave room for the alternate-pool reason with wider system fonts. */
+@media(min-width:371px) and (max-width:430px) and (max-height:850px){
+  .pagehead{margin:9px 0 8px}
+  .dossier:not(.detail) .focus{padding-block:12px}
+  .dossier:not(.detail) .reserves{padding-block:9px}
+  .decision:not([open]) .logrow{padding-block:8px}
+}
