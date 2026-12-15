@@ -20,6 +20,10 @@ node checks/static.mjs --hosted
 
 The Postgres and public suites create disposable local databases with random passwords and simulate Telegram updates. The last two commands use public HTTPS. The test harness does not exercise Neon transport or Vercel Functions.
 
+## Rehearsal safety check
+
+Before adding a dedicated bot, deploy the isolated project with GT_INTERACTIVE=0 and GT_OUTBOUND=0. Keep gt_control disabled. Run `node checks/disabled.mjs` against the rehearsal URL. Each endpoint must return the application’s paused response with no session cookie. A provider error or missing function fails this check. Keep TypeScript relative import rewriting enabled so compiled functions load the emitted JavaScript modules.
+
 ## Historical rollback
 
 Run `npm run build:public` with VITE_DEMO_UI unset, then `node scripts/stage-history.mjs`. Inspect the printed staging directory. It contains only static files and routing headers. Deploy that directory to the historical project after authorization. Never upload a working tree containing local credentials. Recheck asset hashes and signed-out browser behaviour.
