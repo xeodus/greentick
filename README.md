@@ -7,9 +7,21 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 | IRENE | $38,593.23 | Open an incident. Both watched pools failed reserves. |
 | PUMP | $1,075,742.14 | No page. A different watched pool met reserves and traded within the window. |
 
+## Try the dashboard
+
+With Node.js 24.4+ and npm, run the following from a clean checkout. Open http://127.0.0.1:3000 and compare the two decisions. Expand PUMP to inspect the qualifying pool, then review the IRENE incident and its source transactions. No credentials, wallet or Telegram account are needed.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+For a standalone historical site, run `npm run build:public`. Serve `public-dist` with the routes in `vercel.json`. Historical pages use saved evidence and never scan live markets.
+
 ## Try the demo
 
-Use Node.js 24 or later. The CLI has no package dependencies. The following command runs both real historical replays, then demonstrates insufficient evidence and recovery with labeled synthetic fixtures. It uses an isolated temporary SQLite database and requires no credentials.
+Use Node.js 24.4 or later. The CLI has no package dependencies. The following command runs both real historical replays, then demonstrates insufficient evidence and recovery with labeled synthetic fixtures. It uses an isolated temporary SQLite database and requires no credentials.
 
 ```sh
 node demo.mjs
@@ -32,7 +44,7 @@ node --env-file=.env watch.ts --watchlist irene --once
 node --env-file=.env watch.ts --watchlist irene
 ```
 
-The live command scans the first CoinGecko removal page for the fixed IRENE PumpSwap trigger and investigates at most three eligible withdrawals per cycle. It checks the preceding 15 minutes and waits for the five-minute decision cutoff and finalized chain head. Without `--once`, it repeats after 60 seconds. Use one foreground monitor per state file and stop it with Ctrl-C. `--json` emits one JSON object per result or status.
+The live command scans up to three CoinGecko removal pages for the fixed IRENE PumpSwap trigger and investigates at most three eligible withdrawals per cycle. It checks the preceding 15 minutes and waits for the five-minute decision cutoff and finalized chain head. Without `--once`, it repeats after 60 seconds. Use one foreground monitor per state file and stop it with Ctrl-C. `--json` emits one JSON object per result or status.
 
 Queued investigations survive restart. An inconclusive investigation retries until it leaves the 15-minute scan window, after which the CLI reports that it expired. GreenTick reports partial event scans and keeps prior incidents when evidence is missing or history is incomplete. A quiet scan describes the bounded window and configured trigger. The live monitor handles initial withdrawal decisions. Recovery is demonstrated with labeled synthetic evidence.
 
@@ -52,11 +64,9 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 
 ## Demo video and screenshots
 
-[Download the narrated demo](assets/greentick-demo.mp4)
-
-| IRENE historical incident | PUMP historical no-page decision | Synthetic unavailable evidence |
-| --- | --- | --- |
-| ![IRENE CLI opens an incident](assets/irene.png) | ![PUMP CLI records coverage without paging](assets/pump.png) | ![The CLI returns unknown and preserves the open incident](assets/unknown.png) |
+![Historical decisions](assets/overview.png)
+![PUMP alternate coverage](assets/alternate.png)
+![IRENE incident evidence](assets/incident.png)
 
 ## Operator pilot
 

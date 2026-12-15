@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.4.0" },
+  "engines": {
+    "node": ">=24.4.0"
+  },
   "scripts": {
     "test": "node --test",
     "typecheck": "tsc --noEmit",
@@ -11,9 +13,13 @@
     "start": "node service.ts",
     "test:integration": "node --test test/watch.test.mjs test/pilot.test.mjs",
     "test:browser": "playwright test",
-    "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs"
+    "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs",
+    "build:public": "vite build web --mode historical --outDir ../public-dist --emptyOutDir && node scripts/history.mjs && node checks/history.mjs"
   },
-  "dependencies": { "react": "19.2.4", "react-dom": "19.2.4" },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
     "@types/node": "^24.0.0",

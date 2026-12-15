@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Report, Health } from '../pilot-store.ts';
@@ -14,6 +15,7 @@ type Overview = Context & {
   gaps: {start: number; end: number; reason: string}[]; delivery: {status: string; count: number}[];
 };
 type Detail = Context & { incident: Incident; evidence: Report[]; verified: Report | null };
+const hosted = import.meta.env.MODE === 'historical';
 const id = /^\/incidents\/([a-f0-9]{24})$/.exec(location.pathname)?.[1];
 const settings = location.pathname === '/watchlists/irene';
 const usd = (value?: string) => value ? Number(value).toLocaleString('en-US',{style:'currency',currency:'USD'}) : 'Unavailable';
@@ -271,12 +273,12 @@ function App() {
     let timer:ReturnType<typeof setTimeout>;
     async function refresh() {
       try {
-        const res=await fetch(id?'/api/incidents/'+id:'/api/overview',{signal:cancel.signal});
+        const res=await fetch(hosted ? '/history/'+(id??'overview')+'.json' : id?'/api/incidents/'+id:'/api/overview',{signal:cancel.signal});
         if(!res.ok) throw Error();
         setView(await res.json());
         setError(false);
       } catch {if(!cancel.signal.aborted) setError(true);}
-      if(!cancel.signal.aborted) timer=setTimeout(refresh,15000);
+      if(!hosted && !cancel.signal.aborted) timer=setTimeout(refresh,15000);
     }
     void refresh();
     return ()=>{cancel.abort();clearTimeout(timer);};

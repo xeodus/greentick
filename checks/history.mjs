@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read = name=>JSON.parse(readFileSync('public-dist/history/'+name+'.json'));
+const v=read('overview');
+assert.equal(v.mode,'demo');
+assert.deepEqual(v.activity.map(x=>x.decision),['coverage_failed','coverage_maintained']);
+assert.equal(v.incidents.length,1);
+const detail=read(v.incidents[0].id);
+assert.equal(detail.incident.status,'open');
+assert.equal(detail.verified.decision,'coverage_failed');
+assert.ok(detail.evidence.length);
+assert.ok(v.activity.every(x=>x.provenance==='historical'));
