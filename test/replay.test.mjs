@@ -77,7 +77,7 @@ test('synthetic unavailable and stale evidence preserve an already open incident
 test('a missing saved capture in the historical replay leaves its own incident open', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'greentick-capture-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json']) {
+  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'lifecycle.ts', 'gate-1-events.json', 'gate-1-rpc.json']) {
     copyFileSync(join(root, file), join(dir, file));
   }
   cpSync(join(root, 'config'), join(dir, 'config'), {recursive: true});
@@ -137,7 +137,7 @@ test('synthetic recovery cannot resolve a historical incident in the same state 
 test('historical PUMP records coverage without an incident and keeps IRENE isolated', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'greentick-pump-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'gate-1-events.json', 'gate-1-rpc.json', 'gate-1-pump.json']) {
+  for (const file of ['replay.ts', 'brief.ts', 'watch-config.ts', 'evidence.ts', 'policy.ts', 'state.ts', 'lifecycle.ts', 'gate-1-events.json', 'gate-1-rpc.json', 'gate-1-pump.json']) {
     copyFileSync(join(root, file), join(dir, file));
   }
   cpSync(join(root, 'config'), join(dir, 'config'), {recursive: true});

@@ -1,11 +1,16 @@
 import {chromium,expect} from '@playwright/test';
 import config from '../vercel.json' with {type:'json'};
+const hosted=process.argv.includes('--hosted');
+const origin=hosted?'https://greentick-wine.vercel.app':'https://desk.invalid';
 const browser=await chromium.launch({executablePath:process.env.GREENTICK_BROWSER});
 try {
 for(const width of [1440,390,320]){
  const page=await browser.newPage({viewport:{width,height:960}});
  const missing=[];
- await page.route('**/*',route=>{
+ if(hosted)page.on('request',r=>{
+   if(!r.url().startsWith(origin+'/')||r.url().includes('/api/'))missing.push(r.url());
+ });
+ else await page.route('**/*',route=>{
    const path=new URL(route.request().url()).pathname;
    const file=path==='/' || config.rewrites.some(r=>new RegExp('^'+r.source.replace(':id','[a-f0-9]+')+'$').test(path))?'/index.html':path;
    if(!/^\/(assets\/|history\/|index.html)/.test(file)){missing.push(path);return route.abort();}
@@ -15,7 +20,7 @@ for(const width of [1440,390,320]){
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
    if(process.env.CAPTURE && width===1440)await page.screenshot({path:'assets/'+name+'.png',fullPage:true});
  };
- await page.goto('https://desk.invalid/');
+ expect((await page.goto(origin+'/')).status()).toBe(200);
  await expect(page.locator('.focus')).toContainText('below the 10 WSOL minimum');
  await expect(page.getByText(/alternate pool.*Raydium.*met policy/)).toBeVisible();
  await capture('overview');
@@ -27,6 +32,8 @@ for(const width of [1440,390,320]){
  await page.locator('summary').filter({hasText:'Timeline'}).click();
  await expect(page.getByRole('link',{name:/Withdrawal transaction/})).toHaveAttribute('href',/^https:\/\/solscan.io\/tx\//);
  await capture('incident');
+ await page.goto(origin+'/watchlists/irene');
+ await expect(page.getByText('Watched pools',{exact:true})).toBeVisible();
  expect(missing).toEqual([]);
  await page.close();
  console.log('Historical navigation passed',width);

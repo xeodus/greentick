@@ -1,0 +1,14 @@
+.try,.demo{margin:20px 0;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.try,.demo form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.try span,.demo p,.demo label{color:var(--sub)}
+.demo small,.try a,.demo a{color:var(--green)}
+.demo h2{margin:12px 0 6px;font-size:21px;letter-spacing:-.5px}
+.demo p{max-width:70ch;margin:8px 0 16px}
+.demo form{justify-content:flex-start;align-items:end}
+.demo button,.demo input{padding:10px 16px;border:1px solid var(--line);border-radius:7px;background:var(--green);color:var(--bg);font-weight:600}
+.demo button.plain,.demo input{color:var(--ink);background:var(--bg)}
+.demo input{display:block;margin-top:6px;letter-spacing:.25em;width:160px}
+.demo button:disabled{opacity:.65;cursor:wait}
+.demo [role=status]{margin-inline:10px}
+.demo .split{flex-wrap:wrap}
+.demo .warn{color:var(--amber)}

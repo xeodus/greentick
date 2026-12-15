@@ -8,8 +8,21 @@
     "strict": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["node"]
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "allowJs": true
   },
-  "include": ["*.ts", "web/**/*.tsx", "test/*.ts"]
+  "include": [
+    "*.ts",
+    "web/**/*.tsx",
+    "test/*.ts",
+    "judge/**/*.ts",
+    "api/**/*.ts"
+  ]
 }

@@ -9,7 +9,8 @@ export function reproduce(folder, sources) {
   const temp = mkdtempSync(join(tmpdir(),'greentick-original-'));
   const sub = 'backtest/cohort-v2/'+folder;
   try {
-    for (const item of ['config/irene.json','backtest','brief.ts','state.ts','replay.ts','watch-config.ts']) {
+    cpSync(new URL('frozen/state.ts',import.meta.url),join(temp,'state.ts'));
+    for (const item of ['config/irene.json','backtest','brief.ts','replay.ts','watch-config.ts']) {
       cpSync(new URL(item,root),join(temp,item),{recursive:true});
     }
     for (const item of ['live-evidence.ts','cutoff.ts','policy.ts','evidence.ts',...sources,sub+'/check.mjs']) {

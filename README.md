@@ -7,6 +7,10 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 | IRENE | $38,593.23 | Open an incident. Both watched pools failed reserves. |
 | PUMP | $1,075,742.14 | No page. A different watched pool met reserves and traded within the window. |
 
+[Open the public dashboard](https://greentick-wine.vercel.app) · [Watch the narrated historical walkthrough](assets/judge-walkthrough.mp4)
+
+The public site serves historical evidence. Telegram acknowledgement was rehearsed privately. The separate self-service Telegram candidate has local tests with simulated accounts and requires hosted verification. See the [release runbook](RELEASE.md).
+
 ## Try the dashboard
 
 With Node.js 24.4+ and npm, run the following from a clean checkout. Open http://127.0.0.1:3000 and compare the two decisions. Expand PUMP to inspect the qualifying pool, then review the IRENE incident and its source transactions. No credentials, wallet or Telegram account are needed.
@@ -62,6 +66,10 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 
 [Decision policy](gate-1-policy.md) · [Evidence and provider reproduction](gate-1-evidence.md)
 
+## Hackathon work since December 1
+
+This release includes the Solana investigation and evidence path, reproducible historical controls, the operator console, a bounded monitor, private Telegram rehearsal and a hosted historical dashboard. In a separate six-hour IRENE pilot, 356 complete scans observed no eligible new withdrawal. This gives no live verdict latency or detection recall estimate. Recovery evidence is synthetic. The two historical controls were selected examples.
+
 ## Demo video and screenshots
 
 ![Historical decisions](assets/overview.png)
@@ -80,7 +88,7 @@ The pilot checks IRENE by default. To rehearse a second configuration, use `node
 
 Live discovery reads up to three pages per cycle, overlaps 15 minutes, and investigates at most three withdrawals per cycle. Incomplete scans and detected gaps appear in the watchlist view. A known incident stays open when further evidence is inconclusive. Telegram delivery is durable, and an ambiguous send can repeat with the same incident ID. Recovery checks run behind queued withdrawals and require fresh qualifying evidence. The browser displays both stored policy reasons and the latest monitoring health.
 
-Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The release at `1984c9a` remains the hackathon fallback until the expanded Telegram workflow has been demonstrated with the private operator chat.
+Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The original CLI is preserved at `1984c9a`. The hosted historical dashboard is the current fallback for the self-service Telegram candidate.
 
 ### Continuous private commands
 

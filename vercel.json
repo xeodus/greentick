@@ -2,12 +2,56 @@
   "buildCommand": "npm run build:public",
   "outputDirectory": "public-dist",
   "rewrites": [
-    {"source":"/incidents/:id","destination":"/index.html"},
-    {"source":"/watchlists/irene","destination":"/index.html"}
+    {
+      "source": "/incidents/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/watchlists/irene",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo/incidents/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    }
   ],
-  "headers": [{"source":"/(.*)","headers":[
-    {"key":"Referrer-Policy","value":"no-referrer"},
-    {"key":"X-Content-Type-Options","value":"nosniff"},
-    {"key":"Content-Security-Policy","value":"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}
-  ]}]
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{gate-1-events.json,gate-1-rpc.json,config/irene.json}",
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/internal/cleanup",
+      "schedule": "30 2 * * *"
+    }
+  ]
 }

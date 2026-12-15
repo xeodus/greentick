@@ -175,11 +175,14 @@ export function tradeReferences(rows: TradeRow[], pool: string, mint = irene.min
 
 export function loadObservation(fixturePath?: string, replayCase = 'irene'): Observation {
   if (replayCase === 'pump') return loadPumpObservation();
-  const fixture = fixturePath ? readJson<Fixture>(fixturePath) : null;
-  const provenance = fixturePath ? 'synthetic' : 'historical';
+  return buildObservation(fixturePath ? readJson<Fixture>(fixturePath) : null, Boolean(fixturePath));
+}
+
+export function buildObservation(fixture: Fixture|null, synthetic=true): Observation {
+  const provenance = synthetic ? 'synthetic' : 'historical';
   const kind = fixture?.kind === 'recovery' ? 'recovery' : 'withdrawal';
-  const coinGecko = fixturePath ? fixture?.coinGecko : readJson<CoinGeckoCapture>(new URL('./gate-1-events.json', import.meta.url));
-  const solana = fixturePath ? fixture?.solana : readJson<ChainCapture>(new URL('./gate-1-rpc.json', import.meta.url));
+  const coinGecko = synthetic ? fixture?.coinGecko : readJson<CoinGeckoCapture>(new URL('./gate-1-events.json', import.meta.url));
+  const solana = synthetic ? fixture?.solana : readJson<ChainCapture>(new URL('./gate-1-rpc.json', import.meta.url));
   const cutoff = solana?.source === rpcUrl ? at(solana.cutoff) : NaN;
   const event = kind === 'withdrawal' && solana?.source === rpcUrl ? withdrawal(coinGecko ?? null, solana.pump) : null;
   const pools = watchlist.pools.map((pool, index) => ({
@@ -189,7 +192,7 @@ export function loadObservation(fixturePath?: string, replayCase = 'irene'): Obs
     trades: tradeReferences(Array.isArray(fixture?.trades) ? fixture.trades : [], pool.address),
   }));
   let reason = null;
-  if (fixturePath && fixture?.provenance !== 'synthetic') reason = 'Fixture evidence must be labeled synthetic.';
+  if (synthetic && fixture?.provenance !== 'synthetic') reason = 'Fixture evidence must be labeled synthetic.';
   else if (kind === 'withdrawal' && !event) reason = 'CoinGecko withdrawal or matching finalized Solana evidence is missing or invalid.';
   else if (!Number.isSafeInteger(cutoff) || (event && cutoff !== event.blockTime + windowSeconds)) {
     reason = 'Reserve evidence is stale or the five-minute cutoff is invalid.';

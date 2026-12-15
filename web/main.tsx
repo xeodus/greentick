@@ -5,6 +5,7 @@ import type { Report, Health } from '../pilot-store.ts';
 import type { WatchlistState } from '../state.ts';
 import { Reserves, wsol } from './Reserves.tsx';
 import './style.css';
+import {Demo,Invite} from './Demo.tsx';
 
 type Incident = WatchlistState['incidents'][number] & {
   acknowledgedAt: number | null; provenance: string; verified?: Report | null;
@@ -14,8 +15,10 @@ type Overview = Context & {
   watchlist: Report['watchlist']; activity: Report[]; incidents: Incident[];
   gaps: {start: number; end: number; reason: string}[]; delivery: {status: string; count: number}[];
 };
-type Detail = Context & { incident: Incident; evidence: Report[]; verified: Report | null };
+export type Detail = Context & { incident: Incident; evidence: Report[]; verified: Report | null };
 const hosted = import.meta.env.MODE === 'historical';
+const interactive=hosted && import.meta.env.VITE_DEMO_UI==='1';
+const demoRoute=interactive && location.pathname.startsWith('/demo');
 const id = /^\/incidents\/([a-f0-9]{24})$/.exec(location.pathname)?.[1];
 const settings = location.pathname === '/watchlists/irene';
 const usd = (value?: string) => value ? Number(value).toLocaleString('en-US',{style:'currency',currency:'USD'}) : 'Unavailable';
@@ -214,6 +217,7 @@ function Queue({view:v}:{view:Overview}) {
       {!v.stale && v.health?.status==='complete' && v.health.quiet && <span>No eligible withdrawal observed</span>}
       {(v.stale||v.health?.status!=='complete') && <a className="warn" href="/watchlists/irene">Review scan status →</a>}</div>}
     <DecisionLog view={v}/>
+    {interactive&&<Invite/>}
     {resolved.length>0 && <section className="list"><h2>Resolved incidents</h2>{resolved.map(i=>
       <a className="closed" key={i.id} href={'/incidents/'+i.id}>{usd(i.openingEvent.volumeUsd)} · {date(i.recovery?.resolvedAt)} <Ack incident={i}/> →</a>)}</section>}
   </>;
@@ -223,7 +227,7 @@ function Investigation({view:v}:{view:Detail}) {
   const {incident:i,verified:r,evidence}=v;
   const latest=evidence[0];
   return <>
-    <a className="back" href="/">← Liquidity monitor</a>
+    {!demoRoute&&<a className="back" href="/">← Liquidity monitor</a>}
     <div className="workspace dossier detail"><Focus incident={i} verified={r} detail/>
       {r && <Reserves item={r} floor={v.limits.floor}/>}</div>
     {v.stale && v.mode==='live' && <p className="warn">Scan overdue. Last complete scan · {date(v.health?.completeAt)}</p>}
@@ -269,6 +273,7 @@ function App() {
   const [view,setView]=useState<Overview|Detail>();
   const [error,setError]=useState(false);
   useEffect(()=>{
+    if(demoRoute)return;
     const cancel=new AbortController();
     let timer:ReturnType<typeof setTimeout>;
     async function refresh() {
@@ -291,9 +296,9 @@ function App() {
   </div></header>
   <main className="frame">
     {error && <p className="warn" role="alert">Unable to refresh. {view?'Showing the last saved evidence.':'Check your access or try again.'}</p>}
-    {view?('incident' in view?<Investigation view={view}/>:settings?<Watchlist view={view}/>:<Queue view={view}/>):
+    {demoRoute?<Demo render={detail=><Investigation view={detail}/>}/>:view?('incident' in view?<Investigation view={view}/>:settings?<Watchlist view={view}/>:<Queue view={view}/>):
       !error && <p role="status">Loading decisions…</p>}
   </main>
-  <footer className="frame">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · Coverage applies only to watched pools. It does not measure executable depth.</footer></>;
+  <footer className="frame">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Coverage applies only to watched pools. It does not measure executable depth.</footer></>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

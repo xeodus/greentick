@@ -1,0 +1,171 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {cluster} from './cluster.mjs';
+import {harness} from './simulation.mjs';
+
+test('public API, real Postgres, simulated Telegram',()=>cluster(async pool=>{
+ const {handle,origin,calls,config,start,hook,message,callback}=harness(pool);
+ const ask=async(cookie,path,body,host=origin)=>{
+  const r=await handle(new Request(origin+'/api/demo/'+path,{method:body?'POST':'GET',
+    headers:{origin:host,cookie,'content-type':'application/json'},body:JSON.stringify(body)}));
+  return {cookie:r.headers.get('set-cookie')?.split(';')[0],status:r.status,...await r.json()};
+ };
+ assert.equal((await ask('','session',{})).status,503);
+ await pool.query('UPDATE gt_control SET enabled=true');
+ assert.equal((await ask('','session',{},'https://other.invalid')).status,403);
+ assert.equal((await handle(new Request(origin+'/api/telegram/webhook',{method:'POST',body:'{}'}))).status,403);
+ const visitor=async chat=>{
+  const {cookie}=await ask('','session',{});
+  const {link}=await ask(cookie,'pair',{});
+  const code=await start(chat,link);
+  assert.ok(code);
+  assert.equal((await ask(cookie,'confirm',{code})).connected,true);
+  assert.equal((await ask(cookie,'confirm',{code})).status,400);
+  return cookie;
+ };
+ const [a,b]=await Promise.all([visitor(11),visitor(22)]);
+ const run={key:randomUUID()};
+ const [x,y,z]=await Promise.all([a,a,b].map(c=>ask(c,'investigations',run)));
+ assert.ok(x.id);
+ assert.equal(x.id,y.id);
+ assert.notEqual(x.id,z.id);
+ assert.equal(calls.filter(c=>c.reply_markup).length,2);
+ const path='incidents/'+x.incident.id;
+ assert.equal((await ask(b,path)).status,404);
+ assert.equal((await ask(b,'investigations/'+x.id)).status,404);
+ assert.equal((await ask(b,path+'/recover',{})).status,404);
+ assert.equal((await ask(a,path+'/recover',{})).status,409);
+ assert.equal((await ask(a,'investigations',{key:randomUUID()})).status,429);
+ const mid=calls.findIndex(c=>c.chat_id==='11'&&c.reply_markup)+1;
+ await hook(callback(11,mid,22));
+ await hook(callback(22,mid));
+ const wrong=callback(11,mid);
+ wrong.callback_query.message.message_id++;
+ await hook(wrong);
+ assert.equal((await ask(a,path)).incident.acknowledgedAt,null);
+ await hook(message(11,'/help'),105);
+ await hook(callback(11,mid),105);
+ assert.equal((await ask(a,path)).incident.acknowledgedAt,null,'duplicate update cannot be reused for a new action');
+ const send=config.send;
+ config.send=async(m,d)=>m==='editMessageText'?{ok:false,error_code:400}:send(m,d);
+ await hook(callback(11,mid),101);
+ const first=(await ask(a,path)).incident;
+ assert.ok(first.acknowledgedAt);
+ assert.equal(first.status,'open');
+ config.send=send;
+ await hook(callback(11,mid),101);
+ await hook(callback(11,mid));
+ assert.equal((await ask(a,path)).incident.acknowledgedAt,first.acknowledgedAt);
+ assert.ok(calls.some(c=>c.method==='editMessageText' && c.message_id===mid && !c.reply_markup.inline_keyboard.length));
+ assert.equal((await ask(b,'investigations/'+z.id)).incident.acknowledgedAt,null);
+ for(const r of await Promise.all([1,2].map(()=>ask(a,path+'/recover',{})))){
+  assert.equal(r.incident.status,'resolved');
+  assert.equal(r.evidence.length,2);
+ }
+ await ask(a,'disconnect',{});
+ assert.equal((await ask(a,path)).status,401);
+ await hook(message(22,'/disconnect'));
+ assert.equal((await ask(b,'session')).status,401);
+ const c=await visitor(11);
+ config.send=async()=>{throw Error('ambiguous')};
+ const u=await ask(c,'investigations',{key:randomUUID()});
+ assert.equal(u.delivery,'uncertain');
+ assert.equal((await ask(c,'deliveries/'+u.id+'/retry',{})).status,409);
+ config.send=send;
+ const d=await visitor(33);
+ config.send=async()=>({ok:false,error_code:429,parameters:{retry_after:45}});
+ const f=await ask(d,'investigations',{key:randomUUID()});
+ assert.equal(f.delivery,'retryable_failure');
+ assert.equal((await ask(d,'deliveries/'+f.id+'/retry',{})).status,409);
+ await pool.query("UPDATE gt_runs SET due=now()-interval '5 seconds'");
+ config.send=send;
+ assert.equal((await ask(d,'deliveries/'+f.id+'/retry',{})).delivery,'accepted');
+ await pool.query("UPDATE gt_sessions SET expires=now()-interval '1 hour'");
+ assert.equal((await ask(c,'session')).status,401);
+ assert.equal((await handle(new Request(origin+'/api/internal/cleanup',{headers:{authorization:'Bearer cleanup'}}))).status,200);
+ assert.equal((await pool.query('SELECT * FROM gt_sessions')).rowCount,0);
+}));
+
+test('pairing boundaries, interrupted sends, early callbacks and rollback',()=>cluster(async pool=>{
+ const {handle,origin,hook,calls,config,message,start,callback}=harness(pool);
+ const req=async(cookie,route,data={})=>{
+  const res=await handle(new Request(origin+'/api/demo/'+route,{method:'POST',body:JSON.stringify(data),headers:{
+   'content-type':'application/json',cookie,origin
+  }}));
+  return {http:res.status,cookie:res.headers.get('set-cookie')?.split(';')[0],...await res.json()};
+ };
+ await pool.query('UPDATE gt_control SET enabled=true');
+ const a=(await req('','session')).cookie,b=(await req('','session')).cookie;
+ const {link}=await req(a,'pair');
+ const code=await start(121,link);
+ assert.equal((await req(b,'confirm',{code})).http,400);
+ await start(122,link);
+ assert.ok(!calls.at(-1).text.includes(code));
+ await pool.query("UPDATE gt_pairs SET expires=now()-interval '1 minute'");
+ assert.equal((await req(a,'confirm',{code})).http,400);
+ const bad=await start(121,(await req(a,'pair')).link);
+ for(let i=0;i<5;i++)assert.equal((await req(a,'confirm',{code:'000000'})).http,400);
+ assert.equal((await req(a,'confirm',{code:bad})).http,400);
+ const c1=await start(121,(await req(a,'pair')).link),c2=await start(121,(await req(b,'pair')).link);
+ const result=await Promise.all([req(a,'confirm',{code:c1}),req(b,'confirm',{code:c2})]);
+ assert.equal(result.filter(r=>r.connected).length,1);
+ const sid=result[0].connected?a:b;
+ const prev=calls.length;
+ await hook(message(121,'/help'),550);
+ await hook(message(121,'/help'),550);
+ assert.equal(calls.length,prev+1);
+ assert.match(calls.at(-1).text,/disconnect/);
+ assert.equal((await req(sid,'investigations',{key:randomUUID(),chat_id:'999'})).http,400);
+ const key=randomUUID(),send=config.send;
+ let early;
+ config.send=async(method,data)=>{
+  const result=await send(method,data);
+  if(method==='sendMessage'){
+   early=hook(callback(121,result.result.message_id));
+   await new Promise(r=>setTimeout(r,60));
+  }
+  return result;
+ };
+ const run=await req(sid,'investigations',{key});
+ assert.equal(run.delivery,'accepted');
+ assert.equal((await early).status,200);
+ assert.ok((await req(sid,'investigations',{key})).incident.acknowledgedAt);
+ assert.equal((await req(sid,'investigations',{key})).id,run.id);
+ await pool.query("UPDATE gt_runs SET created=now()-interval '2 minutes'");
+ config.send=async()=>({ok:false,error_code:403});
+ const perm=await req(sid,'investigations',{key:randomUUID()});
+ assert.equal(perm.delivery,'permanent_failure');
+ await pool.query("UPDATE gt_runs SET delivery='sending',due=now()-interval '1 minute' WHERE id=$1",[perm.id]);
+ assert.equal((await req(sid,'deliveries/'+perm.id+'/retry')).http,409);
+ await pool.query('UPDATE gt_control SET enabled=false');
+ assert.equal((await req(sid,'investigations',{key})).http,503);
+ const count=calls.length;
+ await hook(message(121,'/status'));
+ assert.equal(calls.length,count);
+}));
+
+test('crash after Telegram acceptance cannot resend or acknowledge an unproven message',()=>cluster(async pool=>{
+ const {handle,origin,calls,start,ack}=harness(pool);
+ await pool.query('UPDATE gt_control SET enabled=true');
+ let cookie='';
+ const call=async (path,data={})=>{
+   const res=await handle(new Request(origin+'/api/demo/'+path,{method:'POST',headers:{cookie,origin,
+     'content-type':'application/json'},body:JSON.stringify(data)}));
+   cookie=res.headers.get('set-cookie')?.split(';')[0]??cookie;
+   return {http:res.status,...await res.json()};
+ };
+ await call('session');
+ const {link}=await call('pair');
+ await call('confirm',{code:await start(41,link)});
+ await pool.query(`ALTER TABLE gt_runs ADD CONSTRAINT interrupt_delivery CHECK (delivery<>'accepted')`);
+ const key=randomUUID();
+ assert.equal((await call('investigations',{key})).http,503);
+ await pool.query("ALTER TABLE gt_runs DROP CONSTRAINT interrupt_delivery; UPDATE gt_runs SET due=now()-interval '1 minute'");
+ await ack(41);
+ const uncertain=await call('investigations',{key});
+ assert.equal(uncertain.delivery,'uncertain');
+ assert.equal(uncertain.incident.acknowledgedAt,null);
+ assert.equal((await call('deliveries/'+uncertain.id+'/retry')).http,409);
+ assert.equal(calls.filter(c=>c.reply_markup).length,1);
+}));

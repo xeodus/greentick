@@ -14,9 +14,14 @@
     "test:integration": "node --test test/watch.test.mjs test/pilot.test.mjs",
     "test:browser": "playwright test",
     "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs",
-    "build:public": "vite build web --mode historical --outDir ../public-dist --emptyOutDir && node scripts/history.mjs && node checks/history.mjs"
+    "build:public": "vite build web --mode historical --outDir ../public-dist --emptyOutDir && node scripts/history.mjs && node checks/history.mjs",
+    "test:public": "npm run build:public && node checks/static.mjs && npm run build:interactive && node checks/public.mjs && npm run build:public",
+    "test:postgres": "node --test checks/postgres.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "build:interactive": "VITE_DEMO_UI=1 npm run build:public"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -25,6 +30,8 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "pg": "^8.23.1",
     "typescript": "^5.9.0",
     "vite": "^8.0.0"
   }
