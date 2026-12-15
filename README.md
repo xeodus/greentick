@@ -7,7 +7,7 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 | IRENE | $38,593.23 | Open an incident. Both watched pools failed reserves. |
 | PUMP | $1,075,742.14 | No page. A different watched pool met reserves and traded within the window. |
 
-[Open GreenTick](https://greentick-rehearsal.vercel.app/) · [Watch the 86-second historical walkthrough](https://youtu.be/iKAQmaVzePU) · [Replay-only fallback](https://greentick-wine.vercel.app/)
+[Open GreenTick](https://greentick-rehearsal.vercel.app/) · [Watch the 1:39 demo](https://youtu.be/o3G0dJUMpMc) · [Replay-only fallback](https://greentick-wine.vercel.app/)
 
 Start with the two historical decisions. Review IRENE’s evidence, then expand PUMP to see which pool kept coverage. No login or wallet is required.
 
