@@ -279,3 +279,19 @@ test('release pause quarantines unsent work, preserves accepted reviews and tole
   assert.equal(calls.length,0);
  }
 }));
+
+test('audience change refuses unsettled work and expires old sessions and pairing challenges',()=>cluster(async pool=>{
+ const {expireRehearsal}=await import('../scripts/expire-rehearsal.mjs');
+ const binding=randomUUID();
+ await pool.query("INSERT INTO gt_sessions(sid,binding,chat) VALUES('local',$1,'111')",[binding]);
+ await pool.query("INSERT INTO gt_pairs(sid,token) VALUES('local','fixture')");
+ await pool.query("INSERT INTO gt_runs(id,binding,request,incident,state,evidence) VALUES($1,$2,$3,'fixture','{}','[]')",[randomUUID(),binding,randomUUID()]);
+ const active=async()=> (await pool.query('SELECT (SELECT count(*) FROM gt_sessions WHERE expires>now()) + (SELECT count(*) FROM gt_pairs WHERE expires>now()) AS n')).rows[0].n;
+ await assert.rejects(expireRehearsal(pool),/Unsettled/);
+ assert.equal(await active(),'2');
+ await pool.query("UPDATE gt_runs SET delivery='accepted',message=1,ack=now()");
+ await expireRehearsal(pool);
+ await expireRehearsal(pool);
+ assert.equal(await active(),'0');
+ assert.equal((await pool.query('SELECT 1 FROM gt_runs WHERE ack IS NOT NULL')).rowCount,1);
+}));

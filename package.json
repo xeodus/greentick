@@ -16,7 +16,7 @@
     "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs",
     "build:public": "vite build web --mode historical --outDir ../public-dist --emptyOutDir && node scripts/history.mjs && node checks/history.mjs",
     "test:public": "npm run build:public && node checks/static.mjs && npm run build:interactive && node checks/public.mjs && npm run build:public",
-    "test:postgres": "node --test checks/postgres.mjs",
+    "test:postgres": "node --test --test-concurrency=1 checks/postgres.mjs checks/entry-isolation.mjs",
     "migrate": "node scripts/migrate.mjs",
     "build:interactive": "VITE_DEMO_UI=1 npm run build:public"
   },

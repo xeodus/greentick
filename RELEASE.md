@@ -1,6 +1,6 @@
 # GreenTick judge release
 
-[Open the signed-out historical dashboard](https://greentick-wine.vercel.app). The public release contains static evidence only. The hosted dashboard does not connect to Telegram. The private operator bot is a separate system.
+[Open the signed-out historical dashboard](https://greentick-wine.vercel.app). The [interactive demo](https://greentick-rehearsal.vercel.app/) also supports optional synthetic alerts in a visitor’s own Telegram chat. The private operator bot is a separate system.
 
 ## Reproduce
 
@@ -60,7 +60,7 @@ If Vercel holds the production secrets, use a controlled, one-time production bu
 
 ### Public candidate and release checks
 
-Keep GT_ACCESS_MODE=restricted on the rehearsal project. A production deployment can accept fresh visitors only with GT_ACCESS_MODE=public, GT_INTERACTIVE=1 and the database enabled. Public mode requires GT_INVITATION, GT_GUEST_HASH and GT_REHEARSAL_UNTIL to be absent or empty. Mixed settings and unknown modes pause access. GT_OUTBOUND=1 enables Telegram. Preserve the canonical origin, webhook secret, session cookies, pairing challenge and usage limits. Never put server settings in VITE variables.
+Use GT_ACCESS_MODE=restricted for invitation-only rehearsals. A production deployment can accept fresh visitors only with GT_ACCESS_MODE=public, GT_INTERACTIVE=1 and the database enabled. Public mode requires GT_INVITATION, GT_GUEST_HASH and GT_REHEARSAL_UNTIL to be absent or empty. Mixed settings and unknown modes pause access. GT_OUTBOUND=1 enables Telegram. Preserve the canonical origin, webhook secret, session cookies, pairing challenge and usage limits. Never put server settings in VITE variables.
 
 Before switching audiences, keep the historical deployment available and save redacted rehearsal results. Use a clean demo database or revoke rehearsal sessions and challenges under the rollback procedure. Confirm old deployments cannot send. Keep a single webhook destination for the dedicated bot. Run preflight on the intended origin and confirm the configured bot destination before enabling sends. Do not promote an invitation-only deployment as public onboarding.
 
@@ -71,4 +71,6 @@ Before switching audiences, keep the historical deployment available and save re
 
 ### Evidence on 15 December 2026
 
-The restricted rehearsal on d8e2f31 had two successful starts 250 ms apart. Both browsers read distinct incidents before either webhook and both recoveries succeeded. The owner later disconnected, paired again and reopened the same link. The hosted read changed from HTTP 200 to 404 at 11:38 UTC. Reciprocal cross-user denials remain simulated. The new public mode has local evidence only. The disposable Postgres and simulated Telegram checks cover two-way browser denial, reconnect, independent recovery and a paused dashboard. These checks do not prove hosted rollback or public phone onboarding.
+The restricted rehearsal on d8e2f31 had two successful starts 250 ms apart. Both browsers read distinct incidents before either webhook and both recoveries succeeded. The owner later disconnected, paired again and reopened the same link. The hosted read changed from HTTP 200 to 404 at 11:38 UTC. Reciprocal cross-user denials remain simulated. For this synthetic demo the release decision accepted that earlier two-person rehearsal plus two-way automated isolation checks. The disposable Postgres and simulated Telegram checks cover two-way browser denial, reconnect, independent recovery and a paused dashboard. The public entry test also restarts the application process between request batches and uses identical message numbers in separate simulated chats.
+
+On Emerald, the hosted pause returned 503 on status, session and webhook routes. A fresh invitation-only phone test after restoration recorded a single delivery attempt, acknowledgement, message edit and synthetic resolution. Before switching audiences the demo was paused again and prior sessions and challenges expired. Two fresh signed-out Brave sessions at 390 and 1440 pixels loaded the public dashboard, opened different Telegram pairing links up to handoff, and disconnected. Those browser checks stop before real messaging.

@@ -7,9 +7,19 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 | IRENE | $38,593.23 | Open an incident. Both watched pools failed reserves. |
 | PUMP | $1,075,742.14 | No page. A different watched pool met reserves and traded within the window. |
 
-[Open the public dashboard](https://greentick-wine.vercel.app) · [Watch the narrated historical walkthrough](assets/judge-walkthrough.mp4)
+[Open GreenTick](https://greentick-rehearsal.vercel.app/) · [Watch the 86-second historical walkthrough](https://youtu.be/iKAQmaVzePU) · [Replay-only fallback](https://greentick-wine.vercel.app/)
 
-The public site serves historical evidence. Two testers ran overlapping synthetic investigations in a separate invitation-only Telegram rehearsal. Both acknowledged and resolved their respective incidents. Public Telegram onboarding remains disabled. See the [release runbook](RELEASE.md).
+Start with the two historical decisions. Review IRENE’s evidence, then expand PUMP to see which pool kept coverage. No login or wallet is required.
+
+### Try a Telegram alert
+
+1. Select **Try an alert in Telegram** and **Connect Telegram**. Open the bot and press **Start**.
+2. Enter the six-digit code in the original browser within five minutes. Keep the code private.
+3. Select **Run demo investigation**. Check that the incident ID matches the alert in your private chat.
+4. Tap **Acknowledge** in Telegram. Return to the browser to see the review recorded while the incident remains open.
+5. Select **Run synthetic recovery** to close it. **Disconnect** revokes access to this session’s incidents.
+
+The alert is real. The investigation uses saved synthetic evidence. This demo does not monitor live markets. Sessions expire after 24 hours. The private operator bot is separate. See the [release runbook](RELEASE.md).
 
 ## Try the dashboard
 
@@ -68,7 +78,7 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 
 ## Hackathon work since December 1
 
-This release includes the Solana investigation and evidence path, reproducible historical controls, the operator console, a bounded monitor, private Telegram rehearsal and a hosted historical dashboard. In a separate six-hour IRENE pilot, 356 complete scans observed no eligible new withdrawal. This gives no live verdict latency or detection recall estimate. Recovery evidence is synthetic. The two historical controls were selected examples.
+This release includes the Solana investigation and evidence path, reproducible historical controls, the operator console, a bounded monitor, a hosted historical dashboard and an optional synthetic Telegram workflow. In a separate six-hour IRENE pilot, 356 complete scans observed no eligible new withdrawal. This gives no live verdict latency or detection recall estimate. Recovery evidence is synthetic. The two historical controls were selected examples.
 
 ## Demo video and screenshots
 
@@ -88,7 +98,7 @@ The pilot checks IRENE by default. To rehearse a second configuration, use `node
 
 Live discovery reads up to three pages per cycle, overlaps 15 minutes, and investigates at most three withdrawals per cycle. Incomplete scans and detected gaps appear in the watchlist view. A known incident stays open when further evidence is inconclusive. Telegram delivery is durable, and an ambiguous send can repeat with the same incident ID. Recovery checks run behind queued withdrawals and require fresh qualifying evidence. The browser displays both stored policy reasons and the latest monitoring health.
 
-Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The original CLI is preserved at `1984c9a`. The hosted historical dashboard is the current fallback for the self-service Telegram candidate.
+Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The original CLI is preserved at `1984c9a`. The hosted historical dashboard is the current fallback for the self-service Telegram demo.
 
 ### Continuous private commands
 
