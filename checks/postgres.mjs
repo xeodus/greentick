@@ -253,3 +253,29 @@ test('hosted entry requires explicit public access and preserves rehearsal isola
   assert.equal((await request(open)).status,503);
  });
 });
+
+test('release pause quarantines unsent work, preserves accepted reviews and tolerates repetition',()=>cluster(async pool=>{
+ const {readFileSync}=await import('node:fs');
+ const {handle,origin,hook,message,calls}=harness(pool);
+ await pool.query("UPDATE gt_control SET enabled=true");
+ const binding=randomUUID();
+ await pool.query("INSERT INTO gt_sessions(sid,binding,chat) VALUES('local',$1,'111')",[binding]);
+ for(const status of ['pending','retryable_failure','sending','accepted']){
+  await pool.query(`INSERT INTO gt_runs(id,binding,request,incident,state,evidence,delivery,message,ack)
+    VALUES ($1,$2,$3,$4,'{}','[]',$4,CASE WHEN $4='accepted' THEN 1 END,CASE WHEN $4='accepted' THEN now() END)`,
+    [randomUUID(),binding,randomUUID(),status]);
+ }
+ const pause=readFileSync(new URL('../judge/pause.sql',import.meta.url),'utf8');
+ for(let attempt=0;attempt<2;attempt++){
+  await pool.query(pause);
+  const result=await pool.query('SELECT incident,delivery,ack IS NOT NULL AS reviewed FROM gt_runs ORDER BY incident');
+  assert.deepEqual(result.rows.map(r=>[r.incident,r.delivery,r.reviewed]),[
+   ['accepted','accepted',true],['pending','cancelled',false],['retryable_failure','cancelled',false],['sending','uncertain',false]
+  ]);
+  const r=await handle(new Request(origin+'/api/demo/session',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{}'}));
+  assert.equal(r.status,503);
+  assert.equal(r.headers.has('set-cookie'),false);
+  await hook(message(111,'/help'));
+  assert.equal(calls.length,0);
+ }
+}));

@@ -9,7 +9,7 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 
 [Open the public dashboard](https://greentick-wine.vercel.app) · [Watch the narrated historical walkthrough](assets/judge-walkthrough.mp4)
 
-The public site serves historical evidence. Telegram acknowledgement was rehearsed privately. The separate self-service Telegram candidate has local tests with simulated accounts and requires hosted verification. See the [release runbook](RELEASE.md).
+The public site serves historical evidence. Two testers ran overlapping synthetic investigations in a separate invitation-only Telegram rehearsal. Both acknowledged and resolved their respective incidents. Public Telegram onboarding remains disabled. See the [release runbook](RELEASE.md).
 
 ## Try the dashboard
 

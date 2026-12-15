@@ -43,16 +43,7 @@ Use a separate Vercel project and a dedicated Neon database for rehearsal. Keep 
 
 ## Stop interactive access
 
-First disable the shared database switch, then quarantine unsent work with the following statements in one admin transaction. A send already accepted by Telegram cannot be recalled.
-
-```sql
-BEGIN;
-SELECT pg_advisory_xact_lock(4135175);
-UPDATE gt_control SET enabled=false;
-UPDATE gt_runs SET delivery='cancelled' WHERE delivery IN ('pending','retryable_failure');
-UPDATE gt_runs SET delivery='uncertain' WHERE delivery='sending';
-COMMIT;
-```
+Run [judge/pause.sql](judge/pause.sql) as the administrator of the dedicated demo database. This is the exact transaction exercised by the disposable Postgres suite. It waits for active sends, blocks new work and quarantines ambiguous deliveries. Confirm one result row with enabled false and zero outstanding. If the transaction times out, treat the pause as unverified and retry after investigating active work. An accepted message cannot be recalled. Never grant control writes to the application role.
 
 Disable both runtime switches, remove the dedicated webhook with owner authorization, retire old interactive deployments and invalidate their database credentials before any reactivation. Preserve private polling. Recheck the historical URL from a signed-out device. Use a fresh database or revoke previous sessions and pairing links before re-enabling. No interactive public release until two independent real accounts pass and rollback has been rehearsed.
 
