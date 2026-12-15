@@ -8,6 +8,11 @@ await cluster(async (pool) => {
   });
   const sim = await loopback(pool);
   try {
+    async function checkHeader(page) {
+      const header = page.locator('header');
+      await expect(header.getByRole('link',{name:'Decisions'})).toBeVisible();
+      await expect(header.locator('a[href="/demo"], .offline')).toHaveCount(0,{timeout:800});
+    }
     async function connect(page, chat) {
       const connectButton = page.getByText('Connect Telegram', { exact: true });
       await expect(connectButton).toHaveCSS('background-color', 'rgb(25, 36, 32)');
@@ -16,8 +21,10 @@ await cluster(async (pool) => {
           path: process.env.DESK_CAPTURE + '/pair' + page.viewportSize().width + '.png',
           fullPage: true,
         });
+      await checkHeader(page);
       await connectButton.click();
       const link = await page.getByText('Open Telegram', { exact: true }).getAttribute('href');
+      await checkHeader(page);
       const code = await sim.start(chat, link);
       await page.getByLabel('Confirmation code').fill(code === '123456' ? '654321' : '123456');
       await page.getByText('Confirm connection').click();
@@ -34,14 +41,22 @@ await cluster(async (pool) => {
       });
       const page = await context.newPage();
       page.setDefaultTimeout(6000);
+      const grain = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('.svg'));
       await page.goto(sim.origin + '/');
-      await page.getByRole('link', { name: 'Try Telegram demo' }).first().click({ timeout: 3500 });
+      const texture = await grain;
+      expect(texture.status()).toBe(200);
+      expect(texture.headers()['content-type']).toContain('image/svg+xml');
+      if(chat===222){
+        await page.getByRole('link',{name:/Open dashboard/}).click();
+        await page.getByRole('link',{name:'Telegram demo'}).click();
+      }else await page.getByRole('link',{name:'Try Telegram demo'}).first().click();
       await connect(page, chat);
       users.push(page);
     }
     await Promise.all(users.map((p) => p.getByText('Run demo investigation').click()));
     for (const p of users) await expect(p.getByText('Alert accepted by Telegram')).toBeVisible();
     const [a, b] = users;
+    for(const p of users) await checkHeader(p);
     const first = a.url(),
       second = b.url();
     expect(first).not.toEqual(second);
@@ -101,6 +116,7 @@ await cluster(async (pool) => {
     await b.getByText('Run synthetic recovery').click();
     await expect(b.getByText('Incident resolved', { exact: true })).toBeVisible();
     expect(sim.calls.filter((c) => c.method === 'sendMessage' && c.reply_markup)).toHaveLength(2);
+    for(const p of users) await checkHeader(p);
     await pool.query('UPDATE gt_control SET enabled=false');
     await b.goto(sim.origin + '/');
     await expect(b.locator('a[href="/demo"]')).toHaveCount(0);

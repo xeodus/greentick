@@ -1,6 +1,6 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {useDemoStatus} from './Demo.tsx';
-import valley from './valley.jpg';
+import horizon from './horizon.jpg';
 import './landing.css';
 
 type Investigation = {token:string; amount:string; title:string; reason:string; decision:string; url:string};
@@ -11,36 +11,78 @@ function Wordmark(){
   </svg>GreenTick</span>;
 }
 
-function Valley(){
-  const [paused,setPaused]=useState(false);
-  const [away,setAway]=useState(false);
-  const scene=useRef<HTMLDivElement>(null);
-  useEffect(()=>{
-    const observer=new IntersectionObserver(([entry])=>setAway(!entry.isIntersecting));
-    observer.observe(scene.current!);
-    return ()=>observer.disconnect();
-  },[]);
-  return <>
-    <div className="landscape" ref={scene} data-still={paused||away} aria-hidden="true">
-      <img src={valley} fetchPriority="high" alt=""/>
-      <div className="mist"/><div className="sunlight"/>
-      <svg className="swifts" viewBox="0 0 160 60">
-        <path d="M5 20q7 0 11 5 3-6 11-7M36 36q6 0 10 4 2-5 8-6M70 19q9 0 13 6 4-7 13-8M112 9q6 0 9 4 3-6 9-6"/>
-      </svg>
-    </div>
-    <button className="motion-toggle" aria-label={paused?'Resume motion':'Pause motion'}
-      onClick={()=>setPaused(!paused)}>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d={paused?'M6 4v12l9-6Z':'M7 5v10m6-10v10'}/></svg>
-    </button>
-  </>;
+// Only the texture runs on a clock. Scenery stays in place and fades at the
+// same document offset in both directions, including restored scroll positions.
+function useHorizon(caseCount:number){
+  const main=useRef<HTMLElement>(null);
+  useLayoutEffect(()=>{
+    const root=main.current!;
+    const hero=root.querySelector<HTMLElement>('.summit')!;
+    const intro=root.querySelector<HTMLElement>('.intro')!;
+    const title=root.querySelector<HTMLElement>('.signature')!;
+    const backdrop=root.querySelector<HTMLElement>('.landscape')!;
+    const sections=root.querySelectorAll<HTMLElement>('.narrative>section, .examples a, #how li');
+    const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+    const ramp=(v:number,start:number,end:number)=>{
+      const t=Math.max(0,Math.min(1,(v-start)/(end-start)));
+      return t*t*(3-2*t);
+    };
+    let frame=0;
+    function draw(){
+      frame=0;
+      const height=hero.offsetHeight;
+      const enabled=motion.matches && height<=innerHeight+1;
+      hero.classList.toggle('pinned',enabled);
+
+      // Sum layout offsets so the reveal never measures its own transform.
+      const top=root.getBoundingClientRect().top;
+      const progress=enabled ? -top/height : 0;
+      const positions=Array.from(sections,el=>{
+        let y=top;
+        for(let node:HTMLElement|null=el;node&&node!==root;node=node.offsetParent as HTMLElement|null)
+          y+=node.offsetTop;
+        return y;
+      });
+      const remaining=document.documentElement.scrollHeight-innerHeight-scrollY;
+      // Hidden controls must also leave keyboard navigation.
+      intro.style.opacity=String(1-ramp(progress,.025,.32));
+      intro.style.visibility=progress>=.32?'hidden':'visible';
+      title.style.opacity=String(1-ramp(progress,.16,.54));
+      backdrop.style.opacity=String(1-ramp(progress,.25,.88));
+      backdrop.classList.toggle('still',progress>=.88);
+      sections.forEach((el,i)=>{
+        // Even on tall screens the final section must finish revealing.
+        const amount=enabled?ramp(positions[i]/innerHeight,.68,1)*ramp(remaining,0,120):0;
+        el.style.setProperty('--rise',amount.toFixed(4));
+      });
+    }
+    function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+    const observer=new ResizeObserver(schedule);
+    observer.observe(root);
+    observer.observe(hero);
+    motion.addEventListener('change',schedule);
+    window.addEventListener('resize',schedule);
+    window.addEventListener('scroll',schedule,{passive:true});
+    draw();
+    return ()=>{
+      observer.disconnect();
+      motion.removeEventListener('change',schedule);
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      cancelAnimationFrame(frame);
+    };
+  },[caseCount]);
+  return main;
 }
 
 export function Landing({cases,error}:{cases:Investigation[];error:boolean}){
+  const main=useHorizon(cases.length);
+  const [paused,setPaused]=useState(false);
   const [menu,setMenu]=useState(false);
   const toggle=useRef<HTMLButtonElement>(null);
   const available=useDemoStatus();
   useEffect(()=>{document.title='GreenTick · Liquidity monitoring for Solana'},[]);
-  const demo=available ? <a className="alpine-button mint" href="/demo">
+  const demo=available ? <a className="alpine-button try-demo" href="/demo">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10 22 3l-5 18-6-6-4 3v-6zm5 2 9-4-5 7"/></svg>
     Try Telegram demo</a> : <span className="unavailable" role="status">
     {available===undefined?'Checking Telegram…':'Telegram demo unavailable'}</span>;
@@ -57,9 +99,12 @@ export function Landing({cases,error}:{cases:Investigation[];error:boolean}){
         <a className="alpine-button console-link" href="/dashboard">Open dashboard <span aria-hidden="true">↗</span></a>
       </div>
     </header>
-    <main>
+    <main ref={main}>
       <section className="summit">
-        <Valley/>
+        <div className="landscape" aria-hidden="true">
+          <img src={horizon} fetchPriority="high" alt=""/>
+          <div className="grain" data-paused={paused}/>
+        </div>
         <div className="rail summit-inner">
           <div className="signature"><Wordmark/><p>Autonomous liquidity monitoring for Solana.</p></div>
           <div className="intro">
@@ -106,6 +151,7 @@ export function Landing({cases,error}:{cases:Investigation[];error:boolean}){
       </div>
     </main>
     <footer className="rail">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>
+      <button className="motion-toggle" onClick={()=>setPaused(!paused)}>{paused?'Resume motion':'Pause motion'}</button>
       <a href="https://github.com/xeodus/greentick">GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
   </div>;

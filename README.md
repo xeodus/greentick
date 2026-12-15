@@ -9,6 +9,8 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 
 [Open GreenTick](https://greentick-rehearsal.vercel.app/) · [Watch the 1:39 demo](https://youtu.be/o3G0dJUMpMc) · [Replay-only fallback](https://greentick-wine.vercel.app/)
 
+The landscape stays still on arrival. Scroll to reveal the evidence, or use **See the evidence** to jump there. **Pause motion** in the footer stops the film grain. Reduced motion disables the grain and scroll effects.
+
 Select **Open dashboard** to compare two historical withdrawals. Choose **Inspect IRENE** to see why an incident opened, then **Inspect PUMP** to see which pool kept coverage. **Watchlists** shows the policy and pool addresses. No login or wallet is required.
 
 ### Try a Telegram alert
@@ -86,6 +88,7 @@ This release includes the Solana investigation and evidence path, reproducible h
 
 The [99-second video](https://youtu.be/o3G0dJUMpMc) shows the earlier interface and a simulated chat walkthrough. The screenshots below show the redesigned public interface. The local operator console retains its original layout.
 
+![Quiet Horizon landing page](assets/horizon.jpg)
 ![Historical decisions](assets/overview.png)
 ![PUMP alternate coverage](assets/alternate.png)
 ![IRENE incident evidence](assets/incident.png)

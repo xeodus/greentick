@@ -317,8 +317,8 @@ export function Desk(props: { view?: Overview | Detail; error: boolean }) {
               Watchlists
             </a>
           </nav>
-          {demo || available ? (
-            <a className="desk-action" aria-current={demo ? 'page' : undefined} href="/demo">
+          {demo ? null : available ? (
+            <a className="desk-action" href="/demo">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M2 10L22 3l-5 18-6-6-4 3v-6zm5 2 9-4-5 7" />
               </svg>

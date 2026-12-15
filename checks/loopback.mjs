@@ -73,7 +73,7 @@ export async function loopback(pool) {
       const shell =
         path === '/' ||
         config.rewrites.some((r) => new RegExp('^' + r.source.replace(':id', '[^/]+') + '$').test(path));
-      if (!shell && !/^\/(history|assets)\/[\w-]+\.(json|js|css|jpg)$/.test(path))
+      if (!shell && !/^\/(history|assets)\/[\w-]+\.(json|js|css|jpg|svg)$/.test(path))
         return res.writeHead(404).end();
       const file = shell ? '/index.html' : path;
       const types = {
@@ -82,6 +82,7 @@ export async function loopback(pool) {
         json: 'application/json',
         js: 'text/javascript',
         jpg: 'image/jpeg',
+        svg: 'image/svg+xml',
       };
       for (const { key, value } of config.headers[0].headers) res.setHeader(key, value);
       res.setHeader('Content-Type', types[file.split('.').at(-1)]);

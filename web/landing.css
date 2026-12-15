@@ -1,41 +1,48 @@
 .alpine{
   --paper:#fff9e9;--fern:#72f5af;--rule:#fff9e92e;--pad:clamp(18px,3vw,60px);
-  background:#090f0e;color:var(--paper);font:16px/1.45 "Helvetica Neue",Arial,sans-serif;
+  background:#0c1c18;color:var(--paper);font:16px/1.45 "Helvetica Neue",Arial,sans-serif;
   letter-spacing:-.025em;-webkit-font-smoothing:antialiased
 }
-.alpine .rail{width:min(94%,1760px);margin:auto;border-inline:1px solid var(--rule);padding-inline:var(--pad)}
+.alpine .rail{width:min(94%,1760px);margin:auto;padding-inline:var(--pad)}
 .alpine a{text-decoration:none;color:inherit}
 .alpine header{position:sticky;top:0;z-index:5;height:0;border:0;background:none}
 .alpine .topbar,.alpine .actions,.alpine .wordmark,.alpine .alpine-button,.alpine footer{display:flex;align-items:center}
 .alpine .topbar{height:76px;justify-content:space-between;position:relative}
-.alpine header:before{content:'';position:absolute;inset:0 0 auto;height:76px;background:linear-gradient(#04151080,transparent);backdrop-filter:blur(9px);mask-image:linear-gradient(black 75%,transparent)}
-.alpine .wordmark{font-weight:650;letter-spacing:-.048em;gap:.32em;line-height:1;font-size:25px}
-.alpine .wordmark svg{width:1.25em;height:1.25em;background:var(--fern);color:#061710;border-radius:24%;stroke-width:3}
+.alpine header:before{content:'';position:absolute;inset:0 0 auto;height:76px;background:linear-gradient(#04151050,transparent);backdrop-filter:blur(9px);mask-image:linear-gradient(black 75%,transparent)}
+.alpine .wordmark{font-weight:500;letter-spacing:-.04em;gap:.32em;line-height:1;font-size:clamp(23px,2vw,34px)}
+.alpine .wordmark svg{width:1.25em;height:1.25em;color:#9aefad;stroke-width:3.4;stroke-linecap:square}
 .alpine nav{gap:26px;padding:0;border:0;width:auto;margin:0}
-.alpine nav a{border:0;font-size:16px;font-weight:500;padding:12px 5px}
-.alpine .alpine-button,.alpine .unavailable{width:fit-content;border-radius:7px;min-height:44px;padding:0 17px;gap:9px;font-size:15px;letter-spacing:-.025em;font-weight:600}
+.alpine nav a{border:0;font-size:clamp(16px,1.25vw,22px);font-weight:400;padding:12px 5px}
+.alpine .alpine-button,.alpine .unavailable{width:fit-content;border-radius:7px;min-height:44px;padding:0 17px;gap:9px;font-size:clamp(15px,1.25vw,22px);letter-spacing:-.02em;font-weight:500}
 .alpine .alpine-button{background:var(--paper);color:#071910}
-.alpine .mint{background:var(--fern);min-height:48px;font-size:16px}
+.alpine .try-demo{min-height:48px}
 .alpine .unavailable{display:inline-flex;align-items:center;background:#0b201bc9;color:#fff}
 .alpine .menu-toggle{display:none}
-.alpine .summit{position:relative;isolation:isolate;background:#214942}
-.alpine .landscape,.alpine .landscape:after,.alpine .landscape img,.alpine .mist,.alpine .sunlight{position:absolute;inset:0}
-.alpine .landscape{overflow:hidden;z-index:-1}
-.alpine .landscape img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.alpine .landscape:after{content:'';background:linear-gradient(#041d245e,transparent 42%,transparent 58%,#06140f8c 77%,#07100eee),radial-gradient(ellipse 43% 22% at 50% 24%,#062b3366,transparent)}
-.alpine .mist{inset:30% -20% 30%;background:radial-gradient(ellipse 31% 10% at 40% 53%,#ffe7bb85,transparent),radial-gradient(ellipse 22% 6% at 65% 46%,#fff3cc65,transparent)}
-.alpine .sunlight{inset:0 -20%;background:linear-gradient(113deg,transparent 32%,#fff2b83d 44%,transparent 56%);mix-blend-mode:soft-light}
-.alpine .swifts{position:absolute;top:30%;left:0;width:clamp(88px,10vw,160px);height:auto;stroke:#142a23b3;stroke-width:1.5;transform:translateX(-110%)}
-.alpine .motion-toggle{position:absolute;right:6%;bottom:29%;border-radius:100%;background:#08181480;color:var(--paper);border:1px solid #fff7;width:40px;height:40px}
-.alpine .summit-inner{min-height:max(690px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding-top:max(120px,15svh)}
+.alpine main{position:relative}
+.alpine .summit{position:relative;isolation:isolate}
+.alpine .summit.pinned{position:sticky;top:0}
+/* Let the intro fully exit before the evidence can reach it. */
+.alpine .pinned + .narrative{margin-top:34lvh}
+.alpine .landscape,.alpine .landscape:after,.alpine .landscape img{position:absolute;inset:0}
+.alpine .landscape{overflow:hidden;z-index:-1;background:#253117}
+.alpine .landscape img{width:100%;height:100%;object-fit:fill}
+.alpine .landscape:after{content:'';background:linear-gradient(#08282822,#153a354d 36%,transparent 55%,transparent 68%,#07191059 80%,#0717106b)}
+.alpine .grain{position:absolute;inset:-36px;background:url('./grain.svg?no-inline');opacity:.15;pointer-events:none}
+.alpine .motion-toggle{color:var(--paper);font:inherit;text-decoration:underline;padding:10px}
+.alpine .narrative{position:relative;isolation:isolate}
+.alpine .narrative>section,.alpine .examples a,.alpine #how li{
+  transform:translateY(calc(36px * var(--rise,0)));opacity:calc(1 - var(--rise,0))
+}
+.alpine .narrative :is(section, .examples a, #how li):focus-within{opacity:1;transform:none}
+.alpine .summit-inner{min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding-top:26svh;gap:80px}
 .alpine .signature{text-align:center;text-shadow:0 2px 18px #092a2938}
-.alpine .signature .wordmark{justify-content:center;gap:.18em;font-size:clamp(68px,7.7vw,140px)}
-.alpine .signature svg{height:.94em;width:.94em}
-.alpine .signature p{margin-top:14px;font-size:clamp(18px,1.65vw,32px);letter-spacing:-.035em}
-.alpine .intro{border-top:1px solid #fff8;margin-inline:calc(-1 * var(--pad));padding:clamp(24px,3.5vh,52px) var(--pad) clamp(32px,5vh,72px);display:grid;grid-template-columns:1.3fr 1fr;align-items:start;gap:4vw}
-.alpine h1,.alpine h2{font-size:clamp(38px,4.25vw,82px);font-weight:550;line-height:1;letter-spacing:-.05em}
+.alpine .signature .wordmark{justify-content:center;gap:.22em;font-size:clamp(64px,6vw,120px)}
+.alpine .signature svg{height:1em;width:1em}
+.alpine .signature p{margin-top:8px;font-size:clamp(18px,1.65vw,32px);letter-spacing:-.025em}
+.alpine .intro{border-top:1px solid #fff9;padding:clamp(20px,4.5svh,52px) 0 clamp(26px,4.6svh,72px);display:grid;grid-template-columns:1.16fr 1fr;align-items:start;gap:4vw}
+.alpine h1,.alpine h2{font-size:clamp(38px,4.1vw,82px);font-weight:400;line-height:1.04;letter-spacing:-.036em}
 .alpine .intro p,.alpine #telegram p{font-size:clamp(18px,1.43vw,26px);line-height:1.27}
-.alpine .actions{margin-top:20px;gap:12px 22px;flex-wrap:wrap;font-size:15px}
+.alpine .actions{margin-top:20px;gap:12px 22px;flex-wrap:wrap;font-size:clamp(15px,1.2vw,21px)}
 .alpine .narrative>section{padding:clamp(58px,8vw,148px) 0;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
 .alpine small{display:block;color:var(--fern);font:12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
 .alpine h2 em{color:#a4b5aa;font-style:normal}
@@ -54,7 +61,7 @@
 .alpine h3{font-size:clamp(22px,2vw,40px);margin:18px 0 8px;letter-spacing:-.04em;font-weight:500;line-height:1.1}
 .alpine #telegram{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:7vw}
 .alpine #telegram p{margin-block:22px}
-.alpine .message{padding:clamp(24px,3.8vw,68px);border-radius:18px;border:1px solid var(--rule);background:linear-gradient(#082a27cf,#041712ed),url('./valley.jpg') center/cover}
+.alpine .message{padding:clamp(24px,3.8vw,68px);border-radius:18px;border:1px solid var(--rule);background:linear-gradient(#082a27cf,#041712ed),url('./horizon.jpg') center/cover}
 .alpine .message small{margin-top:40px}
 .alpine .message h3,.alpine .message .wordmark{color:var(--paper)}
 .alpine .message hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
@@ -64,27 +71,22 @@
 .alpine a:hover{color:var(--fern)}
 .alpine .alpine-button:hover{background:white;color:#061710}
 @media(prefers-reduced-motion:no-preference){
-  .alpine .signature{animation:arrive .9s ease-out}
-  .alpine .mist{animation:wisp 18s ease-in-out infinite alternate}
-  .alpine .sunlight{animation:wisp 12s ease-in-out infinite alternate-reverse}
-  .alpine .swifts{animation:glide 38s linear -7s infinite}
-  .alpine .swifts path{transform-origin:center;animation:flap 2.1s ease-in-out infinite}
-  .alpine .landscape[data-still=true] *{animation-play-state:paused}
-  .alpine a{transition:color .2s,background-color .2s,transform .2s}
-  .alpine .alpine-button:hover{transform:translateY(-2px)}
-  html:has(.alpine){scroll-behavior:smooth}
+  .alpine .grain{animation:grain .85s steps(1,end) infinite}
+  .alpine .grain[data-paused=true],.alpine .still .grain{animation-play-state:paused}
+  .alpine a{transition:color .2s,background-color .2s}
 }
-@keyframes arrive{from{opacity:.92;transform:translateY(8px)}}
-@keyframes wisp{from{opacity:.35;transform:translateX(-12%)}to{transform:translateX(12%)}}
-@keyframes glide{0%{left:-5%;top:13%}48%{top:11%}100%{left:140%;top:18%}}
-@keyframes flap{0%,55%,100%{transform:scaleY(1)}68%,91%{transform:scaleY(.77)}}
+@keyframes grain{
+  0%{transform:translate(0,0)} 17%{transform:translate(-12px,21px)}
+  33%{transform:translate(22px,-18px)} 50%{transform:translate(7px,14px)}
+  67%{transform:translate(-28px,-12px)} 83%{transform:translate(24px,25px)}
+}
 @media(prefers-reduced-motion:reduce){.alpine .motion-toggle{display:none}}
 @media(max-width:980px){
   .alpine .intro{grid-template-columns:1fr 1.1fr;gap:24px}
-  .alpine .motion-toggle{bottom:34%}
+
   .alpine nav{gap:10px}
   .alpine .actions{gap:12px;font-size:14px}
-  .alpine .mint{font-size:14px;padding-inline:12px}
+  .alpine .try-demo{font-size:14px;padding-inline:12px}
 }
 @media(max-width:767px){
   .alpine .rail{width:100%;border:0}
@@ -94,11 +96,11 @@
   .alpine .menu-toggle{display:block;order:3;color:var(--paper);background:none;border:0;font-size:14px;margin-left:12px;padding:10px 0}
   .alpine nav{display:none;position:absolute;top:100%;left:0;right:0;padding:16px;background:#0a1916}
   .alpine nav[data-open=true]{display:grid}
-  .alpine .signature .wordmark{font-size:13vw}
+  .alpine .signature .wordmark{font-size:min(13vw,72px)}
   .alpine .signature p{font-size:clamp(14px,3.85vw,20px);margin-top:10px}
-  .alpine .summit-inner{min-height:max(675px,100svh);padding-top:max(106px,16svh)}
-  .alpine .landscape:after{background:linear-gradient(#041d246b,#042a3355 25%,transparent 42%,#05161255 58%,#07100eee 92%)}
-  .alpine .motion-toggle{bottom:auto;top:47%;right:18px}
+  .alpine .summit-inner{min-height:max(620px,100svh);padding-top:max(104px,21svh)}
+  .alpine .landscape:after{background:linear-gradient(#041d246b,#042a3355 25%,transparent 40%,#05161299 58%,#122012 82%)}
+  .alpine .landscape img{width:112%;left:-6%;height:83%}
   .alpine .intro{grid-template-columns:1fr;padding-block:22px 32px;gap:16px}
   .alpine .intro p{font-size:17px}
   .alpine .actions{margin-top:16px;justify-content:space-between}
@@ -114,6 +116,6 @@
   .alpine{--pad:12px}
   .alpine .wordmark{font-size:16px}
   .alpine .actions{font-size:12px;gap:5px}
-  .alpine .mint{padding:0 8px;gap:5px;font-size:13px}
+  .alpine .try-demo{padding:0 8px;gap:5px;font-size:13px}
   .alpine h1{font-size:33px}
 }
