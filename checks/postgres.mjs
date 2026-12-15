@@ -189,3 +189,24 @@ test('restricted rehearsal admits only invited browsers and suppresses unsolicit
  config.until=Date.now()-1000;
  assert.equal((await status(cookie)).status,403);
 }));
+
+test('single-use guest invitation leaves existing owner access intact',()=>cluster(async pool=>{
+ await pool.query('UPDATE gt_control SET enabled=true');
+ const {handle,origin,config}=harness(pool);
+ const guest='b'.repeat(32);
+ config.guestHash=(await import('node:crypto')).createHash('sha256').update(guest).digest('hex');
+ config.invitation='a'.repeat(43);
+ config.until=Date.now()+60000;
+ const enter=invite=>handle(new Request(origin+'/api/demo/enter',{method:'POST',body:new URLSearchParams({invite})}));
+ const owner=await enter(config.invitation);
+ const results=await Promise.all([enter(guest),enter(guest)]);
+ assert.deepEqual(results.map(r=>r.status).sort(),[303,403]);
+ const cookie=res=>res.headers.get('set-cookie').split(';')[0];
+ const visitor=cookie(results.find(r=>r.status===303));
+ assert.notEqual(visitor,cookie(owner));
+ const status=c=>handle(new Request(origin+'/api/demo/status',{headers:{cookie:c}}));
+ assert.equal((await status(visitor)).status,200);
+ config.guestHash=undefined;
+ assert.equal((await status(visitor)).status,403);
+ assert.equal((await status(cookie(owner))).status,200);
+}));

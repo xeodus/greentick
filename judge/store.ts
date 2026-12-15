@@ -5,7 +5,7 @@ import type {Report} from '../pilot-store.ts';
 
 export type DB=PoolClient;
 export type Config={
-  invitation?:string; until?:number;
+  guestHash?:string; invitation?:string; until?:number;
   origin:string; bot:string; key:string; secret:string; cron:string; outbound:boolean;
   send:(method:string,body:object)=>Promise<{ok:boolean,result?:{message_id:number},error_code?:number,parameters?:{retry_after?:number}}>;
 };

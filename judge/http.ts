@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import type {Pool} from '@neondatabase/serverless';
 import {digest,matches,token,reply,fail,enabled,transaction,allow,present,unavailable,type Config,type Session,type Run} from './store.ts';
 import {example} from './engine.ts';
@@ -27,14 +27,26 @@ export async function handler(pool:Pool,cfg:Config,req:Request):Promise<Response
     const denied=()=>fail(403,'Private rehearsal. Open your invitation in the original browser.');
     if(!cfg.until||cfg.until<=Date.now()||cfg.invitation.length<32)
       return path==='/api/telegram/webhook'?reply(200,{ok:true}):denied();
-    const proof=digest(cfg,'invitation:'+cfg.invitation);
+    const guest=cfg.guestHash && /^[a-f0-9]{64}$/.test(cfg.guestHash)?digest(cfg,'guest:'+cfg.guestHash):'';
+    let proof=digest(cfg,'invitation:'+cfg.invitation);
     if(path==='/api/demo/enter'&&post){
-      if(!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||
-        !matches(new URLSearchParams(await req.text()).get('invite'),cfg.invitation))return denied();
+      if(!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return denied();
+      const invite=new URLSearchParams(await req.text()).get('invite')??'';
+      if(!matches(invite,cfg.invitation)){
+        if(!guest||!matches(createHash('sha256').update(invite).digest('hex'),cfg.guestHash!))return denied();
+        const claimed=await transaction(pool,async db=>{
+          if(!await enabled(db))return false;
+          return (await db.query('INSERT INTO gt_usage(key,hits,expires) VALUES($1,1,$2) ON CONFLICT DO NOTHING',
+            ['invite:'+cfg.guestHash,new Date(cfg.until!)])).rowCount===1;
+        });
+        if(!claimed)return denied();
+        proof=guest;
+      }
       return new Response(null,{status:303,headers:{location:cfg.origin+'/demo','cache-control':'no-store',
         'set-cookie':'__Host-gt-access='+proof+'; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age=86400'}});
     }
-    if(path!=='/api/telegram/webhook'&&!matches(/(?:^|;\s*)__Host-gt-access=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('cookie')??'')?.[1]??null,proof))return denied();
+    const access=/(?:^|;\s*)__Host-gt-access=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('cookie')??'')?.[1]??null;
+    if(path!=='/api/telegram/webhook'&&!matches(access,proof)&&!matches(access,guest))return denied();
   }
   if(path==='/api/telegram/webhook'){
     if(!post||!matches(req.headers.get('x-telegram-bot-api-secret-token'),cfg.secret))return fail(403,'Denied');

@@ -13,7 +13,7 @@ export default {
   const pool=new Pool({connectionString:url,max:1,connectionTimeoutMillis:6000});
   try{
     return await handler(pool,{origin,bot,secret,key,
-      invitation:env.GT_INVITATION??'',until:Number(env.GT_REHEARSAL_UNTIL),
+      guestHash:env.GT_GUEST_HASH,invitation:env.GT_INVITATION??'',until:Number(env.GT_REHEARSAL_UNTIL),
       cron:env.CRON_SECRET??'',outbound:env.GT_OUTBOUND==='1',
       async send(method,body){
         const res=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',
