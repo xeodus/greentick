@@ -4,7 +4,7 @@ const hosted=process.argv.includes('--hosted');
 const origin=hosted?'https://greentick-wine.vercel.app':'https://desk.invalid';
 const browser=await chromium.launch({executablePath:process.env.GREENTICK_BROWSER});
 try {
-for(const [width,height] of [[1440,960],[390,844],[375,812],[320,960]]){
+for(const [width,height] of [[1440,960],[1920,1080],[768,1024],[390,844],[375,812],[320,960]]){
  const page=await browser.newPage({viewport:{width,height}});
  const missing=[];
  if(hosted)page.on('request',r=>{
@@ -16,7 +16,16 @@ for(const [width,height] of [[1440,960],[390,844],[375,812],[320,960]]){
    if(!/^\/(assets\/|history\/|index.html)/.test(file)){missing.push(path);return route.abort();}
    return route.fulfill({path:'public-dist'+file});
  });
+ const checkShell=async()=>{
+   const bar=await page.locator('header .bar').boundingBox();
+   const inset=width<=710?14:Math.min(48,Math.max(20,width*.025));
+   expect(bar.x).toBeCloseTo(inset,1);
+   expect(width-bar.x-bar.width).toBeCloseTo(inset,1);
+   await expect(page.locator(':root')).toHaveCSS('background-color','rgb(6, 12, 16)');
+   await expect(page.locator('.brand svg')).toHaveCSS('background-color','rgb(45, 242, 164)');
+ };
  const capture=async name=>{
+   await checkShell();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
    if(process.env.CAPTURE && width===1440)await page.screenshot({path:'assets/'+name+'.png',fullPage:true});
  };
@@ -35,6 +44,7 @@ for(const [width,height] of [[1440,960],[390,844],[375,812],[320,960]]){
  await capture('incident');
  await page.goto(origin+'/watchlists/irene');
  await expect(page.getByText('Watched pools',{exact:true})).toBeVisible();
+ await checkShell();
  expect(missing).toEqual([]);
  await page.close();
  console.log('Historical navigation passed',width);

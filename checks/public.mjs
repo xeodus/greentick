@@ -6,7 +6,9 @@ await cluster(async pool=>{
  const browser=await chromium.launch({executablePath:process.env.GREENTICK_BROWSER});
  try{
  async function connect(page,chat){
-  await page.getByText('Connect Telegram',{exact:true}).click();
+  const connectButton=page.getByText('Connect Telegram',{exact:true});
+  await expect(connectButton).toHaveCSS('background-color','rgb(48, 237, 171)');
+  await connectButton.click();
   const link=await page.getByText('Open Telegram',{exact:true}).getAttribute('href');
   const code=await sim.start(chat,link);
   await page.getByLabel('Confirmation code').fill(code);
