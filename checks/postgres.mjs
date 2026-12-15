@@ -169,3 +169,23 @@ test('crash after Telegram acceptance cannot resend or acknowledge an unproven m
  assert.equal((await call('deliveries/'+uncertain.id+'/retry')).http,409);
  assert.equal(calls.filter(c=>c.reply_markup).length,1);
 }));
+
+test('restricted rehearsal admits only invited browsers and suppresses unsolicited bot replies',()=>cluster(async pool=>{
+ await pool.query('UPDATE gt_control SET enabled=true');
+ const {handle,origin,config,hook,message,calls}=harness(pool);
+ config.invitation='A'.repeat(43);
+ config.until=Date.now()+60000;
+ const status=(cookie='')=>handle(new Request(origin+'/api/demo/status',{headers:{cookie}}));
+ assert.equal((await status()).status,403);
+ const enter=value=>handle(new Request(origin+'/api/demo/enter',{method:'POST',body:new URLSearchParams({invite:value})}));
+ assert.equal((await enter('invalid')).status,403);
+ const res=await enter(config.invitation);
+ assert.equal(res.status,303);
+ const cookie=res.headers.get('set-cookie').split(';')[0];
+ assert.equal((await status(cookie)).status,200);
+ await hook(message(88,'/help'));
+ await hook(message(88,'/start invalid'));
+ assert.equal(calls.length,0);
+ config.until=Date.now()-1000;
+ assert.equal((await status(cookie)).status,403);
+}));

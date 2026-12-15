@@ -12,7 +12,9 @@ export default {
     (env.GT_INTERACTIVE!=='1'&&new URL(req.url).pathname!=='/api/internal/cleanup'))return unavailable();
   const pool=new Pool({connectionString:url,max:1,connectionTimeoutMillis:6000});
   try{
-    return await handler(pool,{origin,bot,secret,key,cron:env.CRON_SECRET??'',outbound:env.GT_OUTBOUND==='1',
+    return await handler(pool,{origin,bot,secret,key,
+      invitation:env.GT_INVITATION??'',until:Number(env.GT_REHEARSAL_UNTIL),
+      cron:env.CRON_SECRET??'',outbound:env.GT_OUTBOUND==='1',
       async send(method,body){
         const res=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',
           headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});

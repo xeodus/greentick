@@ -14,6 +14,7 @@ export const commands=[
 async function command(db:DB,cfg:Config,chat:string,text:string){
   const [name,payload]=text.trim().split(/\s+/);
   const active=(await db.query('SELECT * FROM gt_sessions WHERE chat=$1 AND expires>now() FOR UPDATE',[chat])).rows[0];
+  if(cfg.invitation&&!active&&!(name==='/start'&&payload))return;
   if(name==='/disconnect'){
     await db.query('DELETE FROM gt_pairs WHERE chat=$1',[chat]);
     await db.query('DELETE FROM gt_sessions WHERE chat=$1',[chat]);
@@ -25,6 +26,7 @@ async function command(db:DB,cfg:Config,chat:string,text:string){
     const token=digest(cfg,'pair:'+payload);
     const paired=await db.query(`UPDATE gt_pairs SET chat=$1,code=$2 WHERE token=$3 AND chat IS NULL
       AND expires>now() RETURNING sid`,[chat,digest(cfg,token+code),token]);
+    if(!paired.rowCount&&cfg.invitation)return;
     return paired.rowCount?'GreenTick synthetic demo code '+code+'. Enter only in the browser where you started. Never share this code.':
       'Link expired or used. Request a new link in your browser.';
   }
@@ -73,7 +75,7 @@ export async function webhook(pool:Pool,cfg:Config,u:Update){
     if(typeof m.text!=='string'||!m.text.startsWith('/'))return;
     if(m.text.trim()!=='/disconnect'&&!await allow(db,'commands',digest(cfg,chat),3600))return;
     const text=await command(db,cfg,chat,m.text);
-    if(await allow(db,'outbound'))return {text};
+    if(text&&await allow(db,'outbound'))return {text};
   });
   if(!cfg.outbound)return ok();
   if(cb){

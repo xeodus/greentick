@@ -55,3 +55,11 @@ COMMIT;
 ```
 
 Disable both runtime switches, remove the dedicated webhook with owner authorization, retire old interactive deployments and invalidate their database credentials before any reactivation. Preserve private polling. Recheck the historical URL from a signed-out device. Use a fresh database or revoke previous sessions and pairing links before re-enabling. No interactive public release until two independent real accounts pass and rollback has been rehearsed.
+
+### Restricted phone test
+
+The deployed API requires GT_INVITATION (a random production-only secret of at least 32 characters) and GT_REHEARSAL_UNTIL (a finite Unix time in milliseconds). Set a 24-hour deadline. Use a private local HTML form that posts the invite field to /api/demo/enter on the canonical HTTPS origin. Keep the file outside the project and remove it after the test. Never put the invitation in a URL or logs. The form sets a secure browser access cookie and redirects to /demo. The visitor session and Telegram code are still required. Unconnected chats can only initiate pairing using a valid challenge. The access check also expires on the server. Rotate the invitation for a new rehearsal.
+
+After deployment verify an anonymous 403, an invited 200, and a 403 for an invalid webhook header. The paused-state check applies only when the API switch is off. The production adapter intentionally fails closed without a valid invitation. Public self-service requires a separately reviewed change after independent verification.
+
+If Vercel holds the production secrets, use a controlled, one-time production build command `npm run build:public && node scripts/preflight.mjs` for the isolated project. This checks the Telegram bot identity, existing webhook destination, database permissions and synthetic lifecycle without sending messages. Only after approval and route verification, append `&& node scripts/setup-demo.mjs --register-production` once for registration. Restore the normal build command afterward. Never set a webhook during a preview build.

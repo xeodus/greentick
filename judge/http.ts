@@ -23,6 +23,19 @@ export async function handler(pool:Pool,cfg:Config,req:Request):Promise<Response
       UPDATE gt_runs SET delivery='uncertain' WHERE delivery='sending' AND due<now()`);
     return reply(200,{ok:true});
   }
+  if(cfg.invitation!==undefined){
+    const denied=()=>fail(403,'Private rehearsal. Open your invitation in the original browser.');
+    if(!cfg.until||cfg.until<=Date.now()||cfg.invitation.length<32)
+      return path==='/api/telegram/webhook'?reply(200,{ok:true}):denied();
+    const proof=digest(cfg,'invitation:'+cfg.invitation);
+    if(path==='/api/demo/enter'&&post){
+      if(!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||
+        !matches(new URLSearchParams(await req.text()).get('invite'),cfg.invitation))return denied();
+      return new Response(null,{status:303,headers:{location:cfg.origin+'/demo','cache-control':'no-store',
+        'set-cookie':'__Host-gt-access='+proof+'; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age=86400'}});
+    }
+    if(path!=='/api/telegram/webhook'&&!matches(/(?:^|;\s*)__Host-gt-access=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('cookie')??'')?.[1]??null,proof))return denied();
+  }
   if(path==='/api/telegram/webhook'){
     if(!post||!matches(req.headers.get('x-telegram-bot-api-secret-token'),cfg.secret))return fail(403,'Denied');
     return await webhook(pool,cfg,await req.json());
