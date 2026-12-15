@@ -5,6 +5,14 @@ await cluster(async pool=>{
  await pool.query("UPDATE gt_control SET enabled=true"); const sim=harness(pool);
  const browser=await chromium.launch({executablePath:process.env.GREENTICK_BROWSER});
  try{
+ async function connect(page,chat){
+  await page.getByText('Connect Telegram',{exact:true}).click();
+  const link=await page.getByText('Open Telegram',{exact:true}).getAttribute('href');
+  const code=await sim.start(chat,link);
+  await page.getByLabel('Confirmation code').fill(code);
+  await page.getByText('Confirm connection').click();
+  await expect(page.getByText('Run demo investigation')).toBeVisible();
+ }
  const users=[];
  for(const chat of [111,222]){
   const page=await browser.newPage({viewport:{width:chat===111?390:1440,height:900}});
@@ -18,18 +26,21 @@ await cluster(async pool=>{
   });
   await page.goto(sim.origin+'/');
   await page.getByText('Try an alert in Telegram').click({timeout:3500});
-  await page.getByText('Connect Telegram',{exact:true}).click();
-  const link=await page.getByText('Open Telegram',{exact:true}).getAttribute('href');
-  const code=await sim.start(chat,link);
-  await page.getByLabel('Confirmation code').fill(code);
-  await page.getByText('Confirm connection').click();
-  await expect(page.getByText('Run demo investigation')).toBeVisible();
+  await connect(page,chat);
   users.push(page);
  }
  await Promise.all(users.map(p=>p.getByText('Run demo investigation').click()));
  for(const p of users)await expect(p.getByText('Alert accepted by Telegram')).toBeVisible();
  const [a,b]=users;
- expect(a.url()).not.toEqual(b.url());
+ const first=a.url(),second=b.url();
+ expect(first).not.toEqual(second);
+ for(const [owner,other] of [[a,second],[b,first]]){
+  await owner.goto(other);
+  await expect(owner.getByRole('alert')).toContainText('original browser');
+  await expect(owner.getByText('Disconnect',{exact:true})).toHaveCount(0);
+  await owner.goto(owner===a?first:second);
+  await expect(owner.getByText('Alert accepted by Telegram')).toBeVisible();
+ }
  await sim.ack(111);
  await expect(a.getByText('Run synthetic recovery')).toBeVisible();
  await expect(b.getByText('Run synthetic recovery')).toHaveCount(0);
@@ -37,10 +48,22 @@ await cluster(async pool=>{
  await a.getByText('Run synthetic recovery').click();
  await expect(a.getByText('Incident resolved',{exact:true})).toBeVisible();
  expect(await a.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
- await b.goto(a.url());
- await expect(b.getByRole('alert')).toContainText('original browser');
+ await b.reload();
+ await expect(b.getByText('Alert accepted by Telegram')).toBeVisible();
  await a.getByRole('button',{name:'Disconnect',exact:true}).click();
  await expect(a.getByText('Connect Telegram',{exact:true})).toBeVisible();
- console.log('Two isolated browser contexts passed');
+ await connect(a,111);
+ await a.goto(first);
+ await expect(a.getByRole('alert')).toContainText('original browser');
+ await sim.ack(222);
+ await b.getByText('Run synthetic recovery').click();
+ await expect(b.getByText('Incident resolved',{exact:true})).toBeVisible();
+ expect(sim.calls.filter(c=>c.method==='sendMessage'&&c.reply_markup)).toHaveLength(2);
+ await pool.query('UPDATE gt_control SET enabled=false');
+ await b.goto(sim.origin+'/');
+ await expect(b.locator('.focus')).toContainText('below the 10 WSOL minimum');
+ await expect(b.getByText(/alternate pool.*Raydium.*met policy/)).toBeVisible();
+ await expect(b.getByText('Try an alert in Telegram')).toHaveCount(0);
+ console.log('Two isolated browsers, reconnect, independent recovery and paused replay passed');
  }finally{await browser.close()}
 });

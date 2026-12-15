@@ -1,10 +1,13 @@
+import {accessMode} from '../judge/access.ts';
 import {Pool} from '@neondatabase/serverless';
 import {example} from '../judge/engine.ts';
 const env=process.env;
 let stage='configuration';
 const pool=new Pool({connectionString:env.GT_DATABASE_URL,connectionTimeoutMillis:8000});
 try{
- if(env.VERCEL_ENV!=='production'||!env.GT_BOT_TOKEN||!env.GT_INVITATION||!env.GT_DATABASE_URL||!env.GT_WEBHOOK_SECRET||!env.GT_SESSION_KEY||!(Number(env.GT_REHEARSAL_UNTIL)>Date.now()))throw Error();
+ const mode=accessMode(env);
+ if(mode==='invalid'||(mode==='restricted'&&((env.GT_INVITATION?.length??0)<32||!(Number(env.GT_REHEARSAL_UNTIL)>Date.now()))))throw Error();
+ if(env.VERCEL_ENV!=='production'||!env.GT_BOT_TOKEN||!env.GT_DATABASE_URL||!env.GT_WEBHOOK_SECRET||!env.GT_SESSION_KEY)throw Error();
  stage='identity';
  const telegram=async method=>(await fetch('https://api.telegram.org/bot'+env.GT_BOT_TOKEN+'/'+method,{signal:AbortSignal.timeout(6000)})).json();
  const me=await telegram('getMe');

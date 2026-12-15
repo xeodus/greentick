@@ -215,3 +215,41 @@ test('single-use guest invitation leaves existing owner access intact',()=>clust
  assert.equal((await status(visitor)).status,403);
  assert.equal((await status(cookie(owner))).status,200);
 }));
+
+test('hosted entry requires explicit public access and preserves rehearsal isolation',async t=>{
+ const {default:api}=await import('../api/index.ts');
+ const {Pool}=await import('@neondatabase/serverless');
+ const origin='https://desk.invalid';
+ const saved=process.env;
+ t.after(()=>{process.env=saved});
+ await cluster(async pool=>{
+  await pool.query('UPDATE gt_control SET enabled=true');
+  t.mock.method(Pool.prototype,'connect',()=>pool.connect());
+  const request=async(overrides={},path='session',host=origin)=>{
+   process.env={VERCEL_ENV:'production',GT_INTERACTIVE:'1',GT_OUTBOUND:'1',
+    GT_BOT_USERNAME:'demo_bot',GT_BOT_TOKEN:'fixture',GT_DATABASE_URL:'postgres://localhost/test',
+    GT_ORIGIN:origin,GT_SESSION_KEY:'k'.repeat(40),GT_WEBHOOK_SECRET:'s'.repeat(40),...overrides};
+   try{
+    return await api.fetch(new Request(origin+'/api/demo/'+path,{method:'POST',
+     headers:{origin:host,'content-type':'application/json'},body:'{}'}));
+   }finally{process.env=saved}
+  };
+  const open={GT_ACCESS_MODE:'public'};
+  const restricted={GT_INVITATION:'i'.repeat(40),GT_REHEARSAL_UNTIL:String(Date.now()+60000)};
+  assert.equal((await request()).status,403);
+  assert.equal((await request(restricted)).status,403);
+  for(const settings of [{...open,...restricted},{...open,GT_GUEST_HASH:'a'.repeat(64)},
+    {GT_ACCESS_MODE:'typo'},{...open,VERCEL_ENV:'preview'},{...open,GT_INTERACTIVE:'0'}]){
+   const r=await request(settings);
+   assert.equal(r.headers.has('set-cookie'),false);
+   assert.ok(r.status>=400);
+  }
+  assert.equal((await request(open,'session','https://other.invalid')).status,403);
+  const fresh=await request(open);
+  assert.equal(fresh.status,201);
+  assert.deepEqual(await fresh.json(),{connected:false});
+  assert.match(fresh.headers.get('set-cookie'),/HttpOnly; Secure/);
+  await pool.query('UPDATE gt_control SET enabled=false');
+  assert.equal((await request(open)).status,503);
+ });
+});

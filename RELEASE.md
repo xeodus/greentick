@@ -58,8 +58,24 @@ Disable both runtime switches, remove the dedicated webhook with owner authoriza
 
 ### Restricted phone test
 
-The deployed API requires GT_INVITATION (a random production-only secret of at least 32 characters) and GT_REHEARSAL_UNTIL (a finite Unix time in milliseconds). Set a 24-hour deadline. Use a private local HTML form that posts the invite field to /api/demo/enter on the canonical HTTPS origin. Keep the file outside the project and remove it after the test. Never put the invitation in a URL or logs. The form sets a secure browser access cookie and redirects to /demo. The visitor session and Telegram code are still required. Unconnected chats can only initiate pairing using a valid challenge. The access check also expires on the server. Rotate the invitation for a new rehearsal.
+The restricted API requires GT_INVITATION (a random production-only secret of at least 32 characters) and GT_REHEARSAL_UNTIL (a finite Unix time in milliseconds). Set a 24-hour deadline. Use a private local HTML form that posts the invite field to /api/demo/enter on the canonical HTTPS origin. Keep the file outside the project and remove it after the test. Never put the invitation in a URL or logs. The form sets a secure browser access cookie and redirects to /demo. The visitor session and Telegram code are still required. Unconnected chats can only initiate pairing using a valid challenge. The access check also expires on the server. Rotate the invitation for a new rehearsal.
 
-After deployment verify an anonymous 403, an invited 200, and a 403 for an invalid webhook header. The paused-state check applies only when the API switch is off. The production adapter intentionally fails closed without a valid invitation. Public self-service requires a separately reviewed change after independent verification.
+After deployment verify an anonymous 403, an invited 200, and a 403 for an invalid webhook header. The paused-state check applies only when the API switch is off. Restricted mode is the default. Removing an invitation without explicitly changing modes keeps visitors out.
 
 If Vercel holds the production secrets, use a controlled, one-time production build command `npm run build:public && node scripts/preflight.mjs` for the isolated project. This checks the Telegram bot identity, existing webhook destination, database permissions and synthetic lifecycle without sending messages. Only after approval and route verification, append `&& node scripts/setup-demo.mjs --register-production` once for registration. Restore the normal build command afterward. Never set a webhook during a preview build.
+
+
+### Public candidate and release checks
+
+Keep GT_ACCESS_MODE=restricted on the rehearsal project. A production deployment can accept fresh visitors only with GT_ACCESS_MODE=public, GT_INTERACTIVE=1 and the database enabled. Public mode requires GT_INVITATION, GT_GUEST_HASH and GT_REHEARSAL_UNTIL to be absent or empty. Mixed settings and unknown modes pause access. GT_OUTBOUND=1 enables Telegram. Preserve the canonical origin, webhook secret, session cookies, pairing challenge and usage limits. Never put server settings in VITE variables.
+
+Before switching audiences, keep the historical deployment available and save redacted rehearsal results. Use a clean demo database or revoke rehearsal sessions and challenges under the rollback procedure. Confirm old deployments cannot send. Keep a single webhook destination for the dedicated bot. Run preflight on the intended origin and confirm the configured bot destination before enabling sends. Do not promote an invitation-only deployment as public onboarding.
+
+1. In the restricted rehearsal, open each other's incident URLs in the original browsers. Expect a denial in both directions. Save results before disconnect, which deletes the session and its runs. Reconnect and verify the old link still fails.
+2. Rehearse the pause procedure above. Check pending, retryable and sending counts are zero, verify disabled endpoints and load both historical decisions. Keep outbound paused until revalidated.
+3. After approval for public access, verify the exact candidate from a fresh browser on an independent network with the developer machine offline. Check pairing, matching alert, callback feedback, message edit, browser update and separate recovery. Record timing and revision. Fall back immediately if isolation or delivery fails.
+4. Match the published source, README, screenshots, video and submission answers to the selected deployment. Check a clean anonymous clone and review secrets before publication.
+
+### Evidence on 15 December 2026
+
+The restricted rehearsal on d8e2f31 had two successful starts 250 ms apart. Both browsers read distinct incidents before either webhook and both recoveries succeeded. No hosted cross-link denials or reconnects appeared in that sequence. The new public mode has local evidence only. The disposable Postgres and simulated Telegram checks cover two-way browser denial, reconnect, independent recovery and a paused dashboard. These checks do not prove hosted rollback or public phone onboarding.
