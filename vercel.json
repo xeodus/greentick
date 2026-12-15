@@ -2,6 +2,7 @@
   "buildCommand": "npm run build:public",
   "outputDirectory": "public-dist",
   "rewrites": [
+    { "source": "/dashboard", "destination": "/index.html" },
     {
       "source": "/incidents/:id",
       "destination": "/index.html"

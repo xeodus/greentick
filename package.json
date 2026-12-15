@@ -11,11 +11,12 @@
     "typecheck": "tsc --noEmit",
     "build": "vite build web --outDir ../dist --emptyOutDir",
     "start": "node service.ts",
+    "preview:local": "vite preview web --outDir ../public-dist --host 127.0.0.1 --port 4179 --strictPort",
     "test:integration": "node --test test/watch.test.mjs test/pilot.test.mjs",
     "test:browser": "playwright test",
     "test:release": "npm run typecheck && npm test && npm run build && node demo.mjs",
     "build:public": "vite build web --mode historical --outDir ../public-dist --emptyOutDir && node scripts/history.mjs && node checks/history.mjs",
-    "test:public": "npm run build:public && node checks/static.mjs && npm run build:interactive && node checks/public.mjs && npm run build:public",
+    "test:public": "npm run build:public && node checks/static.mjs && npm run build:interactive && node checks/landing.mjs && node checks/desk.mjs && node checks/public.mjs && npm run build:public",
     "test:postgres": "node --test --test-concurrency=1 checks/postgres.mjs checks/entry-isolation.mjs",
     "migrate": "node scripts/migrate.mjs",
     "build:interactive": "VITE_DEMO_UI=1 npm run build:public"

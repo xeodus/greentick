@@ -5,33 +5,27 @@ import type { Report, Health } from '../pilot-store.ts';
 import type { WatchlistState } from '../state.ts';
 import { Reserves, wsol } from './Reserves.tsx';
 import './style.css';
-import {Demo,Invite} from './Demo.tsx';
+import {Landing} from './Landing.tsx';
+import {Desk,decisionUrl} from './Desk.tsx';
+import {usd,date,symbolOf,origin,summary,titles,Sources} from './presentation.tsx';
 
 type Incident = WatchlistState['incidents'][number] & {
   acknowledgedAt: number | null; provenance: string; verified?: Report | null;
 };
 type Context = { mode: 'demo' | 'live' | 'rehearsal'; limits: Report['limits']; health: Health | null; stale: boolean };
-type Overview = Context & {
+export type Overview = Context & {
   watchlist: Report['watchlist']; activity: Report[]; incidents: Incident[];
   gaps: {start: number; end: number; reason: string}[]; delivery: {status: string; count: number}[];
 };
 export type Detail = Context & { incident: Incident; evidence: Report[]; verified: Report | null };
 const hosted = import.meta.env.MODE === 'historical';
 const interactive=hosted && import.meta.env.VITE_DEMO_UI==='1';
+const home=interactive && location.pathname==='/';
+const dashboard=interactive?'/dashboard':'/';
+
 const demoRoute=interactive && location.pathname.startsWith('/demo');
 const id = /^\/incidents\/([a-f0-9]{24})$/.exec(location.pathname)?.[1];
 const settings = location.pathname === '/watchlists/irene';
-const usd = (value?: string) => value ? Number(value).toLocaleString('en-US',{style:'currency',currency:'USD'}) : 'Unavailable';
-const date = (time?: number | null) => time ? new Date(time*1000).toLocaleString('en-GB',{
-  day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'
-}).replace(',',' ·')+' UTC' : 'Unavailable';
-const symbolOf = (list: Report['watchlist']) => list.name.split(/\s*[|/]\s*/)[0];
-const origin = (item: Report) => item.provenance==='historical' ? 'Historical replay' :
-  item.provenance==='synthetic' ? (item.decision==='recovered' ? 'Synthetic recovery' : 'Synthetic fixture') : 'Live investigation';
-const titles = { coverage_failed:'Coverage failed', coverage_maintained:'No page', recovered:'Coverage recovered',
-  unknown:'Evidence incomplete', below_materiality:'Below threshold', no_incident:'No open incident' };
-const summary = (r: Report) => r.summary ?? {title:titles[r.decision],reason:r.reason};
-
 const paths = {
   logo:'M2 12l6 6L22 4M11 19l3 3 8-8',
   send:'M3 10L21 3l-6 18-4-8-8-3ZM11 13 21 3',
@@ -58,27 +52,6 @@ function Ack({incident:i}:{incident:Incident}) {
     <><Icon name="check"/>Acknowledged · {date(i.acknowledgedAt)}</> :
     i.status==='open' ? <><Icon name="clock"/>Awaiting acknowledgement</> : 'No acknowledgement recorded'}</span>;
 }
-function Tx({item,signature,label}:{item:Report;signature:string;label:string}) {
-  return item.provenance==='synthetic' ? <span>{label} · Synthetic</span> :
-    <a href={'https://solscan.io/tx/'+encodeURIComponent(signature)} target="_blank" rel="noreferrer">{label} ↗</a>;
-}
-function Sources({item}:{item:Report}) {
-  return <div className="sources">
-    <strong>{origin(item)} · {summary(item).title}</strong>
-    {item.event && <div><time>{date(item.event.blockTime)}</time><Tx item={item} signature={item.event.signature} label="Withdrawal transaction"/></div>}
-    {item.pools.map(p=>{
-      const r=p.reserve??p.quoteFailure;
-      return r && <div key={p.address}><time>{date(r.blockTime)}</time><span>
-        <Tx item={item} signature={r.signature} label={p.name+' reserve'}/>
-        {p.reserve && <small>{BigInt(p.reserve.tokenUnits).toLocaleString('en-US')} raw token units</small>}
-        {p.quoteFailure && <small>{p.quoteFailure.policy} · <Tx item={item} signature={p.quoteFailure.laterTokenReference.signature} label="Later token reference"/></small>}
-      </span></div>;
-    })}
-    {item.trade && <div><time>{date(item.trade.blockTime)}</time><Tx item={item} signature={item.trade.signature} label="Qualifying trade"/></div>}
-    <div><time>{date(item.cutoff)}</time><span>Decision cutoff</span></div>
-  </div>;
-}
-
 function Comparison({item,limits}:{item:Report;limits:Report['limits']}) {
   return <section className="comparison">
     <div className="split"><h2>Pool comparison</h2><time>Cutoff · {date(item.cutoff)}</time></div>
@@ -217,7 +190,7 @@ function Queue({view:v}:{view:Overview}) {
       {!v.stale && v.health?.status==='complete' && v.health.quiet && <span>No eligible withdrawal observed</span>}
       {(v.stale||v.health?.status!=='complete') && <a className="warn" href="/watchlists/irene">Review scan status →</a>}</div>}
     <DecisionLog view={v}/>
-    {interactive&&<Invite/>}
+
     {resolved.length>0 && <section className="list"><h2>Resolved incidents</h2>{resolved.map(i=>
       <a className="closed" key={i.id} href={'/incidents/'+i.id}>{usd(i.openingEvent.volumeUsd)} · {date(i.recovery?.resolvedAt)} <Ack incident={i}/> →</a>)}</section>}
   </>;
@@ -227,7 +200,7 @@ function Investigation({view:v}:{view:Detail}) {
   const {incident:i,verified:r,evidence}=v;
   const latest=evidence[0];
   return <>
-    {!demoRoute&&<a className="back" href="/">← Liquidity monitor</a>}
+    {!demoRoute&&<a className="back" href={dashboard}>← Liquidity monitor</a>}
     <div className="workspace dossier detail"><Focus incident={i} verified={r} detail/>
       {r && <Reserves item={r} floor={v.limits.floor}/>}</div>
     {v.stale && v.mode==='live' && <p className="warn">Scan overdue. Last complete scan · {date(v.health?.completeAt)}</p>}
@@ -280,7 +253,9 @@ function App() {
       try {
         const res=await fetch(hosted ? '/history/'+(id??'overview')+'.json' : id?'/api/incidents/'+id:'/api/overview',{signal:cancel.signal});
         if(!res.ok) throw Error();
-        setView(await res.json());
+        const data=await res.json();
+        if(interactive && (id ? data?.incident?.id!==id : !Array.isArray(data?.activity)))throw Error();
+        setView(data);
         setError(false);
       } catch {if(!cancel.signal.aborted) setError(true);}
       if(!hosted && !cancel.signal.aborted) timer=setTimeout(refresh,15000);
@@ -288,15 +263,20 @@ function App() {
     void refresh();
     return ()=>{cancel.abort();clearTimeout(timer);};
   },[]);
+  if(home) return <Landing error={error} cases={view && 'activity' in view ? view.activity.map(item=>({
+    token:symbolOf(item.watchlist), amount:usd(item.event?.volumeUsd), ...summary(item),
+    decision:item.decision, url:decisionUrl(item)
+  })) : []}/>;
+  if(interactive)return <Desk view={view} error={error}/>;
   return <><header><div className="bar frame">
     <a className="brand" href="/"><Icon name="logo"/>GreenTick</a>
-    <nav aria-label="Main"><a href="/" aria-current={!settings?'page':undefined}><Icon name="grid"/>Overview</a><a href="/watchlists/irene" aria-current={settings?'page':undefined}><Icon name="layers"/>Watchlist</a></nav>
+    <nav aria-label="Main"><a href={dashboard} aria-current={!settings?'page':undefined}><Icon name="grid"/>Overview</a><a href="/watchlists/irene" aria-current={settings?'page':undefined}><Icon name="layers"/>Watchlist</a></nav>
     <div className="network"><span className="sol"><i/><i/><i/></span>Solana</div>
     {view && <Scan view={view}/>}
   </div></header>
   <main className="frame">
     {error && <p className="warn" role="alert">Unable to refresh. {view?'Showing the last saved evidence.':'Check your access or try again.'}</p>}
-    {demoRoute?<Demo render={detail=><Investigation view={detail}/>}/>:view?('incident' in view?<Investigation view={view}/>:settings?<Watchlist view={view}/>:<Queue view={view}/>):
+    {view?('incident' in view?<Investigation view={view}/>:settings?<Watchlist view={view}/>:<Queue view={view}/>):
       !error && <p role="status">Loading decisions…</p>}
   </main>
   <footer className="frame">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Coverage applies only to watched pools. It does not measure executable depth.</footer></>;

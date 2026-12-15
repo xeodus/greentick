@@ -1,6 +1,6 @@
 import {handler} from '../judge/http.ts';
-export function harness(pool){
- const origin='https://desk.invalid',calls=[];
+export function harness(pool,origin='https://desk.invalid'){
+ const calls=[];
  const config={origin,secret:'fixture',bot:'demo_bot',key:'local',cron:'cleanup',outbound:true,
   async send(method,data){
    calls.push({method,...data});

@@ -9,11 +9,11 @@ GreenTick investigates material Solana liquidity withdrawals and tells launch op
 
 [Open GreenTick](https://greentick-rehearsal.vercel.app/) · [Watch the 1:39 demo](https://youtu.be/o3G0dJUMpMc) · [Replay-only fallback](https://greentick-wine.vercel.app/)
 
-Start with the two historical decisions. Review IRENE’s evidence, then expand PUMP to see which pool kept coverage. No login or wallet is required.
+Select **Open dashboard** to compare two historical withdrawals. Choose **Inspect IRENE** to see why an incident opened, then **Inspect PUMP** to see which pool kept coverage. **Watchlists** shows the policy and pool addresses. No login or wallet is required.
 
 ### Try a Telegram alert
 
-1. Select **Try an alert in Telegram** and **Connect Telegram**. Open the bot and press **Start**.
+1. Select **Try Telegram demo** on the homepage or **Telegram demo** in the dashboard. Choose **Connect Telegram**. Open the bot and press **Start**.
 2. Enter the six-digit code in the original browser within five minutes. Keep the code private.
 3. Select **Run demo investigation**. Check that the incident ID matches the alert in your private chat.
 4. Tap **Acknowledge** in Telegram. Return to the browser to see the review recorded while the incident remains open.
@@ -30,6 +30,8 @@ npm ci
 npm run build
 npm start
 ```
+
+For the redesigned site, run `npm run build:interactive` followed by `npm run preview:local`. Open the loopback URL it prints. This local preview shows historical reports with Telegram unavailable. Run `npm run test:public` to exercise pairing, alerts and recovery against a disposable database and simulated Telegram.
 
 For a standalone historical site, run `npm run build:public`. Serve `public-dist` with the routes in `vercel.json`. Historical pages use saved evidence and never scan live markets.
 
@@ -81,6 +83,8 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 This release includes the Solana investigation and evidence path, reproducible historical controls, the operator console, a bounded monitor, a hosted historical dashboard and an optional synthetic Telegram workflow. In a separate six-hour IRENE pilot, 356 complete scans observed no eligible new withdrawal. This gives no live verdict latency or detection recall estimate. Recovery evidence is synthetic. The two historical controls were selected examples.
 
 ## Demo video and screenshots
+
+The [99-second video](https://youtu.be/o3G0dJUMpMc) shows the earlier interface and a simulated chat walkthrough. The screenshots below show the redesigned public interface. The local operator console retains its original layout.
 
 ![Historical decisions](assets/overview.png)
 ![PUMP alternate coverage](assets/alternate.png)

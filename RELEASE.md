@@ -4,7 +4,7 @@
 
 ## Reproduce
 
-Use Node 24.4+ with npm. Install dependencies and Playwright Chromium or point GREENTICK_BROWSER at a compatible executable. The browser and database suites require loopback access. No API credentials are required.
+Use Node 24.4+ with npm. Install dependencies and Playwright Chromium or point GREENTICK_BROWSER at a compatible executable. The browser and database suites require loopback access and OpenSSL for a disposable HTTPS certificate. No API credentials are required.
 
 ```sh
 npm ci
@@ -20,9 +20,15 @@ node checks/static.mjs --hosted
 
 The Postgres and public suites create disposable local databases with random passwords and simulate Telegram updates. The last two commands use public HTTPS. The test harness does not exercise Neon transport or Vercel Functions.
 
+## Redesign release
+
+The public tests end with a static build. Rebuild with `npm run build:interactive` before reviewing the interactive artifact. Verify that the deployed build has VITE_DEMO_UI=1. Confirm the canonical host, production-only environment, correct public access mode and absent rehearsal secrets. A preview alias cannot exercise the real API. Keep the existing bot, database, session keys and origin unchanged when updating an already public site.
+
+Use separate infrastructure for rehearsal. Run the next sections on the rehearsal project only. Keep the submitted site frozen until the owner approves the tested revision. Check the previous deployment and rollback eligibility before promotion. After promotion check both historical routes, both Telegram entry points, one consenting device and disconnect. Revert the deployment if evidence, privacy or delivery regresses. Never run the audience reset procedure for a visual update to an existing public deployment.
+
 ## Rehearsal safety check
 
-Before adding a dedicated bot, deploy the isolated project with GT_INTERACTIVE=0 and GT_OUTBOUND=0. Keep gt_control disabled. Run `node checks/disabled.mjs` against the rehearsal URL. Each endpoint must return the application’s paused response with no session cookie. A provider error or missing function fails this check. Keep TypeScript relative import rewriting enabled so compiled functions load the emitted JavaScript modules.
+Before adding a dedicated bot, deploy the isolated project with GT_INTERACTIVE=0 and GT_OUTBOUND=0. Keep gt_control disabled. Set GT_TEST_ORIGIN to the new isolated project URL matching https://greentick-rc-<name>.vercel.app and run `node checks/disabled.mjs`. Never target the submitted project. Each endpoint must return the application’s paused response with no session cookie. A provider error or missing function fails this check. Keep TypeScript relative import rewriting enabled so compiled functions load the emitted JavaScript modules.
 
 ## Historical rollback
 
