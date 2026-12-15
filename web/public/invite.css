@@ -1,3 +1,4 @@
 body{background:#0a0c0e;color:#faf9ef;font:16px/1.55 system-ui;margin:12vh auto;padding:20px;max-width:440px}
 strong{color:#8cefbf}h1{letter-spacing:-1px}p{color:#c2c6c9}
 button{font:inherit;font-weight:650;padding:14px 20px;border-radius:8px;border:0;background:#8cefbf;cursor:pointer}button:disabled{opacity:.5}
+input{display:block;width:100%;box-sizing:border-box;margin:6px 0 18px;padding:13px;color:inherit;background:#171a1e;border:1px solid #555;border-radius:8px;font:inherit}
