@@ -1,0 +1,434 @@
+{
+  "gate": "blocked",
+  "note": "Original CLI versus the same policy given independently reconstructed cutoff observations. This is a three-case data-quality gate.",
+  "rows": [
+    {
+      "token": "QOGE / SOL",
+      "withdrawal": "2026-12-13T23:38:58Z",
+      "cutoff": "2026-12-13T23:43:58.000Z",
+      "usd": "67447.01441759463681929002520763544791034944056868798531173981546925144717561",
+      "sourceId": "solana_481195138_23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7_80_1797205138",
+      "signature": "23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7",
+      "label": "indeterminate",
+      "pools": [
+        {
+          "pool": "ATzwsS74aYeEMRcyTkk84FE6wKnni5hidXJomiTD79qK",
+          "quoteVault": "GobcSeaeRymDQ5V2ce2Hi2SqSGi4ezq7NKP75qEkNmuo",
+          "tokenVault": "Sa6WAGeAUDNJP2YoCfvqq7a1EQmZfnyH8CRTJiiUYZx",
+          "trade": null,
+          "tradeSourceId": null,
+          "verdict": "fail",
+          "proof": {
+            "boundaries": [
+              {
+                "vault": "GobcSeaeRymDQ5V2ce2Hi2SqSGi4ezq7NKP75qEkNmuo",
+                "head": 481401931,
+                "headTime": 1797249725,
+                "before": null,
+                "pageSizes": [
+                  1000
+                ],
+                "newest": {
+                  "blockTime": 1797206794,
+                  "confirmationStatus": "finalized",
+                  "err": {
+                    "InstructionError": [
+                      2,
+                      {
+                        "Custom": 6025
+                      }
+                    ]
+                  },
+                  "memo": null,
+                  "signature": "2PuB6n1ogmPrUTYatfjUL4YqDcHVzh1e5D5DbFFsta4pTPnWwtZB72pvddQFnoQ2VH6DSxUW4d6187E8KiFLJnDk",
+                  "slot": 481202847,
+                  "transactionIndex": 332
+                },
+                "oldest": {
+                  "blockTime": 1797204760,
+                  "confirmationStatus": "finalized",
+                  "err": null,
+                  "memo": null,
+                  "signature": "4C4pE2r4xYvtte9y5WEjgvGTwww9ccMfmmkCE62RZ7Mbdf7sfnRZ9LQfPvR7DJgxBX5zsMN18h49idmz9FuY6n5N",
+                  "slot": 481193380,
+                  "transactionIndex": 384
+                },
+                "tied": 1,
+                "write": {
+                  "blockTime": 1797205155,
+                  "confirmationStatus": "finalized",
+                  "err": null,
+                  "memo": null,
+                  "signature": "SSm9EpDfGmTHRRhMiCAfEGyDSZ1Jk1srG6AuvFPqEiTq4c6vTG6U9Vuq3qbH4rLXbS8a2RNzfPKMQKPkX7DCzX6",
+                  "slot": 481195215,
+                  "transactionIndex": 114
+                }
+              },
+              {
+                "vault": "Sa6WAGeAUDNJP2YoCfvqq7a1EQmZfnyH8CRTJiiUYZx",
+                "head": 481401931,
+                "headTime": 1797249725,
+                "before": null,
+                "pageSizes": [
+                  1000
+                ],
+                "newest": {
+                  "blockTime": 1797206794,
+                  "confirmationStatus": "finalized",
+                  "err": {
+                    "InstructionError": [
+                      2,
+                      {
+                        "Custom": 6025
+                      }
+                    ]
+                  },
+                  "memo": null,
+                  "signature": "2PuB6n1ogmPrUTYatfjUL4YqDcHVzh1e5D5DbFFsta4pTPnWwtZB72pvddQFnoQ2VH6DSxUW4d6187E8KiFLJnDk",
+                  "slot": 481202847,
+                  "transactionIndex": 332
+                },
+                "oldest": {
+                  "blockTime": 1797204760,
+                  "confirmationStatus": "finalized",
+                  "err": null,
+                  "memo": null,
+                  "signature": "3cRnEfCT2UJkuDXrqcB1PRkSUpVxwkXbtsoRsqWiynsBPp4CQSFXXNbZRqrq8KyvWbu5BePzX76ZaQDWAGvakizn",
+                  "slot": 481193380,
+                  "transactionIndex": 391
+                },
+                "tied": 1,
+                "write": {
+                  "blockTime": 1797205155,
+                  "confirmationStatus": "finalized",
+                  "err": null,
+                  "memo": null,
+                  "signature": "SSm9EpDfGmTHRRhMiCAfEGyDSZ1Jk1srG6AuvFPqEiTq4c6vTG6U9Vuq3qbH4rLXbS8a2RNzfPKMQKPkX7DCzX6",
+                  "slot": 481195215,
+                  "transactionIndex": 114
+                }
+              }
+            ],
+            "write": {
+              "blockTime": 1797205155,
+              "confirmationStatus": "finalized",
+              "err": null,
+              "memo": null,
+              "signature": "SSm9EpDfGmTHRRhMiCAfEGyDSZ1Jk1srG6AuvFPqEiTq4c6vTG6U9Vuq3qbH4rLXbS8a2RNzfPKMQKPkX7DCzX6",
+              "slot": 481195215,
+              "transactionIndex": 114
+            },
+            "balances": {
+              "quote": "4",
+              "token": "60180"
+            }
+          }
+        },
+        {
+          "pool": "7NQ1EwdG2e6W2L1WkBm6tEPf9RFXhVkD2QZu4gFupBKF",
+          "quoteVault": "A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf",
+          "tokenVault": "B5ShYdJHWNz7FsbiqS2vF8peN3RqUCatANroQeWHVgGZ",
+          "trade": {
+            "tx_hash": "67bsyzhN5MN2ttq4YvedQ5qkpY5PyAaCRgH2B2FMebqiDoTZe7TfjE2a2oMZVvPQdWip5KCi8MNcxDi85uhyCAeo",
+            "block_number": 481195649,
+            "block_timestamp": "2026-12-13T23:40:48Z",
+            "volume_in_usd": "0.00221514008569227037032504133345963544817181268826838798008525809246057335",
+            "from_token_address": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+            "to_token_address": "So11111111111111111111111111111111111111112",
+            "is_anomalous": false
+          },
+          "tradeSourceId": "solana_481195649_67bsyzhN5MN2ttq4YvedQ5qkpY5PyAaCRgH2B2FMebqiDoTZe7TfjE2a2oMZVvPQdWip5KCi8MNcxDi85uhyCAeo_60_1797205252",
+          "verdict": "unknown",
+          "proof": {
+            "gap": "Canonical order in slot 481195649 is missing for 9 tied successful writes to A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf.",
+            "attempts": [
+              {
+                "source": "current Solana RPC",
+                "http": 429
+              },
+              {
+                "source": "OnFinality public archive-capable endpoint",
+                "http": 429
+              }
+            ],
+            "slot": 481195649,
+            "time": 1797205248,
+            "tiedSignatures": [
+              "4TLgF9MLYxJ2zrjyBFtrD6t2Vc78xk9MBVZ5wxAJEt2vYXJmRpLjWzxZqQqUzTAP2xkUciovKk4SbXzUeW1vU2MG",
+              "5ZsnibCCKTVVEYztvTz9RM7QrdkPVNW9qZA12P7fxGXKFLcULeFnPCF4u8SpkJnqc8tx3GQ5rYBXkg8VsaEfiw6e",
+              "4UqwgFKBhBPZqM6KuFZk51hX4tKq9iEbdqsvqMqzx4gf3dbCfXbRpc5KZXhoQ2iGkVADjEDYF6maNsnTosAn7YX6",
+              "2tf71zeXP9xzsdHcA7HkdcQ278q6EmXoy2r2kGtbFZZdhZ4eJHiXJ9oS8yzLVFtt6nrUMiAweHWArFi7vD8YvMcp",
+              "5CyNybKxoZQG2fAG1fz1GABXdwHds2GzhCGajzkCiR3tEfJo7yHHGsXn15HFeHiKk5xku43NRcNvZqiLVo3JduQN",
+              "46JpGDnFkioE96DdfFP8f8jaVxTXPiLi8jCR4GHymuKmybRAUpap3j9PmKJZ3xFSHWbnx8E341cqd7TDGcsf2fCm",
+              "64wPu6uv1BjWa1r2D3NByZ1vknDMPUMtaDNd3sA5EvCVTi9Tg1fwKftZ2NP4rNu2YbdWzcX8o56cjH5a2JT1sxC5",
+              "67bsyzhN5MN2ttq4YvedQ5qkpY5PyAaCRgH2B2FMebqiDoTZe7TfjE2a2oMZVvPQdWip5KCi8MNcxDi85uhyCAeo",
+              "5Mi8Scqe4exJnbHNJbMAyJwQrpmtxnUxumTddgASQSY1GopjgtdwwC5iiQLsaxjcWZYZVyJxiBGcGaSq6ajwpwWi"
+            ],
+            "priorBoundaries": []
+          }
+        }
+      ],
+      "providers": [
+        {
+          "source": "current Solana RPC",
+          "calls": 2
+        },
+        {
+          "source": "OnFinality public archive-capable endpoint",
+          "calls": 2
+        }
+      ],
+      "originalReplay": "unknown",
+      "policyReplayWithCutoffProof": "unknown"
+    },
+    {
+      "token": "USQR / SOL",
+      "withdrawal": "2026-12-13T23:07:07Z",
+      "cutoff": "2026-12-13T23:12:07.000Z",
+      "usd": "46286.525167596190358110404284915627216277546354102595578353196286209964599",
+      "sourceId": "solana_481186234_64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P_30_1797203227",
+      "signature": "64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P",
+      "label": "confirmed_covered",
+      "pools": [
+        {
+          "pool": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+          "quoteVault": "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+          "tokenVault": "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr",
+          "trade": {
+            "tx_hash": "5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt",
+            "block_number": 481187621,
+            "block_timestamp": "2026-12-13T23:12:06Z",
+            "volume_in_usd": "662.86206987411294565623748892104286055674554782274345806992499176975352997",
+            "from_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "to_token_address": "So11111111111111111111111111111111111111112",
+            "is_anomalous": false
+          },
+          "tradeSourceId": "solana_481187621_5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt_60_1797203532",
+          "verdict": "pass",
+          "proof": {
+            "anchor": {
+              "signature": "5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt",
+              "slot": 481187621,
+              "blockTime": 1797203526,
+              "quote": "1115414074779",
+              "token": "458333936522560",
+              "index": 14
+            },
+            "trace": [
+              {
+                "slot": 481187621,
+                "time": 1797203526,
+                "parentSlot": 481187620,
+                "hash": "1ZLcWC79t6YVmAKD6TnfKL1rSPH7bqxZMVUZfZr22sr",
+                "previousBlockhash": "FkyyFroQqugshhWebb6LwkBryd7gUXvFdvCYTv28nWce",
+                "touches": [
+                  {
+                    "index": 14,
+                    "signature": "5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt",
+                    "writable": [
+                      "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                      "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+                    ],
+                    "err": null
+                  },
+                  {
+                    "index": 72,
+                    "signature": "4ekGQuqAccYEznQmw51Mti2Qy5VCT3FDWwByupnhZpYeXxUkCC1pgkkameZwxb9dQV8jze9nMvLkKgcJdxX8TSVs",
+                    "writable": [
+                      "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                      "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+                    ],
+                    "err": null
+                  }
+                ]
+              },
+              {
+                "slot": 481187622,
+                "time": 1797203527,
+                "parentSlot": 481187621,
+                "hash": "B9ZRu1hsh67G7WbesLUX5Vyobeg4ACydbiM64vXs83uZ",
+                "previousBlockhash": "1ZLcWC79t6YVmAKD6TnfKL1rSPH7bqxZMVUZfZr22sr",
+                "touches": []
+              },
+              {
+                "slot": 481187623,
+                "time": 1797203527,
+                "parentSlot": 481187622,
+                "hash": "9jVGwJmRZdJu8zv9oZNkriiNhdt12yYxKRSDfVeuUNRh",
+                "previousBlockhash": "B9ZRu1hsh67G7WbesLUX5Vyobeg4ACydbiM64vXs83uZ",
+                "touches": [
+                  {
+                    "index": 7,
+                    "signature": "4Y2NSATvjgXYD2QJQWPwR3BFv9zMNmVbgAg9qgkJXweJsjqNCv2ZYfZkWf6ospp6WYAnpX8WCewjjygzL4QzepeJ",
+                    "writable": [
+                      "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                      "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+                    ],
+                    "err": {
+                      "InstructionError": [
+                        6,
+                        {
+                          "Custom": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "slot": 481187624,
+                "time": 1797203527,
+                "parentSlot": 481187623,
+                "hash": "BZYXFw9zk2bZUEjHkRUygo2Jc9gVYXmh61CVTvoDrnQR",
+                "previousBlockhash": "9jVGwJmRZdJu8zv9oZNkriiNhdt12yYxKRSDfVeuUNRh",
+                "touches": []
+              },
+              {
+                "slot": 481187625,
+                "time": 1797203527,
+                "parentSlot": 481187624,
+                "hash": "47hn6GekhAntGQot4JbnzdYJmLZRcT2WTetViqp9xHN3",
+                "previousBlockhash": "BZYXFw9zk2bZUEjHkRUygo2Jc9gVYXmh61CVTvoDrnQR",
+                "touches": []
+              },
+              {
+                "slot": 481187626,
+                "time": 1797203528,
+                "parentSlot": 481187625,
+                "hash": "6XHmYtvwJQUB6iEqLM8cdpAnCjYFLsn5jbQGaesfCFyp",
+                "previousBlockhash": "47hn6GekhAntGQot4JbnzdYJmLZRcT2WTetViqp9xHN3"
+              }
+            ],
+            "upper": {
+              "slot": 481187626,
+              "time": 1797203528
+            },
+            "write": {
+              "index": 72,
+              "signature": "4ekGQuqAccYEznQmw51Mti2Qy5VCT3FDWwByupnhZpYeXxUkCC1pgkkameZwxb9dQV8jze9nMvLkKgcJdxX8TSVs",
+              "writable": [
+                "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+              ],
+              "err": null,
+              "slot": 481187621,
+              "blockTime": 1797203526
+            },
+            "balances": {
+              "quote": "1115414291686",
+              "token": "458333847616313"
+            }
+          }
+        }
+      ],
+      "providers": [
+        {
+          "source": "current Solana RPC",
+          "calls": 9
+        }
+      ],
+      "originalReplay": "unknown",
+      "policyReplayWithCutoffProof": "coverage_maintained"
+    },
+    {
+      "token": "USQR / SOL",
+      "withdrawal": "2026-12-13T20:16:02Z",
+      "cutoff": "2026-12-13T20:21:02.000Z",
+      "usd": "34767.345194411007714366071569945671478051801771725075113053341606648936622",
+      "sourceId": "solana_481138408_FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW_30_1797192962",
+      "signature": "FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW",
+      "label": "confirmed_covered",
+      "pools": [
+        {
+          "pool": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+          "quoteVault": "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+          "tokenVault": "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr",
+          "trade": {
+            "tx_hash": "NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv",
+            "block_number": 481139790,
+            "block_timestamp": "2026-12-13T20:21:02Z",
+            "volume_in_usd": "0.045455367601773242262065035175905647598213426748379715",
+            "from_token_address": "So11111111111111111111111111111111111111112",
+            "to_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "is_anomalous": false
+          },
+          "tradeSourceId": "solana_481139790_NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv_30_1797193265",
+          "verdict": "pass",
+          "proof": {
+            "anchor": {
+              "signature": "NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv",
+              "slot": 481139790,
+              "blockTime": 1797193262,
+              "quote": "957977945564",
+              "token": "662423314246479",
+              "index": 127
+            },
+            "trace": [
+              {
+                "slot": 481139790,
+                "time": 1797193262,
+                "parentSlot": 481139789,
+                "hash": "8ZHS4w7zeJtf5dz4NtHvWncBCJfNoajo4T5A3S3KChqS",
+                "previousBlockhash": "GXX1GXRQ9DHpz3d55GHdyVoK3w9broJe5e9wRSeK3zQX",
+                "touches": [
+                  {
+                    "index": 43,
+                    "signature": "5Ztph6sRBC5dXo1SDDbXyUYeatgUC5PRakXnTrYxKkCsfhqxEH1pkG4CdwnhkMZzPs6dk5p1NkcUijNHNSyozj7v",
+                    "writable": [
+                      "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                      "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+                    ],
+                    "err": null
+                  },
+                  {
+                    "index": 127,
+                    "signature": "NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv",
+                    "writable": [
+                      "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                      "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+                    ],
+                    "err": null
+                  }
+                ]
+              },
+              {
+                "slot": 481139791,
+                "time": 1797193263,
+                "parentSlot": 481139790,
+                "hash": "G7FsUe3Y5eDeufbLf1EfijBdWMrXzimmZrYtV3TkDkCn",
+                "previousBlockhash": "8ZHS4w7zeJtf5dz4NtHvWncBCJfNoajo4T5A3S3KChqS"
+              }
+            ],
+            "upper": {
+              "slot": 481139791,
+              "time": 1797193263
+            },
+            "write": {
+              "index": 127,
+              "signature": "NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv",
+              "writable": [
+                "3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY",
+                "CSwL3QsLBrw2aCfHkFF7zKqTBFL8Uoi1t5553SJtUWsr"
+              ],
+              "err": null,
+              "slot": 481139790,
+              "blockTime": 1797193262
+            },
+            "balances": {
+              "quote": "957977945564",
+              "token": "662423314246479"
+            }
+          }
+        }
+      ],
+      "providers": [
+        {
+          "source": "current Solana RPC",
+          "calls": 4
+        }
+      ],
+      "originalReplay": "unknown",
+      "policyReplayWithCutoffProof": "coverage_maintained"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "eligible": true,
+    "label": "indeterminate",
+    "pools": [
+      {
+        "pool": "ATzwsS74aYeEMRcyTkk84FE6wKnni5hidXJomiTD79qK",
+        "histories": [
+          "[\"getSignaturesForAddress\",\"GobcSeaeRymDQ5V2ce2Hi2SqSGi4ezq7NKP75qEkNmuo\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401931}]",
+          "[\"getSignaturesForAddress\",\"Sa6WAGeAUDNJP2YoCfvqq7a1EQmZfnyH8CRTJiiUYZx\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401931}]"
+        ],
+        "verdict": "fail",
+        "reserve": {
+          "signature": "SSm9EpDfGmTHRRhMiCAfEGyDSZ1Jk1srG6AuvFPqEiTq4c6vTG6U9Vuq3qbH4rLXbS8a2RNzfPKMQKPkX7DCzX6",
+          "slot": 481195215,
+          "blockTime": 1797205155,
+          "quote": "4",
+          "token": "60180"
+        },
+        "reason": "Verified latest joint vault write left reserves below policy. The transaction did not invoke PumpSwap.",
+        "tradePage": {
+          "rawRows": 0,
+          "cursorRemaining": false,
+          "firstQualifying": null
+        }
+      },
+      {
+        "pool": "7NQ1EwdG2e6W2L1WkBm6tEPf9RFXhVkD2QZu4gFupBKF",
+        "histories": [
+          "[\"getSignaturesForAddress\",\"A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401931}]",
+          "[\"getSignaturesForAddress\",\"A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401931,\"before\":\"3EXCe5Sai5ewF9QwFLq44bLNBXPU2ZuRn3chZNAXbQYPPdZja5W83wMNxAxhZPRtwDMA7i7Q38iqkbtWiqU7CyWU\"}]"
+        ],
+        "verdict": "unknown",
+        "gap": "Finalized history for A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf did not reach before the withdrawal.",
+        "tradePage": {
+          "rawRows": 300,
+          "cursorRemaining": true,
+          "firstQualifying": {
+            "id": "solana_481195649_67bsyzhN5MN2ttq4YvedQ5qkpY5PyAaCRgH2B2FMebqiDoTZe7TfjE2a2oMZVvPQdWip5KCi8MNcxDi85uhyCAeo_60_1797205252",
+            "tx_hash": "67bsyzhN5MN2ttq4YvedQ5qkpY5PyAaCRgH2B2FMebqiDoTZe7TfjE2a2oMZVvPQdWip5KCi8MNcxDi85uhyCAeo",
+            "block_number": 481195649,
+            "block_timestamp": "2026-12-13T23:40:48Z",
+            "volume_in_usd": "0.00221514008569227037032504133345963544817181268826838798008525809246057335",
+            "from_token_address": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+            "to_token_address": "So11111111111111111111111111111111111111112",
+            "is_anomalous": false
+          }
+        }
+      }
+    ],
+    "gaps": [
+      "Finalized history for A59y6iunBWrsvSWEmepA66nDWw2qQViqyYt2QkrpD9qf did not reach before the withdrawal."
+    ],
+    "materiality": {
+      "amounts": {
+        "base_token_amount": "303024174.613489",
+        "quote_token_amount": "585.601723913",
+        "base_token_price_in_usd": "0.00011138889058910433276696634766784352329844042064916943160749449",
+        "quote_token_price_in_usd": "57.536524244803523654649950745144093790303898607"
+      },
+      "combinedUsd": 67447.01441759463,
+      "gap": null
+    }
+  },
+  {
+    "eligible": true,
+    "label": "indeterminate",
+    "pools": [
+      {
+        "pool": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+        "histories": [
+          "[\"getSignaturesForAddress\",\"3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401985}]",
+          "[\"getSignaturesForAddress\",\"3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481401985,\"before\":\"3u3R5DTD8EZaTwg8UfwbjS8DxvYMAtN7iCWaz8eVGhFjZzx2kbujFgha6J8hShkaSQUASDVYcvtB8ZkCsSwJL9kh\"}]"
+        ],
+        "verdict": "unknown",
+        "gap": "Finalized history for 3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY did not reach before the withdrawal.",
+        "tradePage": {
+          "rawRows": 300,
+          "cursorRemaining": true,
+          "firstQualifying": {
+            "id": "solana_481187621_5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt_60_1797203532",
+            "tx_hash": "5oxRLu2H1hBnQpAMY18JZHbqx3yw3sB7111BUovVsGTHEopBsgFFVtPjD5q6GAJb5gAsFtJd5Dyjo7ShRYswB9Xt",
+            "block_number": 481187621,
+            "block_timestamp": "2026-12-13T23:12:06Z",
+            "volume_in_usd": "662.86206987411294565623748892104286055674554782274345806992499176975352997",
+            "from_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "to_token_address": "So11111111111111111111111111111111111111112",
+            "is_anomalous": false
+          }
+        }
+      }
+    ],
+    "gaps": [
+      "Finalized history for 3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY did not reach before the withdrawal."
+    ],
+    "materiality": {
+      "amounts": {
+        "base_token_amount": "166841837.613675",
+        "quote_token_amount": "400.000076619",
+        "base_token_price_in_usd": "0.00013892097996287941181977142636662436217362009280719766333943668",
+        "quote_token_price_in_usd": "57.771722902713070047318723964465604083372831023"
+      },
+      "combinedUsd": 46286.52516759619,
+      "gap": null
+    }
+  },
+  {
+    "eligible": true,
+    "label": "indeterminate",
+    "pools": [
+      {
+        "pool": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+        "histories": [
+          "[\"getSignaturesForAddress\",\"3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481402034}]",
+          "[\"getSignaturesForAddress\",\"3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY\",{\"commitment\":\"finalized\",\"limit\":1000,\"minContextSlot\":481402034,\"before\":\"3u3R5DTD8EZaTwg8UfwbjS8DxvYMAtN7iCWaz8eVGhFjZzx2kbujFgha6J8hShkaSQUASDVYcvtB8ZkCsSwJL9kh\"}]"
+        ],
+        "verdict": "unknown",
+        "gap": "Finalized history for 3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY did not reach before the withdrawal.",
+        "tradePage": {
+          "rawRows": 300,
+          "cursorRemaining": true,
+          "firstQualifying": {
+            "id": "solana_481139790_NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv_30_1797193265",
+            "tx_hash": "NvyVRSfZiTrtvgYALcdorWsCE8mo4zweMaWkZxLZoNZVEoCBAdnP6sgu5kVx9GBSn7wRrtCEoNgt8N5fGPvAhmv",
+            "block_number": 481139790,
+            "block_timestamp": "2026-12-13T20:21:02Z",
+            "volume_in_usd": "0.045455367601773242262065035175905647598213426748379715",
+            "from_token_address": "So11111111111111111111111111111111111111112",
+            "to_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "is_anomalous": false
+          }
+        }
+      }
+    ],
+    "gaps": [
+      "Finalized history for 3KWGLkvvVx3GBd5fhGf3R4jA4VuuDxNTA33gCPPwqPjY did not reach before the withdrawal."
+    ],
+    "materiality": {
+      "amounts": {
+        "base_token_amount": "207783249.636104",
+        "quote_token_amount": "300.074416768",
+        "base_token_price_in_usd": "0.00008378821659003815527772165931801056633408147514329228710686175",
+        "quote_token_price_in_usd": "57.844175645066762891221167131891034165039334475"
+      },
+      "combinedUsd": 34767.34519441101,
+      "gap": null
+    }
+  }
+]

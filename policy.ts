@@ -47,7 +47,15 @@ export function decide(observation: Observation, incidentOpenedAt: number | null
       };
     }
   }
-  if (kind === 'withdrawal' && pools.every((pool) => pool.reserve && !healthy(pool))) {
+  if (kind === 'withdrawal' && pools.every(({reserve, quoteFailure: q}) =>
+      reserve ? BigInt(reserve.quoteLamports) < quoteFloor || BigInt(reserve.tokenUnits) === 0n :
+      (q?.policy === 'quote-floor-v2' || (q?.policy === 'quote-floor-v2.1' &&
+        q.order?.write.signature === q.signature && q.order.write.slot === q.slot)) && q.blockTime >= event!.blockTime && q.blockTime <= cutoff &&
+      (q.slot > event!.slot || (q.slot === event!.slot && q.signature === event!.signature)) &&
+      q.beforeWindow.blockTime < event!.blockTime && q.finalizedHead.blockTime > cutoff &&
+      q.laterTokenReference.slot > q.slot && q.laterTokenReference.slot <= q.finalizedHead.slot &&
+      q.laterTokenReference.blockTime >= q.blockTime && q.laterTokenReference.blockTime <= cutoff &&
+      /^\d{1,20}$/.test(q.quoteLamports) && BigInt(q.quoteLamports) < quoteFloor)) {
     return { decision: 'coverage_failed',
       reason: 'Every watched pool fails the reserve policy of at least 10 WSOL and a positive launch-token balance.' };
   }

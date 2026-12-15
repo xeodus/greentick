@@ -23,7 +23,12 @@ function brief(observation: Observation, outcome: Outcome): string {
     lines.push(`CoinGecko withdrawal ${usd} at slot ${event.slot} | ${evidenceId(event.signature)}`);
   }
   for (const pool of pools) {
-    if (pool.reserve) {
+    if (pool.quoteFailure) {
+      const q = pool.quoteFailure;
+      const amount = q.quoteLamports.padStart(10,'0');
+      lines.push(`${pool.name} ${pool.address} | ${amount.slice(0,-9)}.${amount.slice(-9)} WSOL below floor (${q.policy}) | ${new Date(q.blockTime*1000).toISOString()} | ${evidenceId(q.signature)}`);
+      lines.push('  ' + pool.tradeEvidence);
+    } else if (pool.reserve) {
       const lamports = pool.reserve.quoteLamports.padStart(10, '0');
       const wsol = `${lamports.slice(0, -9)}.${lamports.slice(-9)}`;
       lines.push(`${pool.name} ${pool.address} | ${wsol} WSOL observed at ${new Date(pool.reserve.blockTime * 1000).toISOString()} | slot ${pool.reserve.slot} | ${evidenceId(pool.reserve.signature)}`);
@@ -54,8 +59,8 @@ export function report(input: Observation, outcome: Outcome) {
   return {
     provenance: observation.provenance, watchlist: observation.watchlist, cutoff: observation.cutoff,
     event: observation.event,
-    pools: observation.pools.map(({ name, address, reserve, tradeEvidence }) => ({
-      name, address, quoteLamports: reserve?.quoteLamports ?? null, reserve, tradeEvidence,
+    pools: observation.pools.map(({ name, address, reserve, quoteFailure, tradeEvidence }) => ({
+      name, address, quoteLamports: reserve?.quoteLamports ?? quoteFailure?.quoteLamports ?? null, reserve, quoteFailure, tradeEvidence,
     })),
     ...result, brief: brief(observation, outcome),
   };

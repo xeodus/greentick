@@ -76,7 +76,7 @@ export async function runWatch(args = process.argv.slice(2), options: { notify?:
     const notify = options.notify === true && provenance === 'live';
     let lastRecovery = 0;
     function apply(observation: Observation, id: string, now: number) {
-      const outcome = applyReplay(db, observation, (result) => recordDecision(db, scope, observation, result, id, now, notify));
+      const outcome = applyReplay(db, observation, (result) => recordDecision(db, scope, observation, result, id, fixedNow ?? Math.floor(Date.now()/1000), notify));
       const result = report(observation, outcome);
       if (values.json) console.log(JSON.stringify({ status: outcome.decision === 'unknown' ? 'unknown' : 'decided', ...result }));
       else console.log(result.brief);
@@ -85,8 +85,10 @@ export async function runWatch(args = process.argv.slice(2), options: { notify?:
 
     async function cycle() {
       const now = fixedNow ?? Math.floor(Date.now() / 1000);
+      const scanStarted = performance.now();
       const previousHealth = readHealth(db, scope);
       const completed = new Set(currentState(db, scope)?.events.map(({ event }) => event.signature) ?? []);
+      let observed = false;
       let scanned = false;
       let complete = false;
       let outsideWindow = 0;
@@ -100,6 +102,7 @@ export async function runWatch(args = process.argv.slice(2), options: { notify?:
           for (const seed of page.seeds) {
             const timestamp = at(seed.block_timestamp);
             if (timestamp >= now - retentionSeconds && timestamp <= now) {
+              observed = true;
               if (!completed.has(seed.tx_hash)) enqueue.run(scope, seed.tx_hash, timestamp, seed.block_number, JSON.stringify(seed));
             } else outsideWindow++;
           }
@@ -123,7 +126,7 @@ export async function runWatch(args = process.argv.slice(2), options: { notify?:
       }
       const rows = pending.all(scope);
       recordScan(db, scope, { attemptedAt: now, completeAt: complete ? now : previousHealth?.completeAt ?? null,
-        status: complete ? 'complete' : scanned ? 'incomplete' : 'unavailable', pending: rows.length, detail }, notify, watchlist.name);
+        status: complete ? 'complete' : scanned ? 'incomplete' : 'unavailable', pending: rows.length, detail }, notify, watchlist.name, Math.round(performance.now()-scanStarted));
       let attempted = 0;
       let deferred = 0;
       let expired = 0;
@@ -170,7 +173,7 @@ export async function runWatch(args = process.argv.slice(2), options: { notify?:
       }
       const remaining = pending.all(scope).length;
       const health = readHealth(db, scope)!;
-      setHealth(db, scope, { ...health, pending: remaining });
+      setHealth(db, scope, { ...health, pending: remaining, quiet: complete && !observed && !remaining && !expired && !attempted });
       if (deferred) emit('pending', `${deferred} withdrawal(s) queued for a later cycle.`, { count: deferred });
       if (complete && !attempted && !deferred && !expired && !remaining) {
         emit('quiet', 'No new eligible withdrawal observed in the 15-minute scan window.', { outsideWindow });

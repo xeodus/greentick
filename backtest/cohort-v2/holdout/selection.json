@@ -1,0 +1,88 @@
+{
+  "requests": 37,
+  "exclusions": {
+    "created after window": 40,
+    "no WSOL pair": 4
+  },
+  "candidates": [
+    {
+      "list": {
+        "mint": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "pools": [
+          {
+            "sourceId": "solana_4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+            "address": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+            "name": "Starknet / SOL",
+            "createdAt": "2026-12-13T17:30:43Z",
+            "venue": "pumpswap",
+            "base": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481160019_48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb_30_1797197606",
+        "tx_hash": "48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb",
+        "block_number": 481160019,
+        "block_timestamp": "2026-12-13T21:33:26Z",
+        "kind": "remove",
+        "volume_in_usd": "181173.580266607629076266696304443608538203348087703569785641163077603855945087",
+        "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    },
+    {
+      "list": {
+        "mint": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "pools": [
+          {
+            "sourceId": "solana_4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+            "address": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+            "name": "Starknet / SOL",
+            "createdAt": "2026-12-13T17:30:43Z",
+            "venue": "pumpswap",
+            "base": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481126824_2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb_30_1797190469",
+        "tx_hash": "2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb",
+        "block_number": 481126824,
+        "block_timestamp": "2026-12-13T19:34:29Z",
+        "kind": "remove",
+        "volume_in_usd": "69611.0380661225032528659767498781418867679589329357290669437352527664667642208",
+        "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    },
+    {
+      "list": {
+        "mint": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+        "pools": [
+          {
+            "sourceId": "solana_6VHNzjNfXq5bwXxAxTwHLC1VHkYNrEBib4g2nWjZfjwk",
+            "address": "6VHNzjNfXq5bwXxAxTwHLC1VHkYNrEBib4g2nWjZfjwk",
+            "name": "PRINTER / SOL",
+            "createdAt": "2026-12-13T12:09:47Z",
+            "venue": "pumpswap",
+            "base": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481065354_3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ_30_1797177258",
+        "tx_hash": "3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ",
+        "block_number": 481065354,
+        "block_timestamp": "2026-12-13T15:54:18Z",
+        "kind": "remove",
+        "volume_in_usd": "180296.91145852035531522007122273560463778692813641639623324315085557630573605",
+        "base_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    }
+  ],
+  "blocked": null
+}

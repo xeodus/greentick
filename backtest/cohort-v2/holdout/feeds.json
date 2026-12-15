@@ -1,0 +1,326 @@
+[
+  {
+    "trigger": "GstLaFRxieE7t84zQj7tqi4BeiM5qon6ftn2ZeztFAUs",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "B9QY4sJCyt6XRDSFdaGqpvKwXchQerC7LRmUpfoJoEma",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "27FeGhohz2sDefGK4AHEwhxVGUeBdHjJ64vfmGPDZUXH",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "ExCcncVzKwvpa8V76YJXUCCAMqTShdEA2Xpir9DxUx8J",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "F28nZbjDhHtUu5w9gyCxdYf62CUbZ4YSPbTnb3EJVioA",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "4xhLMdWLPbwpjRhrCxz2XhjGzWMTFtqNzQNLPKYVRahX",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "4V45soHt6ansbysG8ps24A9JqNHiDQUY51xwGJ31s1Nb",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "5nU5E67LTsMdi6TgnX7LCi7quEG9vMUxYzKXsJ7YtbTA",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "FQNzsixy5G6hdEZiG4fVrG8MzgcwuaF12pDEwHYCoKu5",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "FntRRFT6VQ8xYjtke5jYddZ8FAKyQphanffASNbi1AZs",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "8v74oi16USjXgbmkGgRuxfbjWLTSaJdNViq7UAhHn1XW",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "DDeVzRV27xtvWZgVFpekWgoswFWGs5Sy4NxanFJ5wquc",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "AyV9VXLceQpEcsAdhTa3yP2X8gaXmcUZSLK5VpCbKhbz",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "Hvhr5FEYVzFjMiciy43Gyfa2qKkaRojSK6ARAzmh1Px8",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481160019_48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb_30_1797197606",
+            "tx_hash": "48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb",
+            "block_number": 481160019,
+            "block_timestamp": "2026-12-13T21:33:26Z",
+            "kind": "remove",
+            "volume_in_usd": "181173.580266607629076266696304443608538203348087703569785641163077603855945087",
+            "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "sourceId": "solana_481126824_2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb_30_1797190469",
+            "tx_hash": "2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb",
+            "block_number": 481126824,
+            "block_timestamp": "2026-12-13T19:34:29Z",
+            "kind": "remove",
+            "volume_in_usd": "69611.0380661225032528659767498781418867679589329357290669437352527664667642208",
+            "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 2,
+    "candidates": [
+      {
+        "sourceId": "solana_481160019_48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb_30_1797197606",
+        "tx_hash": "48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb",
+        "block_number": 481160019,
+        "block_timestamp": "2026-12-13T21:33:26Z",
+        "kind": "remove",
+        "volume_in_usd": "181173.580266607629076266696304443608538203348087703569785641163077603855945087",
+        "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      },
+      {
+        "sourceId": "solana_481126824_2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb_30_1797190469",
+        "tx_hash": "2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb",
+        "block_number": 481126824,
+        "block_timestamp": "2026-12-13T19:34:29Z",
+        "kind": "remove",
+        "volume_in_usd": "69611.0380661225032528659767498781418867679589329357290669437352527664667642208",
+        "base_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "exclusions": {}
+  },
+  {
+    "trigger": "6VHNzjNfXq5bwXxAxTwHLC1VHkYNrEBib4g2nWjZfjwk",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481065354_3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ_30_1797177258",
+            "tx_hash": "3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ",
+            "block_number": 481065354,
+            "block_timestamp": "2026-12-13T15:54:18Z",
+            "kind": "remove",
+            "volume_in_usd": "180296.91145852035531522007122273560463778692813641639623324315085557630573605",
+            "base_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "sourceId": "solana_481042447_47keFPrmpNvb1VYoGFkCGmUtaxRw8cqkC1st5fJnEpavP3Dkcxd8TnYhdQDtdWv8x9AQeuj5vvjnNNbDWT9hc34N_30_1797172327",
+            "tx_hash": "47keFPrmpNvb1VYoGFkCGmUtaxRw8cqkC1st5fJnEpavP3Dkcxd8TnYhdQDtdWv8x9AQeuj5vvjnNNbDWT9hc34N",
+            "block_number": 481042447,
+            "block_timestamp": "2026-12-13T14:32:07Z",
+            "kind": "remove",
+            "volume_in_usd": "46102.12228958487339487757224081084550711994645852130042751888608158567861408",
+            "base_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 2,
+    "candidates": [
+      {
+        "sourceId": "solana_481065354_3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ_30_1797177258",
+        "tx_hash": "3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ",
+        "block_number": 481065354,
+        "block_timestamp": "2026-12-13T15:54:18Z",
+        "kind": "remove",
+        "volume_in_usd": "180296.91145852035531522007122273560463778692813641639623324315085557630573605",
+        "base_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      },
+      {
+        "sourceId": "solana_481042447_47keFPrmpNvb1VYoGFkCGmUtaxRw8cqkC1st5fJnEpavP3Dkcxd8TnYhdQDtdWv8x9AQeuj5vvjnNNbDWT9hc34N_30_1797172327",
+        "tx_hash": "47keFPrmpNvb1VYoGFkCGmUtaxRw8cqkC1st5fJnEpavP3Dkcxd8TnYhdQDtdWv8x9AQeuj5vvjnNNbDWT9hc34N",
+        "block_number": 481042447,
+        "block_timestamp": "2026-12-13T14:32:07Z",
+        "kind": "remove",
+        "volume_in_usd": "46102.12228958487339487757224081084550711994645852130042751888608158567861408",
+        "base_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "exclusions": {}
+  }
+]

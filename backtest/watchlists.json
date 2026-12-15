@@ -1,0 +1,40 @@
+[
+  {
+    "symbol": "FARTCOIN",
+    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+    "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump/pools?page=1",
+    "pools": [
+      {
+        "address": "AmmpSnW5xVeKHTAU9fMjyKEMPgrzmUj3ah5vgvHhAB5J",
+        "createdAt": "2025-03-20T17:00:51Z"
+      }
+    ],
+    "error": null
+  },
+  {
+    "symbol": "PNUT",
+    "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+    "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump/pools?page=1",
+    "pools": [
+      {
+        "address": "5tgmVrJuuTL7gB9rBZukxRSAgEr2rJkd8yhRciYq1qrt",
+        "createdAt": "2025-04-26T03:20:46Z"
+      }
+    ],
+    "error": null
+  },
+  {
+    "symbol": "MOODENG",
+    "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+    "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY/pools?page=1",
+    "pools": [],
+    "error": null
+  },
+  {
+    "symbol": "GOAT",
+    "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+    "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump/pools?page=1",
+    "pools": [],
+    "error": null
+  }
+]

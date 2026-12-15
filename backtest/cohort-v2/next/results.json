@@ -1,0 +1,49 @@
+[
+  {
+    "token": "PRINTER / SOL",
+    "signature": "47keFPrmpNvb1VYoGFkCGmUtaxRw8cqkC1st5fJnEpavP3Dkcxd8TnYhdQDtdWv8x9AQeuj5vvjnNNbDWT9hc34N",
+    "cutoff": "2026-12-13T14:37:07.000Z",
+    "usd": "46102.12228958487339487757224081084550711994645852130042751888608158567861408",
+    "label": "confirmed_covered",
+    "gap": [],
+    "baseline": "page",
+    "decision": "coverage_maintained",
+    "reason": "PumpSwap trigger has at least 10 WSOL, a positive token reserve, and a qualifying trade in the five-minute window.",
+    "transition": "none",
+    "writes": [
+      "4NRJ2amJgVcY7PuGTedJ2nMgv7cAn5aKEhhwF9ymRC7xVH12xbaoFcYDt3yo18BSDoAj34vkhuaGjWMKuwYk6v6T"
+    ]
+  },
+  {
+    "token": "QEPE / SOL",
+    "signature": "67AgPHobC4pZxwPuhJXmiukUczSofvnTgzKYPyU4oxXzjFJX2JASqoXdbA4YdeBUofNU5pbd4jLJx5rogdNxvp5f",
+    "cutoff": "2026-12-13T22:58:56.000Z",
+    "usd": "196189.94501996699790758025269376762985219101311356852847867308310175958452888",
+    "label": "confirmed_breach",
+    "gap": [],
+    "baseline": "page",
+    "decision": "coverage_failed",
+    "reason": "Every watched pool fails the reserve policy of at least 10 WSOL and a positive launch-token balance.",
+    "transition": "opened",
+    "writes": [
+      "5a6zs82CW1zUjJCkNQtPeWr9ULmbyJAMyJ896me7xpK378SP6fjyvTZBvCHtzMq7PuxMmfgyhaDMRyHxc7PQzCsM"
+    ]
+  },
+  {
+    "token": "BROK / SOL",
+    "signature": "5MejtdqnjiqjbPvMUW4XsWrpQMBcdPqqyHZWjPJ8dgEqAUQLVCiauUmJTRTuQZH7wDQFEfoemMnfTtYWW2XztNYD",
+    "cutoff": "2026-12-13T21:55:17.000Z",
+    "usd": "26215.4914487486001929706919417008851482528178925330838095182697092330648448",
+    "label": "indeterminate",
+    "gap": [
+      "Canonical order in slot 481164745 is missing for 2 tied successful writes to FUkRcXQ9cotWzdsewu3xYitHFMqE1PtAfyGXLk8wBxoA."
+    ],
+    "baseline": "page",
+    "decision": "unknown",
+    "reason": "Finalized histories do not establish a common latest slot.",
+    "transition": "none",
+    "writes": [
+      null
+    ]
+  }
+]

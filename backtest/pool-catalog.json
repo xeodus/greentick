@@ -1,0 +1,586 @@
+[
+  {
+    "symbol": "FARTCOIN",
+    "error": null,
+    "pools": [
+      {
+        "address": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+        "createdAt": "2024-10-18T06:09:47Z",
+        "venue": "raydium",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "Tuy6gMupGQN7wCZ8rVP1EuLRYB132VSo9Smy4AJvQgn",
+        "createdAt": "2025-06-03T19:41:28Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "56jyDYmrQo5mFZUEbuUDNYiWGFGPsyr3gQhoTcyzQ96g",
+        "createdAt": "2026-07-21T17:16:34Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump"
+      },
+      {
+        "address": "C9U2Ksk6KKWvLEeo5yUQ7Xu46X7NzeBJtd9PBfuXaUSM",
+        "createdAt": "2026-05-01T00:01:49Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "6wJ7W3oHj7ex6MVFp2o26NSof3aey7U8Brs8E371WCXA",
+        "createdAt": "2024-10-28T17:17:21Z",
+        "venue": "meteora",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "7wkFP7EHYTgeUG5ouX64ftTsMuXpR1gFCJK6knyp22Rd",
+        "createdAt": "2024-12-19T02:54:00Z",
+        "venue": "meteora",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "FwzRabYpaNEbQBCTXsRZyExP9cjiw2zLasQTs5SnMind",
+        "createdAt": "2025-06-18T10:15:27Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk"
+      },
+      {
+        "address": "7RLNLxVdVevhdh46ARajyaUkBkVLUx6yen7zWeBxLmPx",
+        "createdAt": "2026-09-07T03:51:54Z",
+        "venue": "raydium",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_FFgjwTgfVP7YZyUSn2VBQvbSz5P7EjWnhJW3bVSMSTNK"
+      },
+      {
+        "address": "J5jzvT22u1Mt6de4gkBhEsTSTjBfYS7A6aF5jzu9ihkC",
+        "createdAt": "2026-05-01T00:00:07Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "4wRT4yYS3k5yysMuABGvNp3Kg5R43c3dxLPv8fvEn29N",
+        "createdAt": "2024-12-19T08:11:23Z",
+        "venue": "raydium-clmm",
+        "base": "solana_2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "AwHu61dLAU4Fcwvo4Q6gfDYXCQAuWb1CnxuYnXg3Uwsp",
+        "createdAt": "2026-12-13T17:28:16Z",
+        "venue": "pump-fun",
+        "base": "solana_71S18eoDmb5rZwAxnr5X1hnTsk8q1FkCKD8MvhH1pump",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "6sbt9LnjtEZac17fQkNCjBcq6F5ZGnzq22W4ir1RLkDi",
+        "createdAt": "2025-04-08T03:54:25Z",
+        "venue": "raydium-clmm",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
+      },
+      {
+        "address": "AmmpSnW5xVeKHTAU9fMjyKEMPgrzmUj3ah5vgvHhAB5J",
+        "createdAt": "2025-03-20T17:00:51Z",
+        "venue": "pumpswap",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "FdjBRWXzieV1Qtn8FLDWWk2HK1HSQWYduo8y4F1e8GWu",
+        "createdAt": "2024-10-18T12:38:25Z",
+        "venue": "raydium-clmm",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "CDsYRLCJU7MCvgmvTfKzedcgqnJCq2DtqcZc5tamCWgN",
+        "createdAt": "2025-08-09T14:18:51Z",
+        "venue": "meteora",
+        "base": "solana_FSTRgYfDaudjDwFg5A9LQpDMq5vxqhskHq4rkjUMwERE",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "ErA8VMGF57NomHij8Gyzpjj3RcZW2vB9JKcbn3uzhgEq",
+        "createdAt": "2026-10-11T15:34:25Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_EbzFkGNV1wv2YU9ax3EwBHC3Bz67GmqnA647QcEhDUSD",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "BdrMFJ9QsyP9ESjXbsntqDK73tCFH5tn3sc2u46QYskU",
+        "createdAt": "2024-12-19T06:44:47Z",
+        "venue": "raydium-clmm",
+        "base": "solana_mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "6yfAwzqacFHcgLA1ujB38HM8BTNA5MUDeqMfDEmwWfQK",
+        "createdAt": "2026-12-13T20:31:50Z",
+        "venue": "pump-fun",
+        "base": "solana_Ei1NUojuPxDbYbGxhYZPEgFjkWtoixpwix95MmX5pump",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      },
+      {
+        "address": "4tzcBaHpoH1wceywe7vzcYkgBesSi2WjygQr7oHSbCBt",
+        "createdAt": "2024-12-09T22:42:03Z",
+        "venue": "meteora",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "sjSCmQA7kBgfugsZNphw5brpPZfFP9RRJktV7W5FvHw",
+        "createdAt": "2026-08-12T21:13:04Z",
+        "venue": "raydium-clmm",
+        "base": "solana_FqNUcgaYN5sgemWVCuZpGvy6EYD3Yuo3amFcM1w51Xk3",
+        "quote": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+      }
+    ]
+  },
+  {
+    "symbol": "PNUT",
+    "error": null,
+    "pools": [
+      {
+        "address": "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i",
+        "createdAt": "2024-10-31T15:06:47Z",
+        "venue": "raydium",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "81kddRJaKN3tNL176T5UE4QFwRVBGR1aHCz8zQ7s978H",
+        "createdAt": "2026-12-11T08:36:28Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_GAV5a9WJVLm9geL9ti8YQGzoxgmN9AGLbkEgANAHaeCy",
+        "quote": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
+      },
+      {
+        "address": "9wCuJG6hFUXXpJHncVQYzpqQER3FCuzWJdyNG1F5S7W1",
+        "createdAt": "2026-04-05T19:32:00Z",
+        "venue": "orca",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_8ZZanFyAvTnHu7tarkmpSQ7koAjf5XWfhKs49FjZCSNm"
+      },
+      {
+        "address": "8zMhGwmcyxV8SqxXKEhLD2hwAFALL3gMWGXQ6Q8ewVY6",
+        "createdAt": "2024-11-18T00:25:10Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_CNvitvFnSM5ed6K28RUNSaAjqqz5tX1rA5HgaBN9pump"
+      },
+      {
+        "address": "14R4G5Uy3oxxcCDG7JRkoFu6kH8HaQQD87e6WCux1ezw",
+        "createdAt": "2024-11-11T18:42:00Z",
+        "venue": "raydium-clmm",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump"
+      },
+      {
+        "address": "7Qdm4NvoQ4LAjqmkXLZaBF5ceqs3iY4eYZzAjxYhwiQB",
+        "createdAt": "2024-10-31T22:07:44Z",
+        "venue": "raydium-clmm",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "CKqWNgAxFf6HZUJQgLKyCFe2EDkCMyRXB4bD8jo8Kkk2",
+        "createdAt": "2025-06-06T11:52:04Z",
+        "venue": "meteora",
+        "base": "solana_4ynyx6BzY2XGFgjjun9Cruj1bSRo8FLsAqNnPsW6jDsu",
+        "quote": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
+      },
+      {
+        "address": "3oi9LnaDTwZyR7BxZ6VygJHpJofMd8fgxtPdVpsihtfj",
+        "createdAt": "2024-11-09T13:10:02Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "9BGWviA13cVrGhCNzvtNW75XR5CXfKyjnMYb3ks3PTEz",
+        "createdAt": "2024-12-19T00:57:30Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "5tgmVrJuuTL7gB9rBZukxRSAgEr2rJkd8yhRciYq1qrt",
+        "createdAt": "2025-04-26T03:20:46Z",
+        "venue": "pumpswap",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "An1K55iaLVtUYUz9mPeHCt4EjqjV8Hvy4xT3dv2Ghrtk",
+        "createdAt": "2024-11-03T06:28:00Z",
+        "venue": "orca",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+      },
+      {
+        "address": "E91QWpyGGp8LGJAaGoqaVsPb74vXAqXWxpPG2ZaktTaj",
+        "createdAt": "2024-11-13T22:43:03Z",
+        "venue": "orca",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+      },
+      {
+        "address": "JAaJnaCs3UpVsDnNeb495F7dNDEwJymHgbJkSaXbjDbC",
+        "createdAt": "2024-11-14T15:48:02Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+      },
+      {
+        "address": "72Dd4ddzN7B35btF3V3PW3sr2ZD1DNd3HktyKoYjUmaq",
+        "createdAt": "2024-11-21T13:00:02Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump"
+      },
+      {
+        "address": "G8miiC8Tx2YL96PBBoafmcRLbT3iZxoqjYhHMidFfwic",
+        "createdAt": "2024-11-11T15:58:00Z",
+        "venue": "orca",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "7chEtSG3MSYxiNGjDuvxYam31tSdqAY9VnfZ7AxY8dKi",
+        "createdAt": "2024-11-05T15:36:02Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "EzjLtj9Vrmn8gjZ4hxf2pokBvHYMWZotPy5dsoBU29rb",
+        "createdAt": "2024-11-17T03:16:00Z",
+        "venue": "meteora",
+        "base": "solana_J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+        "quote": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
+      },
+      {
+        "address": "8dVydbXndDnSPvYZjAoPeoq8U4xHcw5wWqmdtCzkuGyq",
+        "createdAt": "2025-05-09T11:11:00Z",
+        "venue": "meteora",
+        "base": "solana_7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+        "quote": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
+      },
+      {
+        "address": "CJrEHiDx1AF77UcAADYTRyta5W1YC6zqoT2gBfWZXBzJ",
+        "createdAt": "2024-11-27T23:44:00Z",
+        "venue": "raydium-clmm",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_43VWkd99HjqkhFTZbWBpMpRhjG469nWa7x7uEsgSH7We"
+      },
+      {
+        "address": "BJKpa3RWv1fxgttmYbVKNEhrtu31ahzJX28DA9is2sr1",
+        "createdAt": "2026-11-11T15:47:08Z",
+        "venue": "raydium-launchlab",
+        "base": "solana_GWfwj3SP4WvsQjMDaJjovkD6qLy45GTGTx2h3NvMSyxn",
+        "quote": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
+      }
+    ]
+  },
+  {
+    "symbol": "MOODENG",
+    "error": null,
+    "pools": [
+      {
+        "address": "22WrmyTj8x2TRVQen3fxxi2r4Rn6JDHWoMTpsSmn8RUd",
+        "createdAt": "2026-05-01T00:00:27Z",
+        "venue": "raydium",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "A1uVyDDizhuj6xL2AFfuUipZd3BpDRnWXABdtXvUx9Ev",
+        "createdAt": "2026-06-28T04:01:22Z",
+        "venue": "raydium-clmm",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr"
+      },
+      {
+        "address": "8dXh2fQYaGgaWgUsMYkFFoe6gvfjhVWNR2qbZVjC1LqC",
+        "createdAt": "2026-05-09T16:05:15Z",
+        "venue": "orca",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_EHmZM5QD7NFpu6hm3o8yYSA6EhYYunHL21fzN2ucpump"
+      },
+      {
+        "address": "6BiuT5BT2ZUVgvtzrsn7fReRquKY78C7TFsp57qXkczu",
+        "createdAt": "2026-05-01T00:20:22Z",
+        "venue": "orca",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "9DFMdXgpMvcU2RDQ8jNBBPZAsEjf8KsQnjn9bDfLXzMH",
+        "createdAt": "2026-04-04T12:28:00Z",
+        "venue": "orca",
+        "base": "solana_8ZZanFyAvTnHu7tarkmpSQ7koAjf5XWfhKs49FjZCSNm",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "4xM2tFBVCWo6n9kC5iNkHrjJvYMZvLKz5WN5ZRUDvzS5",
+        "createdAt": "2024-10-01T22:36:08Z",
+        "venue": "raydium",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_GoGoxxkBetBo4EYsHWhiyStVYkvbsAKdrp6dBpcy8a9E"
+      },
+      {
+        "address": "Aw4V8cHeb6gPcBQtaQvRpEUtLEXkspyFYnJ1fXF7PPCC",
+        "createdAt": "2026-12-11T09:02:14Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_GAV5a9WJVLm9geL9ti8YQGzoxgmN9AGLbkEgANAHaeCy",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "5TRWB66Y1AWSFM9objjWZmWn8bEG4V83EHf7WbLvCEsr",
+        "createdAt": "2024-09-18T15:16:56Z",
+        "venue": "meteora",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "EgcL1dmW1NS94mV5Tukd4VoedGj5qtP3ijuar9QHKLcn",
+        "createdAt": "2024-09-27T04:50:54Z",
+        "venue": "orca",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "3oi9LnaDTwZyR7BxZ6VygJHpJofMd8fgxtPdVpsihtfj",
+        "createdAt": "2024-11-09T13:10:02Z",
+        "venue": "meteora",
+        "base": "solana_2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "EczXDUU7KVwADDp8EF8a5UXi7ZKD7kW4BEWpcQN2EeYS",
+        "createdAt": "2024-09-14T21:38:49Z",
+        "venue": "meteora",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "7Xe2T6kBhD1jfh4Z2VSvaJBSBXu6c92iAFGJvKN8yH4m",
+        "createdAt": "2025-07-03T10:13:25Z",
+        "venue": "meteora",
+        "base": "solana_4ynyx6BzY2XGFgjjun9Cruj1bSRo8FLsAqNnPsW6jDsu",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "D2SC7XTw3P9sQW53vDh9oLyEnBQte2sg5fcjr2FupQt4",
+        "createdAt": "2024-09-30T11:38:35Z",
+        "venue": "orca",
+        "base": "solana_7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "GR3ra7sAXXWZWJrARYjAxEWbivaW7qZwzfMP4GZWE2a5",
+        "createdAt": "2024-09-29T22:47:02Z",
+        "venue": "orca",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "51P6ynxzQJhsVv7mut72PxA2e4FTDao1K8QBtwsS3szg",
+        "createdAt": "2026-07-28T19:15:13Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_3v39wuiJ4kGzsmd1w4DCFDWfGC2ScaJ9mXfZJaXvoREV",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "3NRVyNVCThhynt4kiGXMJCDRg4Dy9sNTgBZvHfSDfkvG",
+        "createdAt": "2025-04-20T13:14:00Z",
+        "venue": "meteora",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_3EMheh5MPVWpAGDdXnGBgs6uaukKL29zv65uuXxspump"
+      },
+      {
+        "address": "DKNJE3tqyBaBqgzeGJ3upA1AzPbf9SktPs8scmmsMmkP",
+        "createdAt": "2024-09-27T14:35:41Z",
+        "venue": "raydium",
+        "base": "solana_3f7wfg9yHLtGKvy75MmqsVT1ueTFoqyySQbusrX1YAQ4",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "57qid3x7HDsQinufRVTSq6nrFi5VDYYT9DceELe4gQm8",
+        "createdAt": "2024-10-08T21:24:48Z",
+        "venue": "meteora",
+        "base": "solana_8NNXWrWVctNw1UFeaBypffimTdcLCcD8XJzHvYsmgwpF",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      },
+      {
+        "address": "9dzF9zL3UZqQu6PtPnjwBKAbKfhC44dBctC6DWbMWKMY",
+        "createdAt": "2024-09-24T05:59:36Z",
+        "venue": "meteora",
+        "base": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "7yPyzsim4UvZdhoez7wegVo4i49CQiEBrwLikJEZetZX",
+        "createdAt": "2024-10-01T17:12:01Z",
+        "venue": "orca",
+        "base": "solana_3S8qX1MsMqRbiwKg2cQyx7nis1oHMgaCuc9c4VfvVdPN",
+        "quote": "solana_ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+      }
+    ]
+  },
+  {
+    "symbol": "GOAT",
+    "error": null,
+    "pools": [
+      {
+        "address": "9Tb2ohu5P16BpBarqd3N27WnkF51Ukfs8Z1GzzLDxVZW",
+        "createdAt": "2024-10-10T21:19:05Z",
+        "venue": "raydium",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "4kKFykZkVqE5wbBgj6o8ddnj5TmA6UQgXJLYzAasgKdD",
+        "createdAt": "2024-10-16T07:38:49Z",
+        "venue": "orca",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "A3GbDoX5TcavycC1YBasMGvCgUEJZq5sz3E687knfQqb",
+        "createdAt": "2024-10-11T09:42:37Z",
+        "venue": "meteora",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "44YBnjSTkGxhPW8ZpYBFpfGb1tNP6Epzi83SpF2WcbnL",
+        "createdAt": "2024-10-11T10:40:02Z",
+        "venue": "raydium-clmm",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "4kvBLg4xgS3ad1uECDULi4WoVP4DyAsEHasidZMNsGCh",
+        "createdAt": "2026-02-26T02:30:52Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_BgCeigJo2iY3dJhqS2z9w4pjjufFd4F9oKS3FrkMbmbJ"
+      },
+      {
+        "address": "HzTqFyhWV2a6zzUfTG8AD1zaW1xrtsuBADrnrCVRmDhz",
+        "createdAt": "2024-11-25T22:08:27Z",
+        "venue": "meteora",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn"
+      },
+      {
+        "address": "AjFoivvbDAXiLBUSRBpWdUnvxSonaZu99htc9y38i3pG",
+        "createdAt": "2024-10-16T11:11:31Z",
+        "venue": "raydium",
+        "base": "solana_2TYhhwG6zCYMue6QHmcxEHnt8tMhnyq8hbXNUbdrpump",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "FsDTxzhXaUi5qD5vVUa8tNZJY6TYXv7TFYTgBEr66fYh",
+        "createdAt": "2024-10-18T18:40:00Z",
+        "venue": "orca",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_So11111111111111111111111111111111111111112"
+      },
+      {
+        "address": "F8UVYdc6FexhRFZwrDEKKSTBm39Kb4SdmjMZXb7rcgrb",
+        "createdAt": "2024-10-15T22:54:53Z",
+        "venue": "orca",
+        "base": "solana_7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "Eo1FCnq5aEg2VrBVNW7NtePRkKhttXb6a6CeS2fMMcfB",
+        "createdAt": "2024-12-13T14:17:20Z",
+        "venue": "meteora",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump"
+      },
+      {
+        "address": "G1KBFtj2pqQgWEwGHTQNGjuXkSSGW3z71Bz9oKCg8VPV",
+        "createdAt": "2024-11-06T08:10:00Z",
+        "venue": "orca",
+        "base": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "Fb7x2B2r5VcVsxrjWtrm2Rxa9EGmckrQ9nJv699bhXBQ",
+        "createdAt": "2024-10-16T21:23:48Z",
+        "venue": "meteora",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_BgCeigJo2iY3dJhqS2z9w4pjjufFd4F9oKS3FrkMbmbJ"
+      },
+      {
+        "address": "CLbvqDLi76grKihkqfJvbcPckTNJZmU6Vmp6hn7RxHNU",
+        "createdAt": "2026-07-06T20:30:52Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_9xzmB67zWX8PJiGpQFbWuNBXTqyPpu2qV3mxQfhqUREV",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "ASfoGTyZJDgjQ9sqBCnr5nXvxWc1oV8571Rbfjsr4uie",
+        "createdAt": "2024-10-22T05:07:32Z",
+        "venue": "raydium",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr"
+      },
+      {
+        "address": "Ai5w7YoR3wxwYGqxGdCZXLnzuZXJAsE5zyJqJfNrbNGz",
+        "createdAt": "2026-07-28T19:16:23Z",
+        "venue": "meteora-damm-v2",
+        "base": "solana_3v39wuiJ4kGzsmd1w4DCFDWfGC2ScaJ9mXfZJaXvoREV",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "Db6d1UDjcWSWbcf5XnuXjnjfxxTspWmhiL9Dt7cCezFX",
+        "createdAt": "2024-10-20T16:59:05Z",
+        "venue": "orca",
+        "base": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "C2nFhUoWTf9Qtu7vQuTQ3DgrFWxpi5bCRP9c8sTAkat7",
+        "createdAt": "2026-01-26T20:18:04Z",
+        "venue": "orca",
+        "base": "solana_5AYico85btxsizXgoYVKeWSubCEKKhKRiP4Ugmxcu1jm",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      },
+      {
+        "address": "E6fa5xTztMN3ksfYpXz4n5Apk3MTHjkZumnCG85NrKop",
+        "createdAt": "2026-10-26T07:08:54Z",
+        "venue": "raydium-clmm",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_HCgvbV9Qcf9TVGPGKMGbVEj8WwwVD6HhTt5E2i3qkeN9"
+      },
+      {
+        "address": "7LLTCsfhEvFEMtp3ZugvQiobHZs2wXM42Hvsf6FCC8B",
+        "createdAt": "2025-01-05T14:26:01Z",
+        "venue": "meteora",
+        "base": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "quote": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "address": "tXLW5yJFyi1taGC2NY8A9gC8vacWrbxp3iJbFS2mWAn",
+        "createdAt": "2024-10-16T07:45:42Z",
+        "venue": "meteora",
+        "base": "solana_HfAkoFanaiTzPUwadzBsDE7Tsupe1qtFaxMWoAGsPTh4",
+        "quote": "solana_CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump"
+      }
+    ]
+  }
+]

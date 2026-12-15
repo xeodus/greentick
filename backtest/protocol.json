@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "window": { "from": "2026-09-14T00:00:00Z", "untilExclusive": "2026-12-14T00:00:00Z" },
+  "minimumUsd": "25000",
+  "cutoffSeconds": 300,
+  "minQuoteLamports": "10000000000",
+  "triggerVenue": "pumpswap",
+  "quoteMint": "So11111111111111111111111111111111111111112",
+  "tokens": [
+    { "symbol": "FARTCOIN", "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump" },
+    { "symbol": "PNUT", "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump" },
+    { "symbol": "MOODENG", "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY" },
+    { "symbol": "GOAT", "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump" }
+  ],
+  "budget": {
+    "poolPagesPerToken": 1,
+    "withdrawalPagesPerTrigger": 3,
+    "pilotCandidates": 3,
+    "maxEvents": 12,
+    "rpcCallsPerEvent": 16,
+    "coinGeckoTradeCallsPerEvent": 4,
+    "vaultPagesPerVault": 2
+  }
+}

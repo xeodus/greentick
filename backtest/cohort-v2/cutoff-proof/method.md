@@ -1,0 +1,8 @@
+# Cutoff proof supplement
+
+The original report and cohort stay fixed. Process USQR 20:21:02 first, USQR 23:12:07 second, then QOGE. Use the existing CoinGecko in-window trades and finalized Solana evidence. Keep the original policy and labels separate from the supplement.
+
+- Primary RPC gets at most 18 requests and 70 seconds per case. Only if it fails, one archive-capable provider's free or already-authorized endpoint gets at most 12 requests and 45 seconds for that case. No account creation or paid access.
+- Start with the known trade's finalized transaction and check historical account keys, exact vaults, mints, owners and both balances. Scan canonical finalized block order from that anchor to the first produced successor block with a strictly later block time. Check parent slot and blockhash links, use transaction position for same-slot writes, and require both vaults' last successful touch to agree. Including an account as writable is conservative evidence of a possible write. Missing account or balance metadata leaves a gap.
+- Where the saved finalized address history already spans the last joint write through the cutoff, reuse it to avoid scanning unrelated blocks. Check descending slot/time order, the saved cursor handoff, uniqueness, and canonical transaction order for any tied last writes. Validate tied rows against the complete block account list. Later checkpoints and signature metadata establish ordering only.
+- Retain raw source facts needed to reproduce the proof, including canonical indices and the reason for stopping. Recompute independent labels before comparing with original GreenTick replay.

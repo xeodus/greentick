@@ -62,7 +62,7 @@ Policy decisions are read-only, deterministic and recorded with their evidence i
 
 `docker compose up --build` serves the credential-free historical console at http://127.0.0.1:3000. The browser can open the IRENE incident and inspect its finalized transaction evidence alongside the PUMP no-page result. Demo mode uses an isolated in-memory database.
 
-For live mode, start a private conversation with a dedicated Telegram bot created through BotFather. After sending `/start`, use `node --env-file=.env telegram-setup.ts` with its local token to read the private chat ID. Configure its token and your private chat ID in your local ignored `.env`, along with `GREENTICK_MODE=live`, `COINGECKO_API_KEY`, and a new `GREENTICK_CONSOLE_PASSWORD` of at least 16 characters. The console login name is `operator`. Use one running instance per database and bot. A private chat can use `/status`, `/watchlist`, `/incidents` and `/recent`. Acknowledgement records operator review and leaves resolution to the evidence engine.
+For live mode, start a private conversation with a dedicated Telegram bot created through BotFather. After sending `/start`, use `node --env-file=.env telegram-setup.ts` with its local token to read the private chat ID. Configure its token and your private chat ID in your local ignored `.env`, along with `GREENTICK_MODE=live`, `COINGECKO_API_KEY`, and a new `GREENTICK_CONSOLE_PASSWORD` of at least 16 characters. The console login name is `operator`. Use one running instance per database and bot. Run `node --env-file=.env telegram-setup.ts --menu` to register and verify the command menu for `TELEGRAM_ALLOWED_CHAT_ID`. Use **Menu** or type `/` to find `/help`, `/status`, `/incidents`, `/recent`, `/watchlist` and `/start`. Telegram stores the menu. Replies and button feedback require an active consumer. Acknowledgement records operator review and leaves resolution to the evidence engine.
 
 The default deployment binds the published port to loopback. Telegram alerts link to transaction evidence. For a remote console link, terminate HTTPS at a trusted proxy and set `GREENTICK_CONSOLE_URL` to its HTTPS origin. SQLite state lives on the Compose named volume. Stop the service before copying its database for an offline backup, use SQLite's backup API for a running database, and verify restores against an isolated volume.
 
@@ -72,4 +72,62 @@ Live discovery reads up to three pages per cycle, overlaps 15 minutes, and inves
 
 Run the release checks with `npm ci`, `npm run test:release`, and `npm run test:browser` after building the frontend and installing Playwright Chromium. Use `GREENTICK_BROWSER` for an existing compatible browser executable. The release at `1984c9a` remains the hackathon fallback until the expanded Telegram workflow has been demonstrated with the private operator chat.
 
-For an end-to-end delivery rehearsal, stop any other consumer of the dedicated bot, set `TELEGRAM_TEST_CHAT_ID` in the ignored environment, and run `node --env-file=.env scripts/rehearse-telegram.mjs`. The script sends a labeled synthetic incident to that chat using its own SQLite file. Tap **Acknowledge**, then rerun with `--check-ack` to verify that the incident remains open and acknowledgement is recorded.
+### Continuous private commands
+
+Use one Telegram consumer for the dedicated bot. Stop any earlier live service or rehearsal before switching. From the candidate directory set `BOT_ENV` to the absolute path of your ignored environment file with `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_CHAT_ID`. The bot uses the built-in IRENE watchlist and its own persistent Docker volume.
+
+```sh
+docker compose --env-file "$BOT_ENV" -f compose.bot.yaml up -d --build --wait bot
+docker compose --env-file "$BOT_ENV" -f compose.bot.yaml ps
+docker compose --env-file "$BOT_ENV" -f compose.bot.yaml logs --tail 20 bot
+```
+
+The bot answers private commands, sends queued notifications and records acknowledgements. Its health check requires recent successful Telegram polling. Docker restarts the process on exit unless explicitly stopped. During network interruptions the process retries. If unhealthy, check connectivity, token validity and competing consumers. Keep Docker running and the host awake.
+
+The optional `monitor` profile uses the same watchlist and SQLite volume. It runs the authenticated console and scanner while the bot owns Telegram. Set a future UTC deadline, console password and CoinGecko key for an authorized scan window. The standalone bot continues when the monitor exits. Use `/status` to check scan freshness. A fresh volume starts with empty history. The separate pilot and synthetic rehearsals keep their own databases.
+
+```sh
+docker compose --env-file "$BOT_ENV" -f compose.bot.yaml --profile monitor up -d --build --no-deps monitor
+```
+
+For a private rehearsal, first stop the monitor if running and use `docker compose --env-file "$BOT_ENV" -f compose.bot.yaml stop bot`. After the rehearsal, restore the bot with the first command above. Keep the named volume for restart continuity.
+
+### Private Telegram rehearsal
+
+Use the dedicated private bot after the pilot exits and its report is saved. Set `TELEGRAM_TEST_CHAT_ID` for the authorized operator. Build with `npm run build`. Each new run needs a fresh private directory. Run these commands from the project root. Keep the directory for subsequent checks.
+
+```sh
+root="$PWD"
+run_dir="$(mktemp -d)"
+cd "$run_dir" || exit 1
+node --env-file="$root/.env" "$root/scripts/rehearse-telegram.mjs" --interactive
+GREENTICK_MODE=rehearsal PORT=57317 node --env-file="$root/.env.pilot" "$root/service.ts"
+```
+
+The interactive command sends one synthetic alert and listens for up to five minutes. Try `/help`, then tap **Acknowledge** on the newest alert. Check that the spinner clears and the alert displays **Acknowledged**. The CLI reports the time from callback handling to Telegram’s response. It exits after processing the acknowledgement. Use `--check-ack` in the same directory for a one-time check if the listener timed out.
+
+The next command starts the read-only rehearsal console. Open `http://127.0.0.1:57317` as `operator` with the configured console password. Only the CLI contacts Telegram.
+
+Confirm the incident is open and acknowledged in the console after refresh. Restart the console from the same directory and verify the timestamp persists. Then run `node "$root/scripts/rehearse-telegram.mjs" --recover` to apply local synthetic recovery evidence. Refresh the incident to verify resolution and the original acknowledgement. Keep this directory private.
+
+## Historical backtest
+
+Run `node backtest/run.mjs --rows-file backtest/events.jsonl` to reproduce the frozen historical backtest without credentials. The initial bounded cohort returned zero eligible candidates, so it produced no performance score. IRENE and PUMP remain regression cases. [Protocol, report, and source captures](backtest/README.md)
+
+Run `node backtest/cohort-v2/cutoff-proof/integrated.mjs` for the [three-event cutoff check](backtest/cohort-v2/cutoff-proof/README.md). It reconstructs independent labels and checks actual provider replay against the same finalized evidence, offline with temporary state. These cases were used to develop the fix and cannot estimate general performance.
+
+The [next three consecutive withdrawals](backtest/cohort-v2/holdout/REPORT.md) were evaluated separately with the monitor frozen. Reproduce the saved comparison with `node backtest/cohort-v2/holdout/check.mjs`. One breach opened an incident, one covered case avoided an alert and one case remains unresolved.
+
+[Withdrawals 7–9 and BROK follow-up](backtest/cohort-v2/next/REPORT.md) document the frozen v2 check and the subsequent v2.1 correction. The original holdout and the new evaluation replay their own frozen code in temporary directories.
+
+## Bounded local operator pilot
+
+The live pilot and the demo use different Compose projects, volumes and loopback ports. The live override uses the dedicated private bot in `.env` and the local `.env.pilot` file containing `GREENTICK_CONSOLE_PASSWORD`, `GREENTICK_PORT` and an absolute UTC `GREENTICK_STOP_AT`. Keep these files private. The browser user is `operator`. Leave Docker running and the host awake. A machine that sleeps cannot continuously monitor. Avoid running another bot consumer, including the rehearsal, during the pilot.
+
+The service stops after its deadline and allows up to three restarts on failure. The named volume retains scans, decisions, incidents and delivery state. The scan and decision diagnostics retain 30 days. Scan latency measures discovery. Decision lag measures seconds after the five-minute cutoff. Neither measures Telegram receipt time. Review the summary during or after the pilot with the following command, which starts a separate read-only database client.
+
+```sh
+docker compose --env-file .env --env-file .env.pilot -p greentick-live -f compose.yaml -f compose.pilot.yaml run --rm --no-deps greentick node pilot-summary.ts
+```
+
+To stop the pilot early without deleting its data, use `docker stop -t 45 greentick-live-greentick-1`. The default demo remains separate. To start a new authorized interval, set a future deadline in the private pilot file and use the same Compose options with `up -d --build --wait` in place of the summary command.

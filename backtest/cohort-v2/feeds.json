@@ -1,0 +1,368 @@
+[
+  {
+    "trigger": "4mHUCtuuwLTDn6yD8rMBo3ZdHitVcSz2kB2CSDgFmJUz",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481375215_2un5jLeyBuoeTfnnNS32BQrihKMXppbr2ha7NuxnCkXaWQN7BnvbCJ3XNETeb7REvWHkEwcrzKXnXGTXHre1fC1d_20_1797243942",
+            "tx_hash": "2un5jLeyBuoeTfnnNS32BQrihKMXppbr2ha7NuxnCkXaWQN7BnvbCJ3XNETeb7REvWHkEwcrzKXnXGTXHre1fC1d",
+            "block_number": 481375215,
+            "block_timestamp": "2026-12-14T10:25:42Z",
+            "kind": "remove",
+            "volume_in_usd": "50428.4805531565636680334418640592181948366242765753211520961254692476426343632",
+            "base_token_address": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [],
+    "exclusions": {
+      "outside window": 1
+    }
+  },
+  {
+    "trigger": "4jZBS3pB4ZcUBtp43cZBP6P1ZF2cdowKK32vEd83mJTf",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "FBAUhhoYtXrHvq2RrDhky234JM8Js3m3tn4ajGaWkyNE",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481302111_JBtX8oiTM3hbbCJy4SsLB6jw3nEbw24D8CLajLy1R6qw3t2rGeypbr8AKZQzT1BNKoJQGo7zYtidpK1dTmLSG92_20_1797228098",
+            "tx_hash": "JBtX8oiTM3hbbCJy4SsLB6jw3nEbw24D8CLajLy1R6qw3t2rGeypbr8AKZQzT1BNKoJQGo7zYtidpK1dTmLSG92",
+            "block_number": 481302111,
+            "block_timestamp": "2026-12-14T06:01:38Z",
+            "kind": "remove",
+            "volume_in_usd": "58079.690784276809679751179407304606452117771076434465738566169607188877244375",
+            "base_token_address": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [],
+    "exclusions": {
+      "outside window": 1
+    }
+  },
+  {
+    "trigger": "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "EghdQWB9itqMXqpfui9yQbXGYhwdcrgfYbhVLNv7LEQ2",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "5aJXSYwqnKc81oaFD9JPDmfhcztRJT382tCkbxsCAde4",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "CRy5q5VjHXmpZKkNPwnDJ7W4mKnsr2Tmg81iGNGsEXzh",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481222696_54tqqpbUypDRKz9AW7778QXs1ULpmK2AWwL6DhHBa5cNYjyLB3AJFMHh1DfSUBSFunKCgLJhbh3MPdBtMZCtfoVu_80_1797211052",
+            "tx_hash": "54tqqpbUypDRKz9AW7778QXs1ULpmK2AWwL6DhHBa5cNYjyLB3AJFMHh1DfSUBSFunKCgLJhbh3MPdBtMZCtfoVu",
+            "block_number": 481222696,
+            "block_timestamp": "2026-12-14T01:17:32Z",
+            "kind": "remove",
+            "volume_in_usd": "73623.484162185052078901679979176577113091194243312151057634128343546276824",
+            "base_token_address": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [],
+    "exclusions": {
+      "outside window": 1
+    }
+  },
+  {
+    "trigger": "4Usg6p1VHPu9W9TF9X3xg7b2g2BF82ZkgSc1F4UbAKpw",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481224780_4S7FSPfbzPY5HGPD3w2hKG6UDFFtDsBMYqoF5UiTnFeX43bqEVf4KC7mBPkA5ARQU36BQzKfNZX8eBtAKGTkyKYE_90_1797211495",
+            "tx_hash": "4S7FSPfbzPY5HGPD3w2hKG6UDFFtDsBMYqoF5UiTnFeX43bqEVf4KC7mBPkA5ARQU36BQzKfNZX8eBtAKGTkyKYE",
+            "block_number": 481224780,
+            "block_timestamp": "2026-12-14T01:24:55Z",
+            "kind": "remove",
+            "volume_in_usd": "67991.83647832634170086920801492391163567583748491860934508935057906913795362",
+            "base_token_address": "58aue9sqcWr5Lzma9SRq1nwgHf55fmNQK8qRpbGGpump",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [],
+    "exclusions": {
+      "outside window": 1
+    }
+  },
+  {
+    "trigger": "3M2YJbTxm3w7w9jJft51pzaDqQvxXuXcYwaGim4Bc5Uq",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "7zEkWyTkaUTSUZNXPM8NaK6BvvbeKw43MR11D3wGeiwL",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "BgkfAUTRV7B7YsAefnvqzruX27VnuHQiaHZ8us1E4xzf",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481280633_66pToKZARJSTV1tD2tfakomeFgqj9qH6hnMrP7Hmtjj23LcXjMWGdVMURVBp3tvDRMNXUk89L4s191E2jSNPEAzK_20_1797223489",
+            "tx_hash": "66pToKZARJSTV1tD2tfakomeFgqj9qH6hnMrP7Hmtjj23LcXjMWGdVMURVBp3tvDRMNXUk89L4s191E2jSNPEAzK",
+            "block_number": 481280633,
+            "block_timestamp": "2026-12-14T04:44:49Z",
+            "kind": "remove",
+            "volume_in_usd": "39439.68004566410731980287222871941739815913639975785737807378054952127131424",
+            "base_token_address": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [],
+    "exclusions": {
+      "outside window": 1
+    }
+  },
+  {
+    "trigger": "ATzwsS74aYeEMRcyTkk84FE6wKnni5hidXJomiTD79qK",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481195138_23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7_80_1797205138",
+            "tx_hash": "23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7",
+            "block_number": 481195138,
+            "block_timestamp": "2026-12-13T23:38:58Z",
+            "kind": "remove",
+            "volume_in_usd": "67447.01441759463681929002520763544791034944056868798531173981546925144717561",
+            "base_token_address": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 1,
+    "candidates": [
+      {
+        "sourceId": "solana_481195138_23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7_80_1797205138",
+        "tx_hash": "23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7",
+        "block_number": 481195138,
+        "block_timestamp": "2026-12-13T23:38:58Z",
+        "kind": "remove",
+        "volume_in_usd": "67447.01441759463681929002520763544791034944056868798531173981546925144717561",
+        "base_token_address": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "exclusions": {}
+  },
+  {
+    "trigger": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "BBQ6Y8R1Ss4wnbz3rFcbuNo9FderQ5LURPdrAenR7PgA",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": []
+      }
+    ],
+    "complete": true,
+    "status": "empty",
+    "raw": 0,
+    "candidates": [],
+    "exclusions": {}
+  },
+  {
+    "trigger": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+    "pages": [
+      {
+        "status": 200,
+        "more": false,
+        "rows": [
+          {
+            "sourceId": "solana_481211688_5Vc6bqisYZ5rBSuy2jLqHTXiiPNBUMC7wt5HDxs2zLTpQLiPoZtQVdGg16AdBHQGjFUorv7gzxf7Vq7Vjg5HpUH1_30_1797208690",
+            "tx_hash": "5Vc6bqisYZ5rBSuy2jLqHTXiiPNBUMC7wt5HDxs2zLTpQLiPoZtQVdGg16AdBHQGjFUorv7gzxf7Vq7Vjg5HpUH1",
+            "block_number": 481211688,
+            "block_timestamp": "2026-12-14T00:38:10Z",
+            "kind": "remove",
+            "volume_in_usd": "167121.91124525285083211449191845842899756299173071478470877543224268917420816",
+            "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "sourceId": "solana_481186234_64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P_30_1797203227",
+            "tx_hash": "64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P",
+            "block_number": 481186234,
+            "block_timestamp": "2026-12-13T23:07:07Z",
+            "kind": "remove",
+            "volume_in_usd": "46286.525167596190358110404284915627216277546354102595578353196286209964599",
+            "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "sourceId": "solana_481138408_FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW_30_1797192962",
+            "tx_hash": "FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW",
+            "block_number": 481138408,
+            "block_timestamp": "2026-12-13T20:16:02Z",
+            "kind": "remove",
+            "volume_in_usd": "34767.345194411007714366071569945671478051801771725075113053341606648936622",
+            "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "quote_token_address": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "status": "complete",
+    "raw": 3,
+    "candidates": [
+      {
+        "sourceId": "solana_481186234_64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P_30_1797203227",
+        "tx_hash": "64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P",
+        "block_number": 481186234,
+        "block_timestamp": "2026-12-13T23:07:07Z",
+        "kind": "remove",
+        "volume_in_usd": "46286.525167596190358110404284915627216277546354102595578353196286209964599",
+        "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      },
+      {
+        "sourceId": "solana_481138408_FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW_30_1797192962",
+        "tx_hash": "FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW",
+        "block_number": 481138408,
+        "block_timestamp": "2026-12-13T20:16:02Z",
+        "kind": "remove",
+        "volume_in_usd": "34767.345194411007714366071569945671478051801771725075113053341606648936622",
+        "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "exclusions": {
+      "outside window": 1
+    }
+  }
+]

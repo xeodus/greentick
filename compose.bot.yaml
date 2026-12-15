@@ -1,0 +1,48 @@
+name: greentick-operator
+services:
+  bot:
+    build:
+      context: .
+      target: bot
+    restart: unless-stopped
+    stop_grace_period: 45s
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Private bot token required}
+      TELEGRAM_ALLOWED_CHAT_ID: ${TELEGRAM_ALLOWED_CHAT_ID:?Private chat required}
+      GREENTICK_CONSOLE_URL: ${GREENTICK_CONSOLE_URL:-}
+    volumes:
+      - operator-state:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "const last=Number(require('node:fs').readFileSync(process.env.GREENTICK_STATE+'.heartbeat'));process.exit(Date.now()-last<90000?0:1)"]
+      interval: 15s
+      timeout: 4s
+      retries: 2
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+  monitor:
+    profiles: ["monitor"]
+    build:
+      context: .
+      target: console
+    environment:
+      GREENTICK_MODE: live
+      GREENTICK_EXTERNAL_BOT: "1"
+      GREENTICK_STOP_AT: ${GREENTICK_STOP_AT:-}
+      GREENTICK_CONSOLE_PASSWORD: ${GREENTICK_CONSOLE_PASSWORD:-}
+      GREENTICK_RPC_URL: ${GREENTICK_RPC_URL:-https://api.mainnet-beta.solana.com}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+    ports:
+      - "127.0.0.1:${GREENTICK_PORT:-57319}:3000"
+    volumes:
+      - operator-state:/data
+    depends_on:
+      bot:
+        condition: service_healthy
+    restart: "on-failure:3"
+    stop_grace_period: 45s
+volumes:
+  operator-state:

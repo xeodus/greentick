@@ -28,3 +28,12 @@ The mint search returned three pool addresses. Monitor the two pools on DEXes su
 | Meteora DAMM v2 IRENE/WSOL | `2pWrPpRDnKcG5Hd7VtPeWQ1X7VuDsAZx9DUWo92vE2Yf` | 2026-10-16 09:33:20 UTC |
 
 For the reserve investigation, use complete vault history to carry the last observed balances to the cutoff. If both reserves independently fail at the cutoff, the reserve check supplies a definitive negative even if every trade would otherwise qualify. CoinGecko still needs to confirm the trigger for the gate to pass.
+
+## Quote-floor exceptions for initial withdrawals
+
+The joint observation rule above remains mandatory for positive coverage and recovery. A separate failure proof can only disqualify the verified withdrawal trigger. Any other watched pool must still independently fail before opening an incident.
+
+- **quote-floor-v2** requires both finalized address histories to extend before the withdrawal and include it, a finalized head past cutoff, and a later successful token reference in a strictly later slot than the last successful quote reference. Require one unambiguous quote observation from the withdrawal itself or a later slot through the inclusive cutoff. Verify the finalized signature, time, writable vault, pool owner, WSOL mint, nine decimals and exact integer post-balance below 10 WSOL. Report the quote proof separately. Do not infer a token balance from it.
+- **quote-floor-v2.1** additionally resolves a tied quote slot strictly after withdrawal when the full finalized block has complete ordered metadata, both vault histories agree exactly with its successful writable touches, and the last successful write for both vaults in that slot is the same transaction. A later token-only reference leaves the quote failure intact. Disagreement or missing evidence leaves this path unknown.
+
+The [prospective evaluation](backtest/cohort-v2/next/REPORT.md) used v2. BROK informed v2.1 and is a development regression for that version.

@@ -1,0 +1,97 @@
+{
+  "requests": 21,
+  "exclusions": {
+    "created after window": 40,
+    "no WSOL pair": 4
+  },
+  "candidates": [
+    {
+      "list": {
+        "mint": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+        "pools": [
+          {
+            "sourceId": "solana_ATzwsS74aYeEMRcyTkk84FE6wKnni5hidXJomiTD79qK",
+            "address": "ATzwsS74aYeEMRcyTkk84FE6wKnni5hidXJomiTD79qK",
+            "name": "QOGE / SOL",
+            "createdAt": "2026-12-13T11:27:05Z",
+            "venue": "pumpswap",
+            "base": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+            "quote": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "sourceId": "solana_7NQ1EwdG2e6W2L1WkBm6tEPf9RFXhVkD2QZu4gFupBKF",
+            "address": "7NQ1EwdG2e6W2L1WkBm6tEPf9RFXhVkD2QZu4gFupBKF",
+            "name": "QOGE / SOL",
+            "createdAt": "2026-12-13T11:27:05Z",
+            "venue": "pumpswap",
+            "base": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481195138_23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7_80_1797205138",
+        "tx_hash": "23RfdwMYXudSScSB74eSrUwXr63KWo19gjALFzJvZYWUD1tVMVdnhv7q6LqAEJ1TqLW83CZr9vcFR9YTq7F8Yiy7",
+        "block_number": 481195138,
+        "block_timestamp": "2026-12-13T23:38:58Z",
+        "kind": "remove",
+        "volume_in_usd": "67447.01441759463681929002520763544791034944056868798531173981546925144717561",
+        "base_token_address": "CeKZNqtepq9QnhPJhsFTYaabfBj3K5wUmhKU2zPzpump",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    },
+    {
+      "list": {
+        "mint": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "pools": [
+          {
+            "sourceId": "solana_281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+            "address": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+            "name": "USQR / SOL",
+            "createdAt": "2026-12-13T18:37:49Z",
+            "venue": "pumpswap",
+            "base": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481186234_64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P_30_1797203227",
+        "tx_hash": "64Nz4wyj96qvK8M5p8YTLDHgxo1d43oqQFMBXBnva35cf6EjdtD9XS9pVpN6gnu8fHugW87YFE5uWBe7Au8VXe3P",
+        "block_number": 481186234,
+        "block_timestamp": "2026-12-13T23:07:07Z",
+        "kind": "remove",
+        "volume_in_usd": "46286.525167596190358110404284915627216277546354102595578353196286209964599",
+        "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    },
+    {
+      "list": {
+        "mint": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "pools": [
+          {
+            "sourceId": "solana_281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+            "address": "281raahnsAyMt6rRykpx7VZG2dKbGXEM8hBmUFd3tR7Z",
+            "name": "USQR / SOL",
+            "createdAt": "2026-12-13T18:37:49Z",
+            "venue": "pumpswap",
+            "base": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+            "quote": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "seed": {
+        "sourceId": "solana_481138408_FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW_30_1797192962",
+        "tx_hash": "FaZW8JNAa9qTJ3FQG4V4SHxzPtkZZECeficyfJQpCTgsrngA65zGxbxKmMKdKswm3iZAzWRsm22NN7PPhd2u7GW",
+        "block_number": 481138408,
+        "block_timestamp": "2026-12-13T20:16:02Z",
+        "kind": "remove",
+        "volume_in_usd": "34767.345194411007714366071569945671478051801771725075113053341606648936622",
+        "base_token_address": "HMXDFEzPN3zwjjKmwpYW6tGqT6scTyxGZ3vAj3LjxK2N",
+        "quote_token_address": "So11111111111111111111111111111111111111112"
+      }
+    }
+  ],
+  "blocked": null
+}

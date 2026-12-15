@@ -12,7 +12,10 @@ const address = (value: unknown): value is string => typeof value === 'string' &
 const label = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= 80 && !/[\x00-\x1f]/.test(value);
 
 export function loadConfig(path: string | URL): WatchConfig {
-  const config = JSON.parse(readFileSync(path, 'utf8'));
+  return validateConfig(JSON.parse(readFileSync(path, 'utf8')));
+}
+
+export function validateConfig(config: WatchConfig): WatchConfig {
   if (config?.version !== 1 || !label(config.name) || !address(config.mint) ||
       !Number.isInteger(config.tokenDecimals) || config.tokenDecimals < 0 || config.tokenDecimals > 19 ||
       !Array.isArray(config.pools) || config.pools.length < 1 || config.pools.length > 4 ||

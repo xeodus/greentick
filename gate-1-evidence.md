@@ -110,3 +110,9 @@ The pilot verifier re-fetched the known IRENE event from CoinGecko and reconstru
 The Docker demo returned both historical verdicts. Two different containers using the same test volume replayed IRENE as one incident and one deduplicated withdrawal. A mobile browser test opened the incident and checked its withdrawal and reserve evidence. An isolated provider fixture verified transactional outbox persistence, Telegram rate-limit retry after reopening SQLite, rejection of another chat's acknowledgement, and acknowledgement without resolution. No live Telegram destination was configured during verification.
 
 Before promoting the pilot, verify delivery and acknowledgement in the operator's private Telegram chat. Collect unattended reliability and operator feedback during the post-submission pilot. The current live configuration covers the IRENE trigger. Use the public baseline while the private-chat gate remains open.
+
+### Operator rehearsal, 14 December 2026
+
+A synthetic IRENE incident reached the dedicated private Telegram chat. One send attempt was recorded, the operator tapped Acknowledge, and a second database read confirmed one stored acknowledgement. The incident stayed open. This checks real transport with synthetic evidence. The local rehearsal database is ignored and separate from operator state.
+
+Three isolated live IRENE scans completed between 14:03 and 14:05 UTC, including one after a process restart. No pending withdrawals, recorded gaps or eligible new events were observed. This short run does not establish sustained availability or time to a live decision. See the [split-write follow-up](backtest/cohort-v2/holdout/REPORT.md#separate-follow-up-on-rank-4) for the remaining historical uncertainty.

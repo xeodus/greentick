@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "from": "2026-05-01T00:00:00Z",
+  "untilExclusive": "2026-12-14T00:00:00Z",
+  "triggerVenue": "pumpswap",
+  "alternateVenue": "pumpswap",
+  "quoteMint": "So11111111111111111111111111111111111111112",
+  "excludedMints": [
+    "3GP5xgK7cdSeWkgmcAh4vomARuDYoWi89saU3AKZnhKm",
+    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+  ],
+  "minimumUsd": "25000",
+  "minQuoteLamports": "10000000000",
+  "cutoffSeconds": 300,
+  "budget": {
+    "catalogPages": 6,
+    "triggerPools": 72,
+    "eventPagesPerPool": 3,
+    "discoveryRequests": 108,
+    "discoverySeconds": 150,
+    "evidenceRequestsPerEvent": 18,
+    "evidenceSecondsPerEvent": 60,
+    "sampleSize": 3
+  }
+}

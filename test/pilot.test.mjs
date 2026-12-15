@@ -63,3 +63,32 @@ test('provider investigation commits evidence and Telegram delivery together, re
   assert.equal(currentState(db, watchlistScope('live', observation.watchlist)), null);
   db.close();
 });
+
+test('scan history survives quiet and unavailable cycles and is scoped by watchlist', async t=>{
+  const {recordScan}=await import('../pilot-store.ts');
+  const db=new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  initPilot(db);
+  for(const [scope,at,status] of [['a',10,'complete'],['a',70,'unavailable'],['b',70,'complete']]) {
+    recordScan(db,scope,{attemptedAt:at,status,completeAt:10,detail:'',pending:0},false,scope);
+  }
+  assert.deepEqual(db.prepare('SELECT status FROM pilot_scans WHERE scope=? ORDER BY started').all('a')
+    .map(r=>r.status),['complete','unavailable']);
+});
+
+test('private help describes the menu and rejects messages from another chat', async t=>{
+  const db = new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  initPilot(db);
+  const replies = [];
+  const command = (update_id,id,text) => ({update_id,message:{chat:{type:'private',id},text}});
+  await pollTelegram(db,'demo','123',async (method,params)=>{
+    if (method==='getUpdates') return [command(1,456,'/help'), command(2,123,'/help@GreenTickBot'), command(3,123,'/typo')];
+    replies.push(params.text);
+  },'Test',123);
+  assert.equal(replies.length,2);
+  for(const text of replies) {
+    for(const command of ['help','status','incidents','recent','watchlist','start']) assert.ok(text.includes('/'+command));
+    assert.match(text,/stays open/);
+  }
+});

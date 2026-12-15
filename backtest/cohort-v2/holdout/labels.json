@@ -1,0 +1,463 @@
+[
+  {
+    "token": "Starknet / SOL",
+    "signature": "48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb",
+    "source": "solana_481160019_48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb_30_1797197606",
+    "withdrawal": "2026-12-13T21:33:26Z",
+    "cutoff": "2026-12-13T21:38:26.000Z",
+    "usd": "181173.580266607629076266696304443608538203348087703569785641163077603855945087",
+    "amount": {
+      "amounts": {
+        "base_token_amount": "28227177950.355099",
+        "quote_token_amount": "1561.581162913",
+        "base_token_price_in_usd": "0.000003214025287697731504115282920356311858369291560729420753791213",
+        "quote_token_price_in_usd": "57.92252025190558615528269998290193153098057731"
+      },
+      "combinedUsd": 181173.58026660763,
+      "gap": null
+    },
+    "requests": 7,
+    "pool": {
+      "address": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+      "name": "PumpSwap trigger",
+      "owner": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+      "adapter": "pumpswap",
+      "quoteVault": "5mnTggV6d9Vdgz5LQRGaerAsSYzqnqZcMRtJYnhKZpDn",
+      "tokenVault": "6PHHpKpeSc16dCweT4BNMdAbrL48MjyRz8BfVpoBJf5i"
+    },
+    "trade": {
+      "block_number": 481160022,
+      "block_timestamp": "2026-12-13T21:33:27Z",
+      "tx_hash": "xPgPPD6GAn5WBSi6reKp8Jmgxy7wo7uKb8uLffqd7pdBHMMiBZCQWSUWEBaUP7kaQDpriz7REZVz9nqLtoa3uwQ",
+      "tx_from_address": "2Rdn5SwnfbCRuqsavEWVg9HbAxhPZJX1gtNwc4wCQcJJ",
+      "kind": "sell",
+      "from_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+      "to_token_address": "So11111111111111111111111111111111111111112",
+      "from_token_amount": "1.38345",
+      "to_token_amount": "0.00003",
+      "price_from_in_usd": "0.0012560439685006089892772149519584341571701174791847801204760716",
+      "price_to_in_usd": "57.92246760740559325411658527148117987325131758",
+      "price_from_in_currency_token": "0.000021684918139434",
+      "price_to_in_currency_token": "1.0",
+      "volume_in_usd": "0.00173767402822216750621556302528689573473699902657818405767262125502",
+      "is_anomalous": false
+    },
+    "proof": {
+      "gap": "The last successful writes differ between the two watched vaults.",
+      "boundaries": [
+        {
+          "vault": "5mnTggV6d9Vdgz5LQRGaerAsSYzqnqZcMRtJYnhKZpDn",
+          "head": 481427845,
+          "headTime": 1797255308,
+          "before": null,
+          "pageSizes": [
+            1000
+          ],
+          "newest": {
+            "blockTime": 1797204722,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "4eDq45rxxzi1rcs8LLmAnwGMZt87PBox7qfsa7nq9nK9QjUGQj9W9FmRar9BaQBjf9HzhgkSnpMhuwmyBNTaUJNa",
+            "slot": 481193204,
+            "transactionIndex": 27
+          },
+          "oldest": {
+            "blockTime": 1797197010,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "sv5dUKg7skL6CEg1gH66U6et4bnzwGWExGvzos9gPaT9AqVcTnAPC21Sb9Kxkc3CB8HKuZU2a7iMmLBdUSMaFUc",
+            "slot": 481157236,
+            "transactionIndex": 242
+          },
+          "tied": 1,
+          "write": {
+            "blockTime": 1797197607,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "xPgPPD6GAn5WBSi6reKp8Jmgxy7wo7uKb8uLffqd7pdBHMMiBZCQWSUWEBaUP7kaQDpriz7REZVz9nqLtoa3uwQ",
+            "slot": 481160022,
+            "transactionIndex": 291
+          }
+        },
+        {
+          "vault": "6PHHpKpeSc16dCweT4BNMdAbrL48MjyRz8BfVpoBJf5i",
+          "head": 481427845,
+          "headTime": 1797255308,
+          "before": null,
+          "pageSizes": [
+            1000
+          ],
+          "newest": {
+            "blockTime": 1797205034,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "4v89pReNM8m8q5o6QfZ2UuG8QFfhPTRdpucueMm1gB3tk8AKhHJA5tChd8Zc9GP48vsNoJbwy9PqPNrdg8Qf7heL",
+            "slot": 481194665,
+            "transactionIndex": 20
+          },
+          "oldest": {
+            "blockTime": 1797197012,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "2WJw7GJhrbPaGAXZbPQ4UxHv3PH9Mm34zgPxJukgzrrTJzFCLao7GLUPxzMJKmrmctpEemzDK5EjR1BFNg8BLcDs",
+            "slot": 481157247,
+            "transactionIndex": 53
+          },
+          "tied": 1,
+          "write": {
+            "blockTime": 1797197797,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "3XszjMdbc4CUUCzc9X8h2fkRV8CHKMz9FLr7LaZykuhEZabBEyGDsH7GF6bTNqF3LAYS6F5zXmdtgyL24z9FxNJ8",
+            "slot": 481160902,
+            "transactionIndex": 239
+          }
+        }
+      ]
+    },
+    "label": "indeterminate",
+    "gap": "The last successful writes differ between the two watched vaults."
+  },
+  {
+    "token": "Starknet / SOL",
+    "signature": "2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb",
+    "source": "solana_481126824_2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb_30_1797190469",
+    "withdrawal": "2026-12-13T19:34:29Z",
+    "cutoff": "2026-12-13T19:39:29.000Z",
+    "usd": "69611.0380661225032528659767498781418867679589329357290669437352527664667642208",
+    "amount": {
+      "amounts": {
+        "base_token_amount": "24808717203.492944",
+        "quote_token_amount": "599.946489065",
+        "base_token_price_in_usd": "0.0000014050626948211476424699541232141890778212454324003783914890782",
+        "quote_token_price_in_usd": "57.927224595128303023037571243635291050064520798"
+      },
+      "combinedUsd": 69611.0380661225,
+      "gap": null
+    },
+    "requests": 14,
+    "pool": {
+      "address": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+      "name": "PumpSwap trigger",
+      "owner": "4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b",
+      "adapter": "pumpswap",
+      "quoteVault": "5mnTggV6d9Vdgz5LQRGaerAsSYzqnqZcMRtJYnhKZpDn",
+      "tokenVault": "6PHHpKpeSc16dCweT4BNMdAbrL48MjyRz8BfVpoBJf5i"
+    },
+    "trade": {
+      "block_number": 481128219,
+      "block_timestamp": "2026-12-13T19:39:29Z",
+      "tx_hash": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN",
+      "tx_from_address": "Gt4ViLEQ4pQTg2aNYvLPsvKHyzo5gaQtESN5M5y6eHRh",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "56CQkMFLufVaBWtKAQFBDuwqQVju39RSjRKEptgUbaxt",
+      "from_token_amount": "0.000204412",
+      "to_token_amount": "8040.232307",
+      "price_from_in_usd": "57.93356816053900214188214083493943060283367459",
+      "price_to_in_usd": "0.0000014728823848188967018380921505281555311065138640511013972062213",
+      "price_from_in_currency_token": "1.0",
+      "price_to_in_currency_token": "0.0000000254236435211001",
+      "volume_in_usd": "0.01184231653483209850582641217235163888838643709029108",
+      "is_anomalous": false
+    },
+    "proof": {
+      "anchor": {
+        "signature": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN",
+        "slot": 481128219,
+        "blockTime": 1797190769,
+        "quote": "937394228322",
+        "token": "36981901030217007",
+        "index": 85
+      },
+      "trace": [
+        {
+          "slot": 481128219,
+          "time": 1797190769,
+          "parentSlot": 481128218,
+          "hash": "7RPKXd1VSfSi1uUTq1CTJAsCuXPbyAfj9Pvg2tq3N9kj",
+          "previousBlockhash": "FvHCgPfFvMkumEqYcRVerXnNow2WHoYjcJXdwcUkoiod",
+          "touches": [
+            {
+              "index": 85,
+              "signature": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN",
+              "writable": [
+                "5mnTggV6d9Vdgz5LQRGaerAsSYzqnqZcMRtJYnhKZpDn",
+                "6PHHpKpeSc16dCweT4BNMdAbrL48MjyRz8BfVpoBJf5i"
+              ],
+              "err": null
+            }
+          ]
+        },
+        {
+          "slot": 481128220,
+          "time": 1797190769,
+          "parentSlot": 481128219,
+          "hash": "37UVVsyaeRfJ62uBptJqPZQTdPG9ScRKFmZxzh3gBYcE",
+          "previousBlockhash": "7RPKXd1VSfSi1uUTq1CTJAsCuXPbyAfj9Pvg2tq3N9kj",
+          "touches": []
+        },
+        {
+          "slot": 481128221,
+          "time": 1797190769,
+          "parentSlot": 481128220,
+          "hash": "Dq4LXsW29QzCyPDqrTRSz7yecxzE88xaBm8U8JiR4imY",
+          "previousBlockhash": "37UVVsyaeRfJ62uBptJqPZQTdPG9ScRKFmZxzh3gBYcE",
+          "touches": []
+        },
+        {
+          "slot": 481128222,
+          "time": 1797190769,
+          "parentSlot": 481128221,
+          "hash": "CStmZdQT7RPL7MCmMRWdy7ikNAAK4zLJr58xhaWGSKX8",
+          "previousBlockhash": "Dq4LXsW29QzCyPDqrTRSz7yecxzE88xaBm8U8JiR4imY",
+          "touches": []
+        },
+        {
+          "slot": 481128223,
+          "time": 1797190770,
+          "parentSlot": 481128222,
+          "hash": "D6qmVTu7zjWL7bPx2oALaKEPD5qqVZqChUUhzZt4qmd7",
+          "previousBlockhash": "CStmZdQT7RPL7MCmMRWdy7ikNAAK4zLJr58xhaWGSKX8"
+        }
+      ],
+      "upper": {
+        "slot": 481128223,
+        "time": 1797190770
+      },
+      "write": {
+        "index": 85,
+        "signature": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN",
+        "writable": [
+          "5mnTggV6d9Vdgz5LQRGaerAsSYzqnqZcMRtJYnhKZpDn",
+          "6PHHpKpeSc16dCweT4BNMdAbrL48MjyRz8BfVpoBJf5i"
+        ],
+        "err": null,
+        "slot": 481128219,
+        "blockTime": 1797190769
+      },
+      "balances": {
+        "quote": "937394228322",
+        "token": "36981901030217007"
+      }
+    },
+    "label": "confirmed_covered",
+    "gap": null
+  },
+  {
+    "token": "PRINTER / SOL",
+    "signature": "3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ",
+    "source": "solana_481065354_3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ_30_1797177258",
+    "withdrawal": "2026-12-13T15:54:18Z",
+    "cutoff": "2026-12-13T15:59:18.000Z",
+    "usd": "180296.91145852035531522007122273560463778692813641639623324315085557630573605",
+    "amount": {
+      "amounts": {
+        "base_token_amount": "652895280.595999",
+        "quote_token_amount": "1560.225924015",
+        "base_token_price_in_usd": "0.00013815270409451042289799810224863006379808071888137782420846395",
+        "quote_token_price_in_usd": "57.746549116288593708781845861210001845810718819"
+      },
+      "combinedUsd": 180296.91145852034,
+      "gap": null
+    },
+    "requests": 9,
+    "pool": {
+      "address": "6VHNzjNfXq5bwXxAxTwHLC1VHkYNrEBib4g2nWjZfjwk",
+      "name": "PumpSwap trigger",
+      "owner": "6VHNzjNfXq5bwXxAxTwHLC1VHkYNrEBib4g2nWjZfjwk",
+      "adapter": "pumpswap",
+      "quoteVault": "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+      "tokenVault": "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+    },
+    "trade": {
+      "block_number": 481066316,
+      "block_timestamp": "2026-12-13T15:57:45Z",
+      "tx_hash": "7jAkVmWi4g1C69bGYbkkM4W5ngdeZeUQC9Vx1n89vASUwnDjBTSQcFmicgX1ukKxWdR63ooQPpSq85iyge2yH5k",
+      "tx_from_address": "3KcPSJ8ouE7H1feoWHmhDwXhLnXhpxP6R6713uytFmBM",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "8As9jgES3jMCDHvfLZ6JMGrea28MPR14PKrtVDKeWMGg",
+      "from_token_amount": "0.00003",
+      "to_token_amount": "4680.648591",
+      "price_from_in_usd": "57.780164317433421679974419011366427346647003336",
+      "price_to_in_usd": "0.000000370334344871779457746317124497384547901867515659240932889223072",
+      "price_from_in_currency_token": "1.0",
+      "price_to_in_currency_token": "0.00000000640936814989365",
+      "volume_in_usd": "0.00173340492952300265039923257034099282039941010008",
+      "is_anomalous": false
+    },
+    "proof": {
+      "boundaries": [
+        {
+          "vault": "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+          "head": 481427946,
+          "headTime": 1797255330,
+          "before": null,
+          "pageSizes": [
+            1000
+          ],
+          "newest": {
+            "blockTime": 1797185490,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "3KFWe34Xm6ZG5BJ6xaPCrjiCSi176u1r67vpF1ZDCmvL4vzo5Je2p3hpMjrSqdy8W1jq7j4o5w2Lk8cwdPSuVCpM",
+            "slot": 481103664,
+            "transactionIndex": 380
+          },
+          "oldest": {
+            "blockTime": 1797176677,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "21sHr6otJoqZ6TGhBuPCaQVAvvefhDmKPYAUkRnqawWiBhkyZ6HtqHgxakYSzLkgLoB17mQVQwUfNcmF7mZohGST",
+            "slot": 481062645,
+            "transactionIndex": 295
+          },
+          "tied": 3,
+          "write": {
+            "blockTime": 1797177465,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+            "slot": 481066316,
+            "transactionIndex": 218,
+            "index": 218,
+            "writable": [
+              "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+              "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+            ]
+          },
+          "orderedTouches": [
+            {
+              "index": 23,
+              "signature": "61j8s85qNj4NSk7oTjPoCmC5mi9H7tFC6Wj4qtonViZcjoizLWmfecaMqKBr7YeCiAU6rMSfXmZ1886Xc6X9Nfwg",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            },
+            {
+              "index": 212,
+              "signature": "7jAkVmWi4g1C69bGYbkkM4W5ngdeZeUQC9Vx1n89vASUwnDjBTSQcFmicgX1ukKxWdR63ooQPpSq85iyge2yH5k",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            },
+            {
+              "index": 218,
+              "signature": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            }
+          ]
+        },
+        {
+          "vault": "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu",
+          "head": 481427946,
+          "headTime": 1797255330,
+          "before": null,
+          "pageSizes": [
+            1000
+          ],
+          "newest": {
+            "blockTime": 1797185490,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "3KFWe34Xm6ZG5BJ6xaPCrjiCSi176u1r67vpF1ZDCmvL4vzo5Je2p3hpMjrSqdy8W1jq7j4o5w2Lk8cwdPSuVCpM",
+            "slot": 481103664,
+            "transactionIndex": 380
+          },
+          "oldest": {
+            "blockTime": 1797176677,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "21sHr6otJoqZ6TGhBuPCaQVAvvefhDmKPYAUkRnqawWiBhkyZ6HtqHgxakYSzLkgLoB17mQVQwUfNcmF7mZohGST",
+            "slot": 481062645,
+            "transactionIndex": 295
+          },
+          "tied": 3,
+          "write": {
+            "blockTime": 1797177465,
+            "confirmationStatus": "finalized",
+            "err": null,
+            "memo": null,
+            "signature": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+            "slot": 481066316,
+            "transactionIndex": 218,
+            "index": 218,
+            "writable": [
+              "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+              "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+            ]
+          },
+          "orderedTouches": [
+            {
+              "index": 23,
+              "signature": "61j8s85qNj4NSk7oTjPoCmC5mi9H7tFC6Wj4qtonViZcjoizLWmfecaMqKBr7YeCiAU6rMSfXmZ1886Xc6X9Nfwg",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            },
+            {
+              "index": 212,
+              "signature": "7jAkVmWi4g1C69bGYbkkM4W5ngdeZeUQC9Vx1n89vASUwnDjBTSQcFmicgX1ukKxWdR63ooQPpSq85iyge2yH5k",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            },
+            {
+              "index": 218,
+              "signature": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+              "writable": [
+                "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+                "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+              ],
+              "err": null
+            }
+          ]
+        }
+      ],
+      "write": {
+        "blockTime": 1797177465,
+        "confirmationStatus": "finalized",
+        "err": null,
+        "memo": null,
+        "signature": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+        "slot": 481066316,
+        "transactionIndex": 218,
+        "index": 218,
+        "writable": [
+          "6XyarktMpy4Mu58q61Tbqh69XFQq5AFg5fiv3bgNfDrN",
+          "ApACseLnaiWEHB1U2jVTRc8DxEMypKBgnDBE7DMjcrZu"
+        ]
+      },
+      "balances": {
+        "quote": "50001",
+        "token": "59113605"
+      }
+    },
+    "label": "confirmed_breach",
+    "gap": null
+  }
+]

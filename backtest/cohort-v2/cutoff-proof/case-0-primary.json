@@ -1,0 +1,37 @@
+{
+  "source": "current Solana RPC",
+  "cap": 18,
+  "seconds": 70,
+  "calls": [
+    {
+      "method": "getBlock",
+      "params": [
+        481195215,
+        {
+          "commitment": "finalized",
+          "encoding": "jsonParsed",
+          "transactionDetails": "accounts",
+          "rewards": false,
+          "maxSupportedTransactionVersion": 1
+        }
+      ],
+      "http": 429,
+      "error": "HTTP 429"
+    },
+    {
+      "method": "getBlock",
+      "params": [
+        481195649,
+        {
+          "commitment": "finalized",
+          "encoding": "jsonParsed",
+          "transactionDetails": "accounts",
+          "rewards": false,
+          "maxSupportedTransactionVersion": 1
+        }
+      ],
+      "http": 429,
+      "error": "HTTP 429"
+    }
+  ]
+}

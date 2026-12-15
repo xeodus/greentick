@@ -1,0 +1,41 @@
+[
+  {
+    "token": "Starknet / SOL",
+    "signature": "48PQZMF5dcg4PwcLwnU5NtRJqMYhsNdHPVF7EwJk7euwXhoUZkpTCr572nYKrUrTjFbBkoXiCsSkXLaKt7DTSDnb",
+    "cutoff": "2026-12-13T21:38:26.000Z",
+    "usd": "181173.580266607629076266696304443608538203348087703569785641163077603855945087",
+    "label": "indeterminate",
+    "gap": "The last successful writes differ between the two watched vaults.",
+    "verdict": "unknown",
+    "reason": "Finalized histories do not establish a common latest slot.",
+    "transition": "none"
+  },
+  {
+    "token": "Starknet / SOL",
+    "signature": "2X5MTic5BYinCwCDhDny3tfFFzb2nmvxjhoHpZbF2dXtDZ9AZqzvn22VmiSG2nBTr4VfxbKRhhCRE6wwk15ThcKb",
+    "cutoff": "2026-12-13T19:39:29.000Z",
+    "usd": "69611.0380661225032528659767498781418867679589329357290669437352527664667642208",
+    "label": "confirmed_covered",
+    "gap": null,
+    "quote": "937394228322",
+    "write": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN",
+    "verdict": "coverage_maintained",
+    "reason": "PumpSwap trigger has at least 10 WSOL, a positive token reserve, and a qualifying trade in the five-minute window.",
+    "transition": "none",
+    "replayWrite": "2WKbHVYogDJ6YD6H92Gs89txzBdTwEqFrvFodFUWcQ57MkQSjqFitLJT4pDPVVi9ZRTVhptiPvnpkXcHana8EVFN"
+  },
+  {
+    "token": "PRINTER / SOL",
+    "signature": "3kAYidZ1CDw8op1XG4Q5PV8pekc23XYAqjMR2B1w3zT49oKJan69d7fb1ArPccd5umL6mqZmayPrqQPyGzXm2VpJ",
+    "cutoff": "2026-12-13T15:59:18.000Z",
+    "usd": "180296.91145852035531522007122273560463778692813641639623324315085557630573605",
+    "label": "confirmed_breach",
+    "gap": null,
+    "quote": "50001",
+    "write": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus",
+    "verdict": "coverage_failed",
+    "reason": "Every watched pool fails the reserve policy of at least 10 WSOL and a positive launch-token balance.",
+    "transition": "opened",
+    "replayWrite": "4gbmWmpopAdQf1vdRuXwkHJhLvTNTuG7qKuE7XLfyoBKZ1PHCxBPUmPvY6apwJUtVUZ9dzdFN3iC1Muvb6dRBXus"
+  }
+]

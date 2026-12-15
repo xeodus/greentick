@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { identities, irene, watchlistOf } from './watch-config.ts';
 
-const WSOL = 'So11111111111111111111111111111111111111112';
+export const WSOL = 'So11111111111111111111111111111111111111112';
 export const rpcUrl = 'https://api.mainnet-beta.solana.com';
 export const eventsEndpoint = (pool: string, cursor?: string) => {
   const query = new URLSearchParams({ kind: 'remove', per_page: '50' });
@@ -24,7 +24,7 @@ type Balance = { address: string; mint: string; owner: string; amount: string; d
 export type ChainPool = {
   transaction: Signature & {
     time: string;
-    instruction: { programId: string; accounts: string[] };
+    instruction?: { programId: string; accounts: string[] };
     logs: string[];
     pre: Balance[];
     post: Balance[];
@@ -64,9 +64,14 @@ export type Event = Signature & { pool: string; volumeUsd: string };
 export type Reserve = Signature & {
   quoteLamports: string;
   tokenUnits: string;
-  vaultProof?: { finalizedHead: { slot: number; blockTime: number }; vaults: { address: string; beforeWindow: Signature }[] };
+  orderedProof?: import('./cutoff.ts').OrderedProof;
+  vaultProof?: { finalizedHead: { slot: number; blockTime: number }; vaults: { address: string; beforeWindow?: Signature; oldestChecked?: Signature }[] };
 };
-export type Pool = { address: string; name: string; reserve: Reserve | null; trades: Signature[]; tradeEvidence?: string };
+export type QuoteFailure = Signature & {
+  policy: 'quote-floor-v2' | 'quote-floor-v2.1'; order?: import('./cutoff.ts').OrderedProof; quoteLamports: string; vault: string;
+  finalizedHead: { slot: number; blockTime: number }; beforeWindow: Signature; laterTokenReference: Signature;
+};
+export type Pool = { quoteFailure?: QuoteFailure; address: string; name: string; reserve: Reserve | null; trades: Signature[]; tradeEvidence?: string };
 export type Observation = {
   watchlist: typeof watchlist;
   provenance: 'historical' | 'synthetic' | 'live';
@@ -94,7 +99,7 @@ export function validReference(reference: Signature): boolean {
     Number.isSafeInteger(reference.slot) && reference.slot > 0 && Number.isSafeInteger(reference.blockTime);
 }
 
-function balances(rows: Balance[], accounts: PoolAccounts): { quote: string; token: string } | null {
+export function balances(rows: Balance[], accounts: PoolAccounts): { quote: string; token: string } | null {
   if (!Array.isArray(rows)) return null;
   const quote = rows.find((row) => row?.address === accounts.quoteVault);
   const token = rows.find((row) => row?.address === accounts.tokenVault);

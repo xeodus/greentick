@@ -1,0 +1,12 @@
+services:
+  greentick:
+    restart: "on-failure:3"
+    stop_grace_period: 45s
+    environment:
+      GREENTICK_MODE: live
+      GREENTICK_STOP_AT: ${GREENTICK_STOP_AT:?Set an absolute pilot deadline}
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
