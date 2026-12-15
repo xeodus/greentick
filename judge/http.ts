@@ -24,7 +24,14 @@ export async function handler(pool:Pool,cfg:Config,req:Request):Promise<Response
     return reply(200,{ok:true});
   }
   if(cfg.invitation!==undefined){
-    const denied=()=>fail(403,'Private rehearsal. Open your invitation in the original browser.');
+    const access=/(?:^|;\s*)__Host-gt-access=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('cookie')??'')?.[1]??null;
+    const problem=(status:number,reason:string)=>path==='/api/demo/enter'&&req.headers.get('accept')?.includes('text/html')?
+      new Response(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="stylesheet" href="/invite.css"><title>GreenTick invitation</title>
+      <strong>GreenTick</strong><h1>Private rehearsal</h1><p>${reason}</p>
+      <a href="/demo">Return to my rehearsal</a> · <a href="/invite.html">Enter a different invitation</a>`,
+      {status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}}):fail(status,reason);
+    const denied=()=>problem(403,'This invitation is invalid or expired. Ask your host for the latest link.');
     if(!cfg.until||cfg.until<=Date.now()||cfg.invitation.length<32)
       return path==='/api/telegram/webhook'?reply(200,{ok:true}):denied();
     const guest=cfg.guestHash && /^[a-f0-9]{64}$/.test(cfg.guestHash)?digest(cfg,'guest:'+cfg.guestHash):'';
@@ -34,18 +41,22 @@ export async function handler(pool:Pool,cfg:Config,req:Request):Promise<Response
       const invite=new URLSearchParams(await req.text()).get('invite')??'';
       if(!matches(invite,cfg.invitation)){
         if(!guest||!matches(createHash('sha256').update(invite).digest('hex'),cfg.guestHash!))return denied();
+        if(matches(access,guest))return new Response(null,{status:303,headers:{location:cfg.origin+'/demo'}});
+        if(matches(access,proof)||/(?:^|;\s*)__Host-gt=/.test(req.headers.get('cookie')??''))
+          return problem(409,'This browser already has access or a previous session. The guest invitation was not redeemed here. Send it to the tester to open in a separate browser.');
         const claimed=await transaction(pool,async db=>{
-          if(!await enabled(db))return false;
+          if(!await enabled(db))return null;
           return (await db.query('INSERT INTO gt_usage(key,hits,expires) VALUES($1,1,$2) ON CONFLICT DO NOTHING',
             ['invite:'+cfg.guestHash,new Date(cfg.until!)])).rowCount===1;
         });
-        if(!claimed)return denied();
+        if(claimed===null)return problem(503,'Rehearsal paused. Try again later.');
+        if(!claimed)return problem(409,'This invitation has already been used. Return to the browser that joined or request a new invitation.');
         proof=guest;
       }
       return new Response(null,{status:303,headers:{location:cfg.origin+'/demo','cache-control':'no-store',
         'set-cookie':'__Host-gt-access='+proof+'; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age=86400'}});
     }
-    const access=/(?:^|;\s*)__Host-gt-access=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('cookie')??'')?.[1]??null;
+
     if(path!=='/api/telegram/webhook'&&!matches(access,proof)&&!matches(access,guest))return denied();
   }
   if(path==='/api/telegram/webhook'){
