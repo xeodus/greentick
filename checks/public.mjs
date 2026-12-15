@@ -36,7 +36,7 @@ await cluster(async pool=>{
  expect(first).not.toEqual(second);
  for(const [owner,other] of [[a,second],[b,first]]){
   await owner.goto(other);
-  await expect(owner.getByRole('alert')).toContainText('original browser');
+  await expect(owner.getByRole('alert')).toContainText('This incident is unavailable in this session. Disconnecting removes previous demo incidents.');
   await expect(owner.getByText('Disconnect',{exact:true})).toHaveCount(0);
   await owner.goto(owner===a?first:second);
   await expect(owner.getByText('Alert accepted by Telegram')).toBeVisible();
@@ -54,7 +54,7 @@ await cluster(async pool=>{
  await expect(a.getByText('Connect Telegram',{exact:true})).toBeVisible();
  await connect(a,111);
  await a.goto(first);
- await expect(a.getByRole('alert')).toContainText('original browser');
+ await expect(a.getByRole('alert')).toContainText('This incident is unavailable in this session. Disconnecting removes previous demo incidents.');
  await sim.ack(222);
  await b.getByText('Run synthetic recovery').click();
  await expect(b.getByText('Incident resolved',{exact:true})).toBeVisible();

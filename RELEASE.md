@@ -45,6 +45,8 @@ Use a separate Vercel project and a dedicated Neon database for rehearsal. Keep 
 
 Run [judge/pause.sql](judge/pause.sql) as the administrator of the dedicated demo database. This is the exact transaction exercised by the disposable Postgres suite. It waits for active sends, blocks new work and quarantines ambiguous deliveries. Confirm one result row with enabled false and zero outstanding. If the transaction times out, treat the pause as unverified and retry after investigating active work. An accepted message cannot be recalled. Never grant control writes to the application role.
 
+Before disabling runtime switches, check /api/demo/status in the previously invited browser. Expect HTTP 503 and the paused message. An anonymous invitation rejection alone cannot verify the database switch.
+
 Disable both runtime switches, remove the dedicated webhook with owner authorization, retire old interactive deployments and invalidate their database credentials before any reactivation. Preserve private polling. Recheck the historical URL from a signed-out device. Use a fresh database or revoke previous sessions and pairing links before re-enabling. No interactive public release until two independent real accounts pass and rollback has been rehearsed.
 
 ### Restricted phone test
@@ -69,4 +71,4 @@ Before switching audiences, keep the historical deployment available and save re
 
 ### Evidence on 15 December 2026
 
-The restricted rehearsal on d8e2f31 had two successful starts 250 ms apart. Both browsers read distinct incidents before either webhook and both recoveries succeeded. No hosted cross-link denials or reconnects appeared in that sequence. The new public mode has local evidence only. The disposable Postgres and simulated Telegram checks cover two-way browser denial, reconnect, independent recovery and a paused dashboard. These checks do not prove hosted rollback or public phone onboarding.
+The restricted rehearsal on d8e2f31 had two successful starts 250 ms apart. Both browsers read distinct incidents before either webhook and both recoveries succeeded. The owner later disconnected, paired again and reopened the same link. The hosted read changed from HTTP 200 to 404 at 11:38 UTC. Reciprocal cross-user denials remain simulated. The new public mode has local evidence only. The disposable Postgres and simulated Telegram checks cover two-way browser denial, reconnect, independent recovery and a paused dashboard. These checks do not prove hosted rollback or public phone onboarding.

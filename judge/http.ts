@@ -6,7 +6,7 @@ import {dispatch} from './delivery.ts';
 import {webhook} from './webhook.ts';
 
 const invalid=()=>fail(400,'Invalid request.');
-const missing=()=>fail(404,'Return to the original browser to review this incident.');
+const missing=()=>fail(404,'This incident is unavailable in this session. Disconnecting removes previous demo incidents.');
 const limited=()=>fail(429,'Demo limit reached. Please wait before trying again.');
 const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 
